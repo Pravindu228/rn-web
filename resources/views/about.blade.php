@@ -48,7 +48,7 @@
 
                 <div class="about-image-box">
 
-                    <img src="{{ asset('images/about-us.jpg') }}"
+                    <img src="{{ asset('images/car1.png') }}"
                          alt="RN Enterprises">
 
                     <div class="about-image-overlay"></div>

@@ -155,7 +155,7 @@
 
                 {{-- Action CTAs --}}
                 <div class="d-grid gap-2 mb-4">
-                    <a href="https://wa.me/94770000000?text={{ urlencode('Hello RN Enterprises, I am interested in: ' . $vehicle->title . ' (Ref #RN-' . str_pad($vehicle->id, 5, '0', STR_PAD_LEFT) . ') listed at ' . $vehicle->formatted_price . '. Link: ' . url()->current()) }}"
+                    <a href="https://wa.me/94719114304?text={{ urlencode('Hello RN Enterprises, I am interested in: ' . $vehicle->title . ' (Ref #RN-' . str_pad($vehicle->id, 5, '0', STR_PAD_LEFT) . ') listed at ' . $vehicle->formatted_price . '. Link: ' . url()->current()) }}"
                        target="_blank" class="btn btn-success py-2 fw-semibold rounded-pill shadow-sm">
                         <i class="bi bi-whatsapp me-2"></i> Inquire via WhatsApp
                     </a>

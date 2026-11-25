@@ -20,7 +20,7 @@ class HomeController extends Controller
             ->take(6)
             ->get();
 
-        $happyCustomers = HappyCustomer::active()->take(10)->get();
+        $happyCustomers = HappyCustomer::active()->get();
 
         $importVehicles = ImportVehicle::where('status', 'Active')
             ->with(['primaryImage', 'images'])

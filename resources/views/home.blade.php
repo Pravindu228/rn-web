@@ -58,9 +58,9 @@
                     <span class="badge bg-danger text-uppercase px-3 py-2 mb-3 rounded-pill fw-semibold">RN Enterprises PVT LTD</span>
                     <h2>{{ $slide['title'] }}</h2>
                     <p>{{ $slide['text'] }}</p>
-                    <div class="mt-4">
-                        <a href="{{ url('/cars') }}" class="btn btn-danger btn-lg me-3 px-4 rounded-pill shadow">Browse Available Cars</a>
-                        <a href="{{ url('/contact') }}" class="btn btn-outline-light btn-lg px-4 rounded-pill">Contact Showroom</a>
+                    <div class="carousel-btn-group mt-3 mt-md-4 d-flex flex-wrap justify-content-center gap-2 gap-md-3">
+                        <a href="{{ url('/cars') }}" class="btn btn-danger btn-lg px-3 px-sm-4 rounded-pill shadow carousel-btn">Browse Available Cars</a>
+                        <a href="{{ url('/contact') }}" class="btn btn-outline-light btn-lg px-3 px-sm-4 rounded-pill carousel-btn">Contact Showroom</a>
                     </div>
                 </div>
             </div>
@@ -290,8 +290,8 @@
             @endforelse
         </div>
 
-        <div class="text-center mt-5">
-            <a href="{{ url('/cars') }}" class="btn btn-outline-danger btn-lg px-5 py-3 rounded-pill fw-bold text-uppercase shadow-sm">
+        <div class="text-center mt-5 px-3">
+            <a href="{{ url('/cars') }}" class="btn btn-outline-danger btn-lg px-4 px-md-5 py-3 rounded-pill fw-bold text-uppercase shadow-sm w-100 w-sm-auto text-wrap">
                 Explore All Available Cars <i class="bi bi-arrow-right ms-2"></i>
             </a>
         </div>
@@ -313,7 +313,7 @@
             </div>
 
             <div>
-                <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I would like to inquire about personal import vehicle orders.') }}" 
+                <a href="https://wa.me/94719114304?text={{ urlencode('Hello RN Enterprises, I would like to inquire about personal import vehicle orders.') }}" 
                    target="_blank" class="btn btn-outline-light btn-sm px-4 rounded-pill fw-semibold shadow-sm">
                     <i class="bi bi-whatsapp text-success me-1"></i> Inquire Custom Model
                 </a>
@@ -454,7 +454,7 @@
                                    class="btn btn-outline-light flex-grow-1 rounded-pill py-2 fw-semibold text-center small">
                                     <i class="bi bi-file-text me-1"></i> Full Details
                                 </a>
-                                <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I am interested in Personal Import for: ' . $iv->title . ' (' . $iv->year . ' ' . $iv->condition . ' Grade ' . ($iv->auction_grade ?? 'N/A') . ') estimated at ' . $iv->formatted_price . '. Link: ' . route('import-cars.show', $iv->id)) }}" 
+                                <a href="https://wa.me/94719114304?text={{ urlencode('Hello RN Enterprises, I am interested in Personal Import for: ' . $iv->title . ' (' . $iv->year . ' ' . $iv->condition . ' Grade ' . ($iv->auction_grade ?? 'N/A') . ') estimated at ' . $iv->formatted_price . '. Link: ' . route('import-cars.show', $iv->id)) }}" 
                                    target="_blank" 
                                    class="btn btn-danger rounded-pill px-3 py-2 fw-semibold d-flex align-items-center justify-content-center"
                                    title="Inquire via WhatsApp">
@@ -468,8 +468,8 @@
         </div>
 
         {{-- View All Personal Import Vehicles Button --}}
-        <div class="text-center mt-5">
-            <a href="{{ route('import-cars.index') }}" class="btn btn-outline-danger btn-lg px-5 py-3 rounded-pill fw-bold text-uppercase shadow-sm">
+        <div class="text-center mt-5 px-3">
+            <a href="{{ route('import-cars.index') }}" class="btn btn-outline-danger btn-lg px-4 px-md-5 py-3 rounded-pill fw-bold text-uppercase shadow-sm w-100 w-sm-auto text-wrap">
                 <i class="bi bi-airplane-engines me-2"></i> View All Personal Import Vehicles ({{ App\Models\ImportVehicle::where('status', 'Active')->count() }}) <i class="bi bi-arrow-right ms-2"></i>
             </a>
         </div>
@@ -604,7 +604,7 @@
                 <div class="mt-4 p-3 rounded-3 border border-danger border-opacity-25 bg-danger bg-opacity-10 text-center">
                     <h6 class="text-white fw-bold mb-1">Ready to import your vehicle?</h6>
                     <p class="text-secondary small mb-3">Speak with our dedicated direct import specialists today for a free price calculation.</p>
-                    <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I want to discuss importing a personal vehicle.') }}" 
+                    <a href="https://wa.me/94719114304?text={{ urlencode('Hello RN Enterprises, I want to discuss importing a personal vehicle.') }}" 
                        target="_blank" 
                        class="btn btn-success rounded-pill px-4 py-2 fw-semibold">
                         <i class="bi bi-whatsapp me-2"></i> Chat with Import Specialist
@@ -785,60 +785,54 @@
 
         observer.observe(counterEl);
 
-        // Happy Customer Slider Controls & Continuous Bi-directional Auto Sliding
+        // Happy Customer Slider Controls & Continuous Seamless Auto Sliding
         const track = document.getElementById('customerSliderTrack');
         const prevBtn = document.getElementById('custSlidePrev');
         const nextBtn = document.getElementById('custSlideNext');
 
         if (track) {
-            const scrollAmount = 300;
+            const scrollAmount = 320;
             if (prevBtn) {
                 prevBtn.addEventListener('click', function () {
+                    pauseAutoSlide();
                     track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
                 });
             }
             if (nextBtn) {
                 nextBtn.addEventListener('click', function () {
+                    pauseAutoSlide();
                     track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
                 });
             }
 
-            // Continuous ping-pong auto slide (Left-to-Right & Right-to-Left without stopping)
-            let slideDirection = 1; // 1 = right, -1 = left
-            let isUserClicking = false; // Only pause when user explicitly clicks/touches or opens modal
+            let isInteracting = false;
             let resumeTimeout = null;
-            let currentScrollPos = track.scrollLeft;
-
-            const scrollSpeed = 0.65; // Linear, slow and steady speed without jumping
+            const scrollSpeed = 0.85; // Smooth continuous motion
 
             function pauseAutoSlide() {
-                isUserClicking = true;
+                isInteracting = true;
                 if (resumeTimeout) clearTimeout(resumeTimeout);
                 resumeTimeout = setTimeout(() => {
-                    isUserClicking = false;
-                    currentScrollPos = track.scrollLeft;
-                }, 4000); // Resume 4 seconds after click
+                    isInteracting = false;
+                }, 3000); // Resume 3s after interaction
             }
 
-            // User click / touch event listeners
+            // Pause on hover or user drag/touch
+            track.addEventListener('mouseenter', () => { isInteracting = true; });
+            track.addEventListener('mouseleave', () => { isInteracting = false; });
             track.addEventListener('mousedown', pauseAutoSlide);
             track.addEventListener('touchstart', pauseAutoSlide, { passive: true });
-            if (prevBtn) prevBtn.addEventListener('click', pauseAutoSlide);
-            if (nextBtn) nextBtn.addEventListener('click', pauseAutoSlide);
 
             function loopSlide() {
-                if (!isUserClicking) {
+                if (!isInteracting) {
                     const maxScroll = track.scrollWidth - track.clientWidth;
-                    if (maxScroll > 10) {
-                        // Reverse direction seamlessly at boundaries
-                        if (track.scrollLeft >= maxScroll - 2) {
-                            slideDirection = -1; // Reverse back to left
-                        } else if (track.scrollLeft <= 2) {
-                            slideDirection = 1; // Reverse forward to right
+                    if (maxScroll > 5) {
+                        // When it reaches the very end, wrap smoothly to the start so all items keep rotating
+                        if (track.scrollLeft >= maxScroll - 1) {
+                            track.scrollLeft = 0;
+                        } else {
+                            track.scrollLeft += scrollSpeed;
                         }
-
-                        currentScrollPos += slideDirection * scrollSpeed;
-                        track.scrollLeft = currentScrollPos;
                     }
                 }
                 requestAnimationFrame(loopSlide);

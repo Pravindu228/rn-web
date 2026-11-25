@@ -28,7 +28,7 @@
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
-                <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I want to inquire about a custom personal vehicle import model.') }}" 
+                <a href="https://wa.me/94719114304?text={{ urlencode('Hello RN Enterprises, I want to inquire about a custom personal vehicle import model.') }}" 
                    target="_blank" class="btn btn-outline-danger px-4 py-2 rounded-pill fw-semibold shadow-sm">
                     <i class="bi bi-whatsapp text-success me-2"></i> Custom Model Request
                 </a>
@@ -185,7 +185,7 @@
                                    class="btn btn-outline-light flex-grow-1 rounded-pill py-2 fw-semibold text-center small">
                                     <i class="bi bi-file-text me-1"></i> Full Details
                                 </a>
-                                <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I am interested in Personal Import for: ' . $iv->title . ' (' . $iv->year . ' ' . $iv->condition . ' Grade ' . ($iv->auction_grade ?? 'N/A') . ') estimated at ' . $iv->formatted_price . '. Link: ' . route('import-cars.show', $iv->id)) }}" 
+                                <a href="https://wa.me/94719114304?text={{ urlencode('Hello RN Enterprises, I am interested in Personal Import for: ' . $iv->title . ' (' . $iv->year . ' ' . $iv->condition . ' Grade ' . ($iv->auction_grade ?? 'N/A') . ') estimated at ' . $iv->formatted_price . '. Link: ' . route('import-cars.show', $iv->id)) }}" 
                                    target="_blank" 
                                    class="btn btn-danger rounded-pill px-3 py-2 fw-semibold d-flex align-items-center justify-content-center"
                                    title="Inquire via WhatsApp">
@@ -209,7 +209,7 @@
             <h4 class="text-white fw-bold">No Personal Import Vehicles Found</h4>
             <p class="text-secondary">Try adjusting your filters or contact our import specialists directly for custom vehicle imports.</p>
             <a href="{{ route('import-cars.index') }}" class="btn btn-outline-danger rounded-pill px-4 me-2">Reset Filters</a>
-            <a href="https://wa.me/94774884304" target="_blank" class="btn btn-success rounded-pill px-4">Chat on WhatsApp</a>
+            <a href="https://wa.me/94719114304" target="_blank" class="btn btn-success rounded-pill px-4">Chat on WhatsApp</a>
         </div>
     @endif
 

@@ -154,7 +154,7 @@
                     Instagram
                 </a>
 
-                <a href="https://wa.me/94774884304" target="_blank" rel="noopener noreferrer">
+                <a href="https://wa.me/94719114304" target="_blank" rel="noopener noreferrer">
                     WhatsApp
                 </a>
 
