@@ -1,0 +1,197 @@
+<?php
+
+namespace App\Services\Tax;
+
+use App\Models\TaxFuelClass;
+use App\Models\TaxSetting;
+use App\Models\TaxXidBand;
+
+/**
+ * Sri Lanka vehicle import tax engine.
+ *
+ * A PHP port of VehicleSystem/tax_engine.py (`calculate` and `compute_xid`),
+ * which is verified to the rupee against CusDec GFC28-177860. Same order, same
+ * bases, same rule: a missing rate throws MissingRateException, never a guess.
+ *
+ *   CID = CIF x cid%
+ *   SUR = CID x sur%
+ *   XID = cc/kW x band rate (or flat band amount)
+ *   LXT = (CIF - threshold) x rate, excess only
+ *   VAT = ((CIF x 1.10) + CID + SUR + XID) x vat%   -- LXT excluded
+ *   SSL = same base x ssl%
+ *   VEL, COM = fixed per unit
+ */
+class TaxEngine
+{
+    public const AGE_BANDS = [
+        'le_1yr'   => 'Up to 1 year',
+        'yr1_to_3' => '1 – 3 years',
+        'over_3yr' => 'Over 3 years',
+    ];
+
+    /**
+     * @return array{cif_lkr: float, lines: array, vat_base: float, total_tax: float, landed: float, warnings: array}
+     */
+    public function calculate(TaxFuelClass $class, ?float $cc, ?float $kw, ?string $ageBand, float $cifLkr): array
+    {
+        $s = TaxSetting::map();
+        $setting = function (string $key) use ($s): float {
+            if (!isset($s[$key]) || $s[$key] === '') {
+                throw new MissingRateException("Tax setting '{$key}' is not configured.");
+            }
+            return (float) $s[$key];
+        };
+
+        $cidRate = $setting('cid_rate');
+        $surRate = $setting('sur_rate_on_cid');
+        $vatRate = $setting('vat_rate');
+        $sslRate = $setting('ssl_rate');
+        $uplift = $setting('vat_base_cif_uplift');
+
+        $cid = $cifLkr * $cidRate / 100;
+        $sur = $cid * $surRate / 100;
+        [$xid, $xidFormula] = $this->computeXid($class, $cc, $kw, $ageBand);
+        [$lxt, $lxtFormula] = $this->computeLxt($class, $cifLkr);
+
+        // LXT deliberately excluded from the VAT/SSL base -- verified on CusDec.
+        $cifUplifted = $cifLkr * (1 + $uplift / 100);
+        $vatBase = $cifUplifted + $cid + $sur + $xid;
+        $vat = $vatBase * $vatRate / 100;
+        $ssl = $vatBase * $sslRate / 100;
+        $vel = $setting('vel_per_unit');
+        $com = $setting('com_exm_sel');
+
+        $lines = [
+            ['code' => 'CID', 'name' => 'Customs Import Duty', 'formula' => 'CIF ' . $this->rs($cifLkr) . ' × ' . $this->pct($cidRate), 'amount' => $cid],
+            ['code' => 'SUR', 'name' => 'Surcharge on Customs Duty', 'formula' => 'CID ' . $this->rs($cid) . ' × ' . $this->pct($surRate), 'amount' => $sur],
+            ['code' => 'XID', 'name' => 'Excise Duty', 'formula' => $xidFormula, 'amount' => $xid],
+            ['code' => 'LXT', 'name' => 'Luxury Tax', 'formula' => $lxtFormula, 'amount' => $lxt],
+            ['code' => 'VAT', 'name' => 'Value Added Tax', 'formula' => 'VAT base ' . $this->rs($vatBase) . ' × ' . $this->pct($vatRate), 'amount' => $vat],
+            ['code' => 'SSL', 'name' => 'Social Security Contribution Levy', 'formula' => 'VAT base ' . $this->rs($vatBase) . ' × ' . $this->pct($sslRate), 'amount' => $ssl],
+            ['code' => 'VEL', 'name' => 'Vehicle Entitlement Levy', 'formula' => 'Fixed per vehicle', 'amount' => $vel],
+            ['code' => 'COM', 'name' => 'COM / EXM / SEL Fees', 'formula' => 'Fixed fee', 'amount' => $com],
+        ];
+
+        // Bases above stay unrounded (as in tax_engine.py); each line is then
+        // rounded to whole rupees and the total is the sum of those lines, the
+        // way the CusDec adds up (GFC28-177860 total = 11,297,688).
+        foreach ($lines as &$line) {
+            $line['amount'] = round($line['amount']);
+        }
+        unset($line);
+        $totalTax = array_sum(array_column($lines, 'amount'));
+
+        $warnings = [];
+        foreach (['XID' => $class->xid_status, 'LXT' => $class->lxt_status] as $label => $status) {
+            if (!in_array($status, ['CONFIRMED', 'GAZETTE_VERIFIED'], true)) {
+                $warnings[] = "{$label} rate for {$class->label} is not yet verified against a gazette.";
+            }
+        }
+
+        return [
+            'cif_lkr'   => $cifLkr,
+            'lines'     => $lines,
+            'vat_base'  => $vatBase,
+            'vat_base_formula' => '(CIF × ' . rtrim(rtrim(number_format(1 + $uplift / 100, 4), '0'), '.') . ' = ' . $this->rs($cifUplifted)
+                . ') + CID + SUR + XID. Luxury tax is not part of the VAT base.',
+            'total_tax' => $totalTax,
+            'landed'    => $cifLkr + $totalTax,
+            'warnings'  => $warnings,
+        ];
+    }
+
+    /** @return array{0: float, 1: string} amount and human-readable formula */
+    public function computeXid(TaxFuelClass $class, ?float $cc, ?float $kw, ?string $ageBand): array
+    {
+        if ($class->xid_status === 'MISSING') {
+            throw new MissingRateException("Excise duty table for {$class->label} is not available yet.");
+        }
+
+        $bands = $class->bands()->get();
+        $value = $class->basis === 'kw' ? $kw : $cc;
+        $unit = $class->unit;
+
+        if ($value === null || $value <= 0) {
+            throw new MissingRateException("Engine {$unit} is required for {$class->label}.");
+        }
+
+        if ($class->basis !== 'kw') {
+            foreach ($bands->where('kind', 'flat') as $band) {
+                if ($band->min_capacity <= $value && $value <= $band->max_capacity) {
+                    if ($band->rate === null) {
+                        throw new MissingRateException("No flat excise amount configured for {$band->min_capacity}–{$band->max_capacity} {$unit}.");
+                    }
+                    return [$band->rate, 'Flat amount for ' . number_format($band->min_capacity) . '–' . number_format($band->max_capacity) . " {$unit}"];
+                }
+            }
+        }
+
+        $perUnit = $bands->where('kind', 'per_unit')
+            ->sort(fn (TaxXidBand $a, TaxXidBand $b) => ($a->max_capacity === null) <=> ($b->max_capacity === null) ?: $a->max_capacity <=> $b->max_capacity)
+            ->values();
+
+        $lower = 0;
+        foreach ($perUnit as $band) {
+            if ($band->max_capacity === null || $value <= $band->max_capacity) {
+                $rate = $band->rate;
+                $ageText = '';
+
+                if ($class->requires_age) {
+                    if (!isset(self::AGE_BANDS[$ageBand ?? ''])) {
+                        throw new MissingRateException("Vehicle age is required for {$class->label}: the excise rate depends on it.");
+                    }
+                    $rate = match ($ageBand) {
+                        'le_1yr'   => $band->rate,
+                        'yr1_to_3' => $band->rate_1_3yr,
+                        'over_3yr' => $band->rate_over_3yr,
+                    };
+                    $ageText = ', ' . strtolower(self::AGE_BANDS[$ageBand]) . ' old';
+                }
+
+                if ($rate === null) {
+                    throw new MissingRateException("No excise rate configured for {$class->label} at " . number_format($value) . " {$unit}.");
+                }
+
+                $range = $band->max_capacity === null
+                    ? 'over ' . number_format($lower) . " {$unit}"
+                    : number_format($lower) . '–' . number_format($band->max_capacity) . " {$unit}";
+
+                return [
+                    $value * $rate,
+                    number_format($value) . " {$unit} × " . $this->rs($rate) . " per {$unit} ({$range} band{$ageText})",
+                ];
+            }
+            $lower = $band->max_capacity;
+        }
+
+        throw new MissingRateException("No excise band covers " . number_format($value) . " {$unit} for {$class->label}.");
+    }
+
+    /** @return array{0: float, 1: string} */
+    public function computeLxt(TaxFuelClass $class, float $cifLkr): array
+    {
+        if ($class->lxt_threshold === null || $class->lxt_rate === null || $class->lxt_status === 'MISSING') {
+            throw new MissingRateException("Luxury tax threshold for {$class->label} is not available yet.");
+        }
+
+        $excess = max(0.0, $cifLkr - $class->lxt_threshold);
+        if ($excess <= 0) {
+            return [0.0, 'CIF is below the ' . $this->rs($class->lxt_threshold) . ' threshold – no luxury tax'];
+        }
+
+        return [
+            $excess * $class->lxt_rate / 100,
+            '(CIF ' . $this->rs($cifLkr) . ' − ' . $this->rs($class->lxt_threshold) . ') × ' . $this->pct($class->lxt_rate),
+        ];
+    }
+
+    private function rs(float $amount): string
+    {
+        return 'Rs. ' . number_format($amount, 0);
+    }
+
+    private function pct(float $value): string
+    {
+        return rtrim(rtrim(number_format($value, 2), '0'), '.') . '%';
+    }
+}
