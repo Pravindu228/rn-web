@@ -252,6 +252,9 @@
                     <a href="tel:+94774884304" class="btn btn-outline-light py-2 fw-semibold rounded-pill">
                         <i class="bi bi-telephone-fill me-2 text-danger"></i> Call Import Office
                     </a>
+                    <a href="{{ route('tax-calculator') }}" class="btn btn-outline-danger py-2 fw-semibold rounded-pill">
+                        <i class="bi bi-calculator-fill me-2"></i> Estimate Import Tax
+                    </a>
                 </div>
 
                 {{-- Guarantee list --}}

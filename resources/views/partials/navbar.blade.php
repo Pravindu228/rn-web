@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top" data-bs-theme="dark">
+<nav class="navbar navbar-expand-xl navbar-dark custom-navbar sticky-top" data-bs-theme="dark">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center" href="{{ url('/') }}">
             <div class="navbar-logo-wrapper me-2">
@@ -14,7 +14,7 @@
         </button>
 
         <div class="collapse navbar-collapse" id="mainNav">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+            <ul class="navbar-nav ms-auto mb-2 mb-xl-0 align-items-xl-center">
                 <li class="nav-item">
                     <a class="nav-link {{ request()->is('/') ? 'active' : '' }}" href="{{ url('/') }}">Home</a>
                 </li>
@@ -25,6 +25,9 @@
                     <a class="nav-link {{ request()->is('import-cars*') ? 'active' : '' }}" href="{{ url('/import-cars') }}">
                         <span class="badge bg-danger me-1">Direct</span>Import Cars
                     </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->is('tax-calculator*') ? 'active' : '' }}" href="{{ url('/tax-calculator') }}">Tax Calculator</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link {{ request()->is('sell-car*') ? 'active' : '' }}" href="{{ url('/sell-car') }}">Sell Your Car</a>
