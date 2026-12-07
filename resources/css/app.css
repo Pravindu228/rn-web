@@ -3009,3 +3009,90 @@ h1, h2, h3, h4, h5, h6, .brand-font {
         font-size: 0.86rem;
     }
 }
+
+/* Tax calculator: rate tables & FAQ */
+.tx-info {
+    background: #ffffff;
+    color: #111111;
+    padding: 64px 0 80px;
+}
+
+.tx-info-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: clamp(24px, 3vw, 32px);
+    margin-bottom: 8px;
+}
+
+.tx-info-lead {
+    color: #666666;
+    margin-bottom: 24px;
+}
+
+.tx-rate-table {
+    border: 1px solid #ececec;
+    border-radius: 14px;
+    padding: 20px;
+    height: 100%;
+}
+
+.tx-rate-table h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.tx-rate-table th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #888888;
+    font-weight: 600;
+}
+
+.tx-rate-table td {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.tx-rate-note {
+    font-size: 12.5px;
+    color: #9a6700;
+    margin: 10px 0 0;
+}
+
+.tx-faq details {
+    border-bottom: 1px solid #ececec;
+}
+
+.tx-faq summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 0;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.tx-faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.tx-faq summary .bi {
+    color: #e50914;
+    transition: transform 0.2s ease;
+}
+
+.tx-faq details[open] summary .bi {
+    transform: rotate(45deg);
+}
+
+.tx-faq p {
+    color: #555555;
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 0 0 18px;
+    max-width: 860px;
+}

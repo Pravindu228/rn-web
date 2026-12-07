@@ -1,8 +1,11 @@
 @extends('layout')
 
-@section('title', 'RN Enterprises PVT LTD | Premier Vehicle Marketplace')
+@section('title', 'RN Enterprises PVT LTD | Cars for Sale & Vehicle Import in Sri Lanka')
+@section('meta_description', 'RN Enterprises PVT LTD, Akuressa – brand new and reconditioned cars for sale, direct vehicle imports from Japan auctions and a free Sri Lanka vehicle import tax calculator. Call +94 77 488 4304.')
 
 @section('content')
+
+<h1 class="visually-hidden">RN Enterprises PVT LTD – Cars for Sale, Vehicle Import &amp; Tax Calculator in Sri Lanka</h1>
 
 {{-- Image Slider --}}
 @php

@@ -1,7 +1,7 @@
 @extends('layout')
 
-@section('title', 'Browse Available Cars | RN Enterprises PVT LTD')
-@section('meta_description', 'Browse our inventory of premium brand new and reconditioned cars for sale at RN Enterprises PVT LTD Sri Lanka. Filter by brand, price, year, and fuel type.')
+@section('title', 'Cars for Sale in Sri Lanka – Brand New & Reconditioned | RN Enterprises')
+@section('meta_description', 'Browse brand new and reconditioned cars for sale in Sri Lanka at RN Enterprises PVT LTD, Akuressa. Toyota, Honda, Suzuki, Nissan and more – filter by brand, price, year and fuel type.')
 
 @section('content')
 

@@ -1,7 +1,7 @@
 @extends('layout')
 
-@section('title', 'Direct Personal Import Vehicles | Auction & Permit Orders | RN Enterprises PVT LTD')
-@section('meta_description', 'Explore verified vehicles available for direct personal import under permit or auction orders from Japan and the UK through RN Enterprises PVT LTD.')
+@section('title', 'Import Vehicles from Japan to Sri Lanka – Auction & Permit | RN Enterprises')
+@section('meta_description', 'Direct personal vehicle imports from Japan and the UK to Sri Lanka by RN Enterprises PVT LTD. Verified auction grades, permit orders and full import tax estimates.')
 
 @section('content')
 
