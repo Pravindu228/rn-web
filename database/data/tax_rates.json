@@ -1,0 +1,241 @@
+{
+  "meta": {
+    "gazette": "2421/44 of 31.01.2025",
+    "last_updated": "2026-08-16",
+    "note": "Rates change by gazette several times a year. Update this file, never the engine.",
+    "gazettes_on_file": [
+      "2418/43 (10 Jan 2025)",
+      "2421/42 (31 Jan 2025)",
+      "2421/41 (31 Jan 2025)",
+      "amendments effective 29 Apr 2025 (XID + LXT)"
+    ]
+  },
+  "duties": {
+    "cid_rate": 0.3,
+    "sur_rate_on_cid": 0.5,
+    "vat_rate": 0.18,
+    "ssl_rate": 0.025,
+    "vat_base_cif_uplift": 1.1,
+    "vel_per_unit": 15000,
+    "com_exm_sel": 4000,
+    "_comment": "VAT/SSL base = (CIF * 1.10) + CID + SUR + XID. LXT is EXCLUDED from that base."
+  },
+  "xid": {
+    "petrol": {
+      "status": "CONFIRMED",
+      "basis": "cc",
+      "flat_bands": [
+        [
+          600,
+          900,
+          1992000
+        ]
+      ],
+      "per_cc": [
+        [
+          1000,
+          2450
+        ],
+        [
+          1300,
+          3850
+        ],
+        [
+          1500,
+          4450
+        ],
+        [
+          1600,
+          5150
+        ],
+        [
+          1800,
+          6400
+        ],
+        [
+          2000,
+          7700
+        ],
+        [
+          2500,
+          8450
+        ],
+        [
+          2750,
+          9650
+        ],
+        [
+          3000,
+          10850
+        ],
+        [
+          4000,
+          12050
+        ],
+        [
+          null,
+          13300
+        ]
+      ]
+    },
+    "hybrid": {
+      "status": "UNVERIFIED_KEI_BAND",
+      "basis": "cc",
+      "flat_bands": [
+        [
+          600,
+          900,
+          1810900
+        ]
+      ],
+      "per_cc": [
+        [
+          1000,
+          null
+        ],
+        [
+          1300,
+          2750
+        ],
+        [
+          1500,
+          3450
+        ],
+        [
+          1600,
+          4800
+        ],
+        [
+          1800,
+          6300
+        ],
+        [
+          2000,
+          6900
+        ],
+        [
+          2500,
+          7250
+        ],
+        [
+          2750,
+          8450
+        ],
+        [
+          3000,
+          9650
+        ],
+        [
+          4000,
+          10850
+        ],
+        [
+          null,
+          12050
+        ]
+      ]
+    },
+    "ev": {
+      "status": "GAZETTE_VERIFIED",
+      "source": "Excise (Special Provisions) Act order effective 29 Apr 2025, amending Gazette 2418/43 as amended by 2421/42. HS 8703.80.71-.78.",
+      "basis": "kw",
+      "requires_age": true,
+      "_comment": "Rate depends on kW band AND age. A 1-3 year old 120kW car is 63,420/kW, not 41,630 -- 52% more. Never price one without the age.",
+      "per_kw_by_age": [
+        {
+          "kw_max": 50,
+          "hs": "8703.80.71/.72",
+          "le_1yr": 30770,
+          "yr1_to_3": 43440,
+          "over_3yr": 57960
+        },
+        {
+          "kw_max": 100,
+          "hs": "8703.80.73/.74",
+          "le_1yr": 40970,
+          "yr1_to_3": 43440,
+          "over_3yr": 86880
+        },
+        {
+          "kw_max": 200,
+          "hs": "8703.80.75/.76",
+          "le_1yr": 41630,
+          "yr1_to_3": 63420,
+          "over_3yr": 130440
+        },
+        {
+          "kw_max": null,
+          "hs": "8703.80.77/.78",
+          "le_1yr": 111090,
+          "yr1_to_3": 139440,
+          "over_3yr": 173880
+        }
+      ]
+    },
+    "diesel": {
+      "status": "MISSING",
+      "basis": "cc",
+      "per_cc": [],
+      "_comment": "Conventional diesel car (8703.3x). STILL MISSING -- the gazettes on hand cover only the 8703.80 electric schedule. A diesel SERIES hybrid is a different class: see diesel_series_hybrid."
+    },
+    "diesel_series_hybrid": {
+      "status": "GAZETTE_VERIFIED",
+      "source": "Same order, HS 8703.80.81-.88.",
+      "basis": "kw",
+      "requires_age": true,
+      "per_kw_by_age": [
+        {
+          "kw_max": 50,
+          "hs": "8703.80.81/.82",
+          "le_1yr": 36920,
+          "yr1_to_3": 52130,
+          "over_3yr": 69550
+        },
+        {
+          "kw_max": 100,
+          "hs": "8703.80.83/.84",
+          "le_1yr": 49160,
+          "yr1_to_3": 52130,
+          "over_3yr": 104260
+        },
+        {
+          "kw_max": 200,
+          "hs": "8703.80.85/.86",
+          "le_1yr": 49960,
+          "yr1_to_3": 76100,
+          "over_3yr": 156530
+        },
+        {
+          "kw_max": null,
+          "hs": "8703.80.87/.88",
+          "le_1yr": 133310,
+          "yr1_to_3": 167330,
+          "over_3yr": 208660
+        }
+      ]
+    }
+  },
+  "lxt": {
+    "petrol": {
+      "threshold": 5000000,
+      "rate": 1.0,
+      "status": "CONFIRMED"
+    },
+    "hybrid": {
+      "threshold": 5500000,
+      "rate": 0.8,
+      "status": "CONFIRMED"
+    },
+    "ev": {
+      "threshold": 6000000,
+      "rate": 0.6,
+      "status": "GAZETTE_VERIFIED",
+      "source": "Luxury Tax on Motor Vehicles order effective 29 Apr 2025, amending 2147/72 as amended by 2421/41. HS 8703.80.7x: threshold Rs 6.0 Mn, 60%."
+    },
+    "diesel": {
+      "threshold": null,
+      "rate": null,
+      "status": "MISSING"
+    }
+  }
+}

@@ -4,10 +4,12 @@ use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HappyCustomerController as AdminHappyCustomerController;
 use App\Http\Controllers\Admin\ImportVehicleController as AdminImportVehicleController;
+use App\Http\Controllers\Admin\TaxRateController as AdminTaxRateController;
 use App\Http\Controllers\Admin\VehicleController as AdminVehicleController;
 use App\Http\Controllers\HappyCustomerController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ImportVehiclePublicController;
+use App\Http\Controllers\TaxCalculatorController;
 use App\Http\Controllers\VehicleController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +25,8 @@ Route::get('/cars/{id}', [VehicleController::class, 'show'])->name('cars.show');
 Route::get('/import-cars', [ImportVehiclePublicController::class, 'index'])->name('import-cars.index');
 Route::get('/import-cars/{id}', [ImportVehiclePublicController::class, 'show'])->name('import-cars.show');
 Route::get('/happy-customers', [HappyCustomerController::class, 'index'])->name('happy-customers.index');
+Route::get('/tax-calculator', [TaxCalculatorController::class, 'index'])->name('tax-calculator');
+Route::get('/tax-calculator/result', [TaxCalculatorController::class, 'result'])->name('tax-calculator.result');
 
 Route::get('/about', fn () => view('about'))->name('about');
 Route::get('/sell-car', fn () => view('sell-car'))->name('sell-car');
@@ -78,5 +82,16 @@ Route::prefix('rnpvtadminen')->name('admin.')->group(function () {
         Route::delete('/import-cars/{id}', [AdminImportVehicleController::class, 'destroy'])->name('import-cars.destroy');
         Route::patch('/import-cars/{id}/status', [AdminImportVehicleController::class, 'updateStatus'])->name('import-cars.status');
         Route::delete('/import-cars/{vehicle}/images/{image}', [AdminImportVehicleController::class, 'destroyImage'])->name('import-cars.images.destroy');
+
+        // Vehicle Import Tax Rates (used by the public Tax Calculator)
+        Route::get('/tax-rates', [AdminTaxRateController::class, 'index'])->name('tax-rates.index');
+        Route::put('/tax-rates/settings', [AdminTaxRateController::class, 'updateSettings'])->name('tax-rates.settings');
+        Route::get('/tax-rates/export', [AdminTaxRateController::class, 'export'])->name('tax-rates.export');
+        Route::post('/tax-rates/import', [AdminTaxRateController::class, 'import'])->name('tax-rates.import');
+        Route::get('/tax-rates/classes/{fuelClass}', [AdminTaxRateController::class, 'editClass'])->name('tax-rates.classes.edit');
+        Route::put('/tax-rates/classes/{fuelClass}', [AdminTaxRateController::class, 'updateClass'])->name('tax-rates.classes.update');
+        Route::post('/tax-rates/classes/{fuelClass}/bands', [AdminTaxRateController::class, 'storeBand'])->name('tax-rates.bands.store');
+        Route::put('/tax-rates/bands/{band}', [AdminTaxRateController::class, 'updateBand'])->name('tax-rates.bands.update');
+        Route::delete('/tax-rates/bands/{band}', [AdminTaxRateController::class, 'destroyBand'])->name('tax-rates.bands.destroy');
     });
 });

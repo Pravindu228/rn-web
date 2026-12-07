@@ -232,6 +232,12 @@
                 <i class="bi bi-plus-square-fill"></i> Add Import Vehicle
             </a>
 
+            <div class="text-muted small text-uppercase px-3 mt-3 mb-2" style="font-size: 0.7rem; letter-spacing: 0.8px;">Tax Calculator</div>
+
+            <a href="{{ route('admin.tax-rates.index') }}" class="admin-nav-item {{ request()->routeIs('admin.tax-rates.*') ? 'active' : '' }}">
+                <i class="bi bi-calculator-fill"></i> Tax Rates
+            </a>
+
             <div class="text-muted small text-uppercase px-3 mt-3 mb-2" style="font-size: 0.7rem; letter-spacing: 0.8px;">Customers</div>
 
             <a href="{{ route('admin.happy-customers.index') }}" class="admin-nav-item {{ request()->routeIs('admin.happy-customers.*') ? 'active' : '' }}">
