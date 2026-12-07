@@ -1,7 +1,7 @@
 @extends('layout')
 
-@section('title', 'Happy Customers | RN Enterprises PVT LTD')
-@section('meta_description', 'Meet our happy customers who trusted RN Enterprises PVT LTD for brand new and reconditioned vehicle sales and direct auction imports.')
+@section('title', 'Happy Customers | RN Enterprises PVT LTD, Sri Lanka')
+@section('meta_description', 'Vehicle handovers and reviews from happy RN Enterprises PVT LTD customers across Sri Lanka – brand new, reconditioned and directly imported vehicles.')
 
 @section('content')
 {{-- Page Header --}}

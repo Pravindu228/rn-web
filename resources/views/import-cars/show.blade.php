@@ -1,7 +1,14 @@
 @extends('layout')
 
-@section('title', $vehicle->title . ' (Direct Personal Import) | RN Enterprises PVT LTD')
-@section('meta_description', 'Direct Personal Import specifications, auction grade, permit order details, and pricing for ' . $vehicle->title . ' at RN Enterprises PVT LTD.')
+@section('title', 'Import ' . $vehicle->title . ' to Sri Lanka – Japan Auction | RN Enterprises')
+@section('meta_description', \App\Support\Seo::vehicleDescription($vehicle, 'Direct personal import to Sri Lanka by RN Enterprises PVT LTD. Auction grade, photos and price.'))
+@section('og_type', 'product')
+@section('og_image', $vehicle->featured_image_url)
+
+@push('structured_data')
+{!! \App\Support\Seo::jsonLd(\App\Support\Seo::carSchema($vehicle, route('import-cars.show', $vehicle->id), 'https://schema.org/PreOrder')) !!}
+{!! \App\Support\Seo::jsonLd(\App\Support\Seo::breadcrumbs(['Home' => url('/'), 'Import Vehicles' => route('import-cars.index'), $vehicle->title => null])) !!}
+@endpush
 
 @section('content')
 

@@ -1,7 +1,14 @@
 @extends('layout')
 
-@section('title', $vehicle->title . ' | RN Enterprises PVT LTD')
-@section('meta_description', 'View details, specifications, images, and price for ' . $vehicle->title . ' available at RN Enterprises PVT LTD Sri Lanka.')
+@section('title', $vehicle->title . ' for Sale in Sri Lanka' . ($vehicle->price ? ' – Rs. ' . number_format($vehicle->price) : '') . ' | RN Enterprises')
+@section('meta_description', \App\Support\Seo::vehicleDescription($vehicle, 'For sale at RN Enterprises PVT LTD, Akuressa. View photos, specs and price.'))
+@section('og_type', 'product')
+@section('og_image', $vehicle->featured_image_url)
+
+@push('structured_data')
+{!! \App\Support\Seo::jsonLd(\App\Support\Seo::carSchema($vehicle, route('cars.show', $vehicle->id), 'https://schema.org/InStock')) !!}
+{!! \App\Support\Seo::jsonLd(\App\Support\Seo::breadcrumbs(['Home' => url('/'), 'Cars for Sale' => route('cars.index'), $vehicle->title => null])) !!}
+@endpush
 
 @section('content')
 

@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-LK">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'RN Enterprises PVT LTD | Quality Vehicles in Sri Lanka')</title>
-    <meta name="description" content="@yield('meta_description', 'RN Enterprises PVT LTD - Premier automotive dealership in Sri Lanka offering high-quality brand new, reconditioned, and verified pre-owned vehicles with trusted warranty and aftersales support.')">
+    @include('partials.seo')
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

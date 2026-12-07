@@ -1,6 +1,7 @@
 @extends('layout')
 
-@section('title', 'Contact Us | RN Enterprises PVT LTD')
+@section('title', 'Contact RN Enterprises | Vehicle Showroom in Paraduwa, Akuressa')
+@section('meta_description', 'Contact RN Enterprises PVT LTD, Paraduwa, Akuressa, Sri Lanka. Call +94 77 488 4304 or +94 77 254 5144, WhatsApp us, or email for vehicle sales, imports and tax quotations. Open daily 8:30 AM – 6:00 PM.')
 
 @section('content')
 
