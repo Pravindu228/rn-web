@@ -5,6 +5,8 @@
 
 @section('content')
 
+<div id="snowfall-overlay" class="snowfall-overlay" aria-hidden="true"></div>
+
 <h1 class="visually-hidden">RN Enterprises PVT LTD – Cars for Sale, Vehicle Import &amp; Tax Calculator in Sri Lanka</h1>
 
 {{-- Image Slider --}}
