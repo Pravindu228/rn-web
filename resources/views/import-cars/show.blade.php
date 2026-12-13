@@ -1,7 +1,14 @@
 @extends('layout')
 
-@section('title', $vehicle->title . ' (Direct Personal Import) | RN Enterprises PVT LTD')
-@section('meta_description', 'Direct Personal Import specifications, auction grade, permit order details, and pricing for ' . $vehicle->title . ' at RN Enterprises PVT LTD.')
+@section('title', 'Import ' . $vehicle->title . ' to Sri Lanka – Japan Auction | RN Enterprises')
+@section('meta_description', \App\Support\Seo::vehicleDescription($vehicle, 'Direct personal import to Sri Lanka by RN Enterprises PVT LTD. Auction grade, photos and price.'))
+@section('og_type', 'product')
+@section('og_image', $vehicle->featured_image_url)
+
+@push('structured_data')
+{!! \App\Support\Seo::jsonLd(\App\Support\Seo::carSchema($vehicle, route('import-cars.show', $vehicle->id), 'https://schema.org/PreOrder')) !!}
+{!! \App\Support\Seo::jsonLd(\App\Support\Seo::breadcrumbs(['Home' => url('/'), 'Import Vehicles' => route('import-cars.index'), $vehicle->title => null])) !!}
+@endpush
 
 @section('content')
 
@@ -41,7 +48,7 @@
             </div>
 
             <div>
-                <a href="https://wa.me/94719114304?text={{ urlencode('Hello RN Enterprises, I want to discuss importing: ' . $vehicle->title . ' (' . $vehicle->year . ' ' . $vehicle->condition . ' Grade ' . ($vehicle->auction_grade ?? 'N/A') . '). Estimated price: ' . $vehicle->formatted_price) }}" 
+                <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I want to discuss importing: ' . $vehicle->title . ' (' . $vehicle->year . ' ' . $vehicle->condition . ' Grade ' . ($vehicle->auction_grade ?? 'N/A') . '). Estimated price: ' . $vehicle->formatted_price) }}"
                    target="_blank" class="btn btn-danger px-4 py-2 rounded-pill fw-bold shadow">
                     <i class="bi bi-whatsapp me-2"></i> Inquire Direct Import
                 </a>
@@ -245,11 +252,11 @@
 
                 {{-- CTAs --}}
                 <div class="d-grid gap-2 mb-3">
-                    <a href="https://wa.me/94719114304?text={{ urlencode('Hello RN Enterprises, I am interested in Personal Import for: ' . $vehicle->title . ' (' . $vehicle->year . ' ' . $vehicle->condition . ' Grade ' . ($vehicle->auction_grade ?? 'N/A') . '). Estimated price: ' . $vehicle->formatted_price . '. Link: ' . url()->current()) }}" 
+                    <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I am interested in Personal Import for: ' . $vehicle->title . ' (' . $vehicle->year . ' ' . $vehicle->condition . ' Grade ' . ($vehicle->auction_grade ?? 'N/A') . '). Estimated price: ' . $vehicle->formatted_price . '. Link: ' . url()->current()) }}"
                        target="_blank" class="btn btn-success py-3 fw-bold rounded-pill shadow-sm">
                         <i class="bi bi-whatsapp me-2 fs-5"></i> Inquire via WhatsApp
                     </a>
-                    <a href="tel:+94774884304" class="btn btn-outline-light py-2 fw-semibold rounded-pill">
+                    <a href="tel:0774884304" class="btn btn-outline-light py-2 fw-semibold rounded-pill">
                         <i class="bi bi-telephone-fill me-2 text-danger"></i> Call Import Office
                     </a>
                     <a href="{{ route('tax-calculator') }}" class="btn btn-outline-danger py-2 fw-semibold rounded-pill">

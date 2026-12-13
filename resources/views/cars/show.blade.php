@@ -1,7 +1,14 @@
 @extends('layout')
 
-@section('title', $vehicle->title . ' | RN Enterprises PVT LTD')
-@section('meta_description', 'View details, specifications, images, and price for ' . $vehicle->title . ' available at RN Enterprises PVT LTD Sri Lanka.')
+@section('title', $vehicle->title . ' for Sale in Sri Lanka' . ($vehicle->price ? ' – Rs. ' . number_format($vehicle->price) : '') . ' | RN Enterprises')
+@section('meta_description', \App\Support\Seo::vehicleDescription($vehicle, 'For sale at RN Enterprises PVT LTD, Akuressa. View photos, specs and price.'))
+@section('og_type', 'product')
+@section('og_image', $vehicle->featured_image_url)
+
+@push('structured_data')
+{!! \App\Support\Seo::jsonLd(\App\Support\Seo::carSchema($vehicle, route('cars.show', $vehicle->id), 'https://schema.org/InStock')) !!}
+{!! \App\Support\Seo::jsonLd(\App\Support\Seo::breadcrumbs(['Home' => url('/'), 'Cars for Sale' => route('cars.index'), $vehicle->title => null])) !!}
+@endpush
 
 @section('content')
 
@@ -155,12 +162,12 @@
 
                 {{-- Action CTAs --}}
                 <div class="d-grid gap-2 mb-4">
-                    <a href="https://wa.me/94719114304?text={{ urlencode('Hello RN Enterprises, I am interested in: ' . $vehicle->title . ' (Ref #RN-' . str_pad($vehicle->id, 5, '0', STR_PAD_LEFT) . ') listed at ' . $vehicle->formatted_price . '. Link: ' . url()->current()) }}"
+                    <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I am interested in: ' . $vehicle->title . ' (Ref #RN-' . str_pad($vehicle->id, 5, '0', STR_PAD_LEFT) . ') listed at ' . $vehicle->formatted_price . '. Link: ' . url()->current()) }}"
                        target="_blank" class="btn btn-success py-2 fw-semibold rounded-pill shadow-sm">
                         <i class="bi bi-whatsapp me-2"></i> Inquire via WhatsApp
                     </a>
 
-                    <a href="tel:+94112345678" class="btn btn-danger py-2 fw-semibold rounded-pill shadow-sm">
+                    <a href="tel:0774884304" class="btn btn-danger py-2 fw-semibold rounded-pill shadow-sm">
                         <i class="bi bi-telephone-fill me-2"></i> Call RN Enterprises Showroom
                     </a>
                 </div>

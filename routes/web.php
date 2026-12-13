@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\VehicleController as AdminVehicleController;
 use App\Http\Controllers\HappyCustomerController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ImportVehiclePublicController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TaxCalculatorController;
 use App\Http\Controllers\VehicleController;
 use Illuminate\Support\Facades\Route;
@@ -27,6 +28,9 @@ Route::get('/import-cars/{id}', [ImportVehiclePublicController::class, 'show'])-
 Route::get('/happy-customers', [HappyCustomerController::class, 'index'])->name('happy-customers.index');
 Route::get('/tax-calculator', [TaxCalculatorController::class, 'index'])->name('tax-calculator');
 Route::get('/tax-calculator/result', [TaxCalculatorController::class, 'result'])->name('tax-calculator.result');
+
+Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
 Route::get('/about', fn () => view('about'))->name('about');
 Route::get('/sell-car', fn () => view('sell-car'))->name('sell-car');

@@ -1,6 +1,7 @@
 @extends('layout')
 
-@section('title', 'Sell Your Car | RN Enterprises PVT LTD')
+@section('title', 'Sell Your Car in Sri Lanka | Fair Valuation | RN Enterprises')
+@section('meta_description', 'Sell your car quickly at a fair price with RN Enterprises PVT LTD, Akuressa. Free vehicle valuation and hassle-free paperwork across Sri Lanka.')
 
 @section('content')
 

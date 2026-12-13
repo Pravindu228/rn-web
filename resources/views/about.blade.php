@@ -1,6 +1,7 @@
 @extends('layout')
 
-@section('title', 'About Us | RN Enterprises PVT LTD')
+@section('title', 'About RN Enterprises PVT LTD | Trusted Vehicle Dealer in Akuressa, Sri Lanka')
+@section('meta_description', 'Learn about RN Enterprises PVT LTD – a trusted vehicle sales and import company in Paraduwa, Akuressa, Sri Lanka, offering quality brand new and reconditioned cars and Japan auction imports.')
 
 @section('content')
 

@@ -115,8 +115,7 @@
 
                     <p>
                         <strong>Phone</strong><br>
-                        +94 77 488 4304 <br>
-                        +94 77 254 5144
+                        0774884304
                     </p>
 
                     <p>
@@ -154,7 +153,7 @@
                     Instagram
                 </a>
 
-                <a href="https://wa.me/94719114304" target="_blank" rel="noopener noreferrer">
+                <a href="https://wa.me/94774884304" target="_blank" rel="noopener noreferrer">
                     WhatsApp
                 </a>
 

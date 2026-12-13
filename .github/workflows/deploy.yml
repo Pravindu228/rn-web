@@ -1,0 +1,26 @@
+﻿
+name: Deploy RN Enterprises to AWS
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Deploy Laravel Application
+        run: |
+          set -e
+          cd /var/www/rn-web
+          GIT_SSH_COMMAND='ssh -i ~/.ssh/rn_web_deploy_key -o IdentitiesOnly=yes' git pull --ff-only origin main
+          composer install --no-dev --optimize-autoloader
+          npm ci
+          npm run build
+          php artisan migrate --force
+          php artisan optimize:clear
+          php artisan config:cache
+          php artisan route:cache
+          php artisan view:cache

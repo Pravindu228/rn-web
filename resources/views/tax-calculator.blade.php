@@ -1,7 +1,8 @@
 @extends('layout')
 
-@section('title', 'Vehicle Import Tax Calculator | RN Enterprises PVT LTD')
-@section('meta_description', 'Estimate Sri Lanka vehicle import taxes – Customs Duty, Surcharge, Excise Duty, Luxury Tax, VAT and SSCL – from the CIF value in Yen, Rupees or US Dollars.')
+@section('title', 'Vehicle Import Tax Calculator Sri Lanka ' . now()->year . ' – Excise, Customs & VAT | RN Enterprises')
+@section('canonical', route('tax-calculator'))
+@section('meta_description', 'Free Sri Lanka vehicle import tax calculator. Enter the CIF value in Yen, Rupees or USD and see Customs Duty, Surcharge, Excise Duty per cc / kW, Luxury Tax, VAT and SSCL for petrol, hybrid and e-POWER vehicles.')
 
 @php
     $q = fn ($key, $default = null) => request()->query($key, $default);
@@ -17,9 +18,9 @@
 
 <section class="tx-hero">
     <div class="container">
-        <span class="about-label">IMPORT TAX CALCULATOR</span>
+        <span class="about-label">SRI LANKA VEHICLE IMPORT TAX CALCULATOR</span>
         <h1>How much tax will my car cost?</h1>
-        <p>Three quick steps. Get the full Sri Lanka import tax breakdown instantly – in Yen, Rupees or Dollars.</p>
+        <p>Three quick steps. Get the full Sri Lanka vehicle import tax breakdown instantly – Customs Duty, Excise Duty, Luxury Tax, VAT and SSCL – in Yen, Rupees or Dollars.</p>
     </div>
 </section>
 
@@ -169,6 +170,80 @@
         </div>
     </div>
 </section>
+
+{{-- ================= RATES & FAQ (also what search engines read) ================= --}}
+<section class="tx-info">
+    <div class="container">
+        @if(count($rateTables))
+            <h2 class="tx-info-title">Sri Lanka vehicle excise duty rates {{ now()->year }}</h2>
+            <p class="tx-info-lead">Excise duty is usually the largest import tax. These are the rates the calculator above uses{{ $gazette ? ' (Gazette ' . $gazette . ')' : '' }}.</p>
+            <div class="row g-4">
+                @foreach($rateTables as $t)
+                    <div class="{{ count($t['columns']) > 1 ? 'col-12' : 'col-lg-6' }}">
+                        <div class="tx-rate-table">
+                            <h3>{{ $t['label'] }} – excise duty per {{ $t['unit'] }}</h3>
+                            <div class="table-responsive">
+                                <table class="table mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">{{ $t['unit'] === 'kW' ? 'Motor power' : 'Engine capacity' }}</th>
+                                            @foreach($t['columns'] as $col)<th scope="col" class="text-end">{{ $col }}</th>@endforeach
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach($t['rows'] as [$range, $values])
+                                            <tr>
+                                                <td>{{ $range }}</td>
+                                                @foreach($values as $v)<td class="text-end">{{ $v }}</td>@endforeach
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                            @unless($t['verified'])
+                                <p class="tx-rate-note"><i class="bi bi-exclamation-circle"></i> Not yet confirmed against the gazette – contact us before relying on these rates.</p>
+                            @endunless
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+
+        <h2 class="tx-info-title mt-5">Frequently asked questions</h2>
+        <div class="tx-faq">
+            @foreach($faqs as $faq)
+                <details @if($loop->first) open @endif>
+                    <summary>{{ $faq['q'] }} <i class="bi bi-plus-lg"></i></summary>
+                    <p>{{ $faq['a'] }}</p>
+                </details>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+@push('structured_data')
+{!! \App\Support\Seo::jsonLd([
+    '@context' => 'https://schema.org',
+    '@type' => 'WebApplication',
+    'name' => 'Sri Lanka Vehicle Import Tax Calculator',
+    'url' => route('tax-calculator'),
+    'applicationCategory' => 'FinanceApplication',
+    'operatingSystem' => 'Any',
+    'description' => 'Estimate Customs Duty, Surcharge, Excise Duty, Luxury Tax, VAT and SSCL for importing a petrol, hybrid or e-POWER vehicle to Sri Lanka from the CIF value in JPY, LKR or USD.',
+    'offers' => ['@type' => 'Offer', 'price' => 0, 'priceCurrency' => 'LKR'],
+    'provider' => ['@id' => url('/') . '#business'],
+]) !!}
+{!! \App\Support\Seo::jsonLd([
+    '@context' => 'https://schema.org',
+    '@type' => 'FAQPage',
+    'mainEntity' => array_map(fn ($f) => [
+        '@type' => 'Question',
+        'name' => $f['q'],
+        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']],
+    ], $faqs),
+]) !!}
+{!! \App\Support\Seo::jsonLd(\App\Support\Seo::breadcrumbs(['Home' => url('/'), 'Vehicle Import Tax Calculator' => null])) !!}
+@endpush
 
 {{-- Mobile: keep the total in view while scrolling the form --}}
 <button type="button" class="tx-mobile-total" id="mobileTotal" hidden>

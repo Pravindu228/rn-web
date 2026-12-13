@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-LK">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'RN Enterprises PVT LTD | Quality Vehicles in Sri Lanka')</title>
-    <meta name="description" content="@yield('meta_description', 'RN Enterprises PVT LTD - Premier automotive dealership in Sri Lanka offering high-quality brand new, reconditioned, and verified pre-owned vehicles with trusted warranty and aftersales support.')">
+    @include('partials.seo')
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+    <link rel="icon" type="image/png" href="{{ asset('rn-favicon.png') }}">
+    <link rel="shortcut icon" href="{{ asset('rn-favicon.ico') }}">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
@@ -47,7 +47,7 @@
     @include('partials.footer')
 
     {{-- Floating WhatsApp Action Button --}}
-    <a href="https://wa.me/94719114304?text={{ urlencode('Hello RN Enterprises, I would like to inquire about your vehicles.') }}" 
+    <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I would like to inquire about your vehicles.') }}"
        class="whatsapp-float" 
        target="_blank" 
        rel="noopener noreferrer" 
