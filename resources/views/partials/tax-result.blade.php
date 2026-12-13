@@ -77,7 +77,7 @@
             <div class="tx-alert"><i class="bi bi-exclamation-triangle-fill"></i> {{ $w }}</div>
         @endforeach
 
-        <a href="https://wa.me/94719114304?text={{ urlencode('Hello RN Enterprises, I used your tax calculator: ' . $selected->label . ', ' . $capText . ', CIF ' . $rs($result['cif_lkr']) . ', estimated tax ' . $rs($total) . '. Can you give me an exact quotation?') }}"
+        <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I used your tax calculator: ' . $selected->label . ', ' . $capText . ', CIF ' . $rs($result['cif_lkr']) . ', estimated tax ' . $rs($total) . '. Can you give me an exact quotation?') }}"
            target="_blank" rel="noopener" class="tx-cta">
             <i class="bi bi-whatsapp"></i> Get an exact quotation on WhatsApp
         </a>
@@ -89,7 +89,7 @@
         <h3>Let us calculate this one for you</h3>
         <p>We don't have confirmed rates for this vehicle yet, so we won't show a figure we can't stand behind.</p>
         <p class="tx-missing-reason">{{ $missing }}</p>
-        <a href="https://wa.me/94719114304?text={{ urlencode('Hello RN Enterprises, I need an import tax estimate for a ' . ($selected?->label ?? 'vehicle') . '.') }}"
+        <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I need an import tax estimate for a ' . ($selected?->label ?? 'vehicle') . '.') }}"
            target="_blank" rel="noopener" class="tx-cta">
             <i class="bi bi-whatsapp"></i> Ask us on WhatsApp
         </a>

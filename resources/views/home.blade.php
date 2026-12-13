@@ -1,7 +1,7 @@
 @extends('layout')
 
 @section('title', 'RN Enterprises PVT LTD | Cars for Sale & Vehicle Import in Sri Lanka')
-@section('meta_description', 'RN Enterprises PVT LTD, Akuressa – brand new and reconditioned cars for sale, direct vehicle imports from Japan auctions and a free Sri Lanka vehicle import tax calculator. Call +94 77 488 4304.')
+@section('meta_description', 'RN Enterprises PVT LTD, Akuressa – brand new and reconditioned cars for sale, direct vehicle imports from Japan auctions and a free Sri Lanka vehicle import tax calculator. Call 0774884304.')
 
 @section('content')
 
@@ -316,7 +316,7 @@
             </div>
 
             <div>
-                <a href="https://wa.me/94719114304?text={{ urlencode('Hello RN Enterprises, I would like to inquire about personal import vehicle orders.') }}" 
+                <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I would like to inquire about personal import vehicle orders.') }}"
                    target="_blank" class="btn btn-outline-light btn-sm px-4 rounded-pill fw-semibold shadow-sm">
                     <i class="bi bi-whatsapp text-success me-1"></i> Inquire Custom Model
                 </a>
@@ -457,7 +457,7 @@
                                    class="btn btn-outline-light flex-grow-1 rounded-pill py-2 fw-semibold text-center small">
                                     <i class="bi bi-file-text me-1"></i> Full Details
                                 </a>
-                                <a href="https://wa.me/94719114304?text={{ urlencode('Hello RN Enterprises, I am interested in Personal Import for: ' . $iv->title . ' (' . $iv->year . ' ' . $iv->condition . ' Grade ' . ($iv->auction_grade ?? 'N/A') . ') estimated at ' . $iv->formatted_price . '. Link: ' . route('import-cars.show', $iv->id)) }}" 
+                                <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I am interested in Personal Import for: ' . $iv->title . ' (' . $iv->year . ' ' . $iv->condition . ' Grade ' . ($iv->auction_grade ?? 'N/A') . ') estimated at ' . $iv->formatted_price . '. Link: ' . route('import-cars.show', $iv->id)) }}"
                                    target="_blank" 
                                    class="btn btn-danger rounded-pill px-3 py-2 fw-semibold d-flex align-items-center justify-content-center"
                                    title="Inquire via WhatsApp">
@@ -519,7 +519,7 @@
                         <button type="button" class="btn btn-danger btn-lg px-4 py-2 rounded-pill fw-semibold shadow-sm" data-bs-toggle="modal" data-bs-target="#personalImportModal">
                             <i class="bi bi-info-circle me-2"></i> How It Works
                         </button>
-                        <a href="https://wa.me/94719114304?text={{ urlencode('Hello RN Enterprises, I am interested in your Personal Vehicle Import service. Please share more details.') }}" 
+                        <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I am interested in your Personal Vehicle Import service. Please share more details.') }}"
                            target="_blank" 
                            class="btn btn-outline-light btn-lg px-4 py-2 rounded-pill fw-semibold shadow-sm">
                             <i class="bi bi-whatsapp text-success me-2"></i> Inquire via WhatsApp
@@ -607,7 +607,7 @@
                 <div class="mt-4 p-3 rounded-3 border border-danger border-opacity-25 bg-danger bg-opacity-10 text-center">
                     <h6 class="text-white fw-bold mb-1">Ready to import your vehicle?</h6>
                     <p class="text-secondary small mb-3">Speak with our dedicated direct import specialists today for a free price calculation.</p>
-                    <a href="https://wa.me/94719114304?text={{ urlencode('Hello RN Enterprises, I want to discuss importing a personal vehicle.') }}" 
+                    <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I want to discuss importing a personal vehicle.') }}"
                        target="_blank" 
                        class="btn btn-success rounded-pill px-4 py-2 fw-semibold">
                         <i class="bi bi-whatsapp me-2"></i> Chat with Import Specialist

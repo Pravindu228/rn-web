@@ -47,7 +47,7 @@
     @include('partials.footer')
 
     {{-- Floating WhatsApp Action Button --}}
-    <a href="https://wa.me/94719114304?text={{ urlencode('Hello RN Enterprises, I would like to inquire about your vehicles.') }}" 
+    <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I would like to inquire about your vehicles.') }}"
        class="whatsapp-float" 
        target="_blank" 
        rel="noopener noreferrer" 

@@ -13,9 +13,9 @@ return [
     'logo'           => 'images/brands/RN ENTERPRISES.png',
     'default_image'  => 'images/car1.png',
 
-    'phone'          => '+94774884304',
-    'phones'         => ['+94774884304', '+94772545144'],
-    'whatsapp'       => '+94719114304',
+    'phone'          => '0774884304',
+    'phones'         => ['0774884304'],
+    'whatsapp'       => '0774884304',
     'email'          => 'rnenterprisespvtltdofficial@gmail.com',
 
     'address' => [
