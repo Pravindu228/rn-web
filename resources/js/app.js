@@ -2,6 +2,42 @@ import './bootstrap';
 import 'bootstrap';
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Calculator navbar dropdown (click on desktop, tap on mobile)
+    document.querySelectorAll('[data-calc-dropdown]').forEach((dropdown) => {
+        const toggle = dropdown.querySelector('.calc-dropdown-toggle');
+        const menu = dropdown.querySelector('.calc-dropdown-menu');
+        if (!toggle || !menu) return;
+
+        const setOpen = (open) => {
+            dropdown.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+
+        toggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = dropdown.classList.contains('is-open');
+            setOpen(!isOpen);
+        });
+
+        menu.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => setOpen(false));
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!dropdown.contains(e.target)) {
+                setOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && dropdown.classList.contains('is-open')) {
+                setOpen(false);
+                toggle.focus();
+            }
+        });
+    });
+
     const overlay = document.getElementById('snowfall-overlay');
     if (!overlay) return;
 

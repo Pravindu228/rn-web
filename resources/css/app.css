@@ -3273,3 +3273,429 @@ h1, h2, h3, h4, h5, h6, .brand-font {
         animation: none !important;
     }
 }
+
+/* =========================================
+   NAVBAR CALCULATOR DROPDOWN
+========================================= */
+.calc-nav-item {
+    position: relative;
+}
+
+.calc-nav-group {
+    display: inline-flex;
+    align-items: center;
+}
+
+.calc-main-link {
+    margin-right: 0 !important;
+    padding-right: 0.25rem !important;
+}
+
+.calc-dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 0.35rem;
+    margin-right: 0.35rem;
+    color: #cccccc;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.calc-dropdown-toggle:hover,
+.calc-nav-item.is-open .calc-dropdown-toggle {
+    color: #ffffff;
+}
+
+.calc-dropdown-arrow {
+    font-size: 0.75rem;
+    transition: transform 0.22s ease;
+}
+
+.calc-nav-item.is-open .calc-dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.calc-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 220px;
+    list-style: none;
+    margin: 0;
+    padding: 8px;
+    background: rgba(15, 15, 18, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 2px solid #e50914;
+    border-radius: 12px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    z-index: 1040;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.calc-nav-item.is-open .calc-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.calc-dropdown-link {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: #d1d5db;
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.calc-dropdown-link .bi {
+    color: #e50914;
+    font-size: 1rem;
+}
+
+.calc-dropdown-link:hover,
+.calc-dropdown-link.active {
+    background: rgba(229, 9, 20, 0.16);
+    color: #ffffff;
+}
+
+@media (max-width: 1199.98px) {
+    .calc-nav-group {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .calc-main-link {
+        flex: 1;
+    }
+
+    .calc-dropdown-toggle {
+        padding: 0.5rem 0.75rem;
+        margin-right: 0;
+    }
+
+    .calc-dropdown-menu {
+        position: static;
+        min-width: 100%;
+        margin-top: 4px;
+        padding: 4px 0 4px 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 0;
+        border-left: 2px solid #e50914;
+        border-radius: 0 8px 8px 0;
+        box-shadow: none;
+        display: none;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+    }
+
+    .calc-nav-item.is-open .calc-dropdown-menu {
+        display: block;
+    }
+}
+
+/* =========================================
+   CALCULATOR HUB & LEASING CALCULATOR
+========================================= */
+.calc-hub-section {
+    padding-top: 48px;
+    padding-bottom: 64px;
+}
+
+.calc-hub-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid #e6e7ea;
+    border-radius: 18px;
+    padding: 30px 28px;
+    text-decoration: none;
+    color: #111111;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.calc-hub-card:hover {
+    transform: translateY(-4px);
+    border-color: #e50914;
+    box-shadow: 0 16px 38px rgba(229, 9, 20, 0.12);
+    color: #111111;
+}
+
+.calc-hub-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    background: #fff1f2;
+    color: #e50914;
+    font-size: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.calc-hub-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #e50914;
+    background: #fff1f2;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.calc-hub-card h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    color: #111111;
+}
+
+.calc-hub-card p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #555555;
+    margin: 0 0 22px;
+    flex-grow: 1;
+}
+
+.calc-hub-cta {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 15px;
+    color: #e50914;
+}
+
+.lc-back-link {
+    display: inline-flex;
+    align-items: center;
+    color: #d1d5db;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.lc-back-link:hover {
+    color: #ffffff;
+}
+
+.lc-form-header {
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eceef1;
+}
+
+.lc-form-header h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    color: #111111;
+}
+
+.lc-form-header p {
+    font-size: 14px;
+    color: #666666;
+    margin: 0;
+}
+
+.lc-field + .lc-field {
+    margin-top: 20px;
+}
+
+.lc-select-wrap {
+    padding: 0;
+}
+
+.lc-select {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 13px 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #111111;
+    border-radius: 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+.lc-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.lc-btn-calculate {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px;
+    border: 0;
+    border-radius: 12px;
+    background: #e50914;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.lc-btn-calculate:hover {
+    background: #c40812;
+}
+
+.lc-btn-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #374151;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.lc-btn-reset:hover {
+    border-color: #9ca3af;
+    background: #f9fafb;
+}
+
+.lc-result-card {
+    animation: lcResultEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lcResultEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.lc-highlight-box {
+    position: relative;
+    padding: 26px 24px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #111217 0%, #1c1e26 100%);
+    border: 1px solid rgba(229, 9, 20, 0.38);
+    box-shadow: 0 14px 34px rgba(17, 18, 23, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.lc-highlight-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #f87171;
+    margin-bottom: 8px;
+}
+
+.lc-highlight-amount {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.95rem, 3.2vw, 2.7rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 8px;
+}
+
+.lc-highlight-sub {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #cbd5e1;
+}
+
+.lc-summary-list {
+    margin-top: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lc-result-card {
+        animation: none !important;
+    }
+}
+
+.lc-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f1f3;
+    font-size: 14.5px;
+}
+
+.lc-summary-row span {
+    color: #555555;
+}
+
+.lc-summary-row strong {
+    color: #111111;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.lc-summary-row-total {
+    border-bottom: 0;
+    padding-top: 14px;
+    font-size: 15.5px;
+}
+
+.lc-summary-row-total strong {
+    color: #e50914;
+    font-size: 17px;
+}
+
+@media (max-width: 575.98px) {
+    .lc-actions {
+        flex-direction: column;
+    }
+
+    .lc-summary-row {
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .lc-summary-row strong {
+        text-align: left;
+    }
+}
