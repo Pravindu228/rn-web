@@ -7,6 +7,14 @@
 
 <div id="snowfall-overlay" class="snowfall-overlay" aria-hidden="true"></div>
 
+<div class="santa-sleigh-track" aria-hidden="true">
+    <div class="santa-sleigh-group">
+        <div class="santa-sleigh-bob">
+            <img src="{{ asset('images/santa-sleigh.png') }}" alt="" class="santa-sleigh-img" decoding="async">
+        </div>
+    </div>
+</div>
+
 <h1 class="visually-hidden">RN Enterprises PVT LTD – Cars for Sale, Vehicle Import &amp; Tax Calculator in Sri Lanka</h1>
 
 {{-- Image Slider --}}
