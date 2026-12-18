@@ -5,70 +5,71 @@
 
 @section('content')
 
-{{-- Header Banner --}}
-<div class="browse-header-banner py-5 bg-dark border-bottom border-danger border-opacity-50">
-    <div class="container text-center">
-        <span class="badge bg-danger text-uppercase px-3 py-2 mb-2 rounded-pill fw-semibold">Inventory</span>
-        <h1 class="text-white fw-bold display-5">Available Vehicles For Sale</h1>
-        <p class="text-secondary mx-auto mb-0" style="max-width: 600px;">
-            Find your ideal car from our verified selection of premium vehicles. All cars undergo thorough mechanical and paperwork inspection.
-        </p>
+<section class="rn-page-hero rn-page-hero--center">
+    <div class="rn-grid-bg"></div>
+    <div class="container">
+        <div class="rn-page-hero__inner" data-reveal>
+            <ol class="rn-crumbs">
+                <li><a href="{{ route('home') }}"><i class="bi bi-house"></i> Home</a></li>
+                <li aria-current="page">Browse Cars</li>
+            </ol>
+            <span class="rn-eyebrow rn-eyebrow--center">Showroom inventory</span>
+            <h1 class="rn-h1">Cars for sale, <span class="rn-grad-text">ready to drive</span></h1>
+            <p class="rn-lead mb-0">
+                Every vehicle is checked mechanically and on paper before it reaches our Akuressa showroom.
+                Filter by brand, fuel or price and find yours.
+            </p>
+        </div>
     </div>
-</div>
+</section>
 
-<div class="container py-5">
+<div class="container pb-5">
 
     {{-- Filter & Search Form --}}
-    <div class="filter-card p-4 rounded-4 mb-5 border border-secondary border-opacity-25 shadow-sm" style="background: #111111;">
-        <form method="GET" action="{{ route('cars.index') }}" class="row g-3 align-items-end">
-
-            {{-- Keyword Search --}}
+    <form method="GET" action="{{ route('cars.index') }}" class="rn-filter mb-5" role="search" aria-label="Filter vehicles">
+        <div class="row g-3 align-items-end">
             <div class="col-lg-3 col-md-6">
-                <label for="q" class="form-label text-light small fw-semibold">Search Keywords</label>
+                <label for="q" class="form-label">Search</label>
                 <div class="input-group">
-                    <span class="input-group-text bg-dark border-secondary text-secondary"><i class="bi bi-search"></i></span>
-                    <input type="text" name="q" id="q" class="form-control bg-dark text-white border-secondary"
-                           placeholder="e.g. Fit GP5, Prado, C200..." value="{{ request('q') }}">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" name="q" id="q" class="form-control"
+                           placeholder="Fit GP5, Prado, C200…" value="{{ request('q') }}">
                 </div>
             </div>
 
-            {{-- Condition Filter --}}
             <div class="col-lg-2 col-md-3 col-6">
-                <label for="condition" class="form-label text-light small fw-semibold">Condition</label>
-                <select name="condition" id="condition" class="form-select bg-dark text-white border-secondary">
-                    <option value="">All Conditions</option>
+                <label for="condition" class="form-label">Condition</label>
+                <select name="condition" id="condition" class="form-select">
+                    <option value="">All conditions</option>
                     <option value="Brand New" {{ request('condition') == 'Brand New' ? 'selected' : '' }}>Brand New</option>
                     <option value="Reconditioned" {{ request('condition') == 'Reconditioned' ? 'selected' : '' }}>Reconditioned</option>
                     <option value="Used" {{ request('condition') == 'Used' ? 'selected' : '' }}>Used</option>
                 </select>
             </div>
 
-            {{-- Brand Filter --}}
             <div class="col-lg-2 col-md-3 col-6">
-                <label for="brand" class="form-label text-light small fw-semibold">Brand</label>
-                <select name="brand" id="brand" class="form-select bg-dark text-white border-secondary">
-                    <option value="">All Brands</option>
+                <label for="brand" class="form-label">Brand</label>
+                <select name="brand" id="brand" class="form-select">
+                    <option value="">All brands</option>
                     @foreach($brands as $b)
                         <option value="{{ $b }}" {{ request('brand') == $b ? 'selected' : '' }}>{{ $b }}</option>
                     @endforeach
                 </select>
             </div>
 
-            {{-- Fuel Type Filter --}}
             <div class="col-lg-2 col-md-3 col-6">
-                <label for="fuel_type" class="form-label text-light small fw-semibold">Fuel Type</label>
-                <select name="fuel_type" id="fuel_type" class="form-select bg-dark text-white border-secondary">
-                    <option value="">All Fuels</option>
+                <label for="fuel_type" class="form-label">Fuel</label>
+                <select name="fuel_type" id="fuel_type" class="form-select">
+                    <option value="">All fuels</option>
                     @foreach($fuelTypes as $fuel)
                         <option value="{{ $fuel }}" {{ request('fuel_type') == $fuel ? 'selected' : '' }}>{{ $fuel }}</option>
                     @endforeach
                 </select>
             </div>
 
-            {{-- Transmission Filter --}}
             <div class="col-lg-1 col-md-3 col-6">
-                <label for="transmission" class="form-label text-light small fw-semibold">Trans.</label>
-                <select name="transmission" id="transmission" class="form-select bg-dark text-white border-secondary">
+                <label for="transmission" class="form-label">Gear</label>
+                <select name="transmission" id="transmission" class="form-select">
                     <option value="">All</option>
                     @foreach($transmissions as $t)
                         <option value="{{ $t }}" {{ request('transmission') == $t ? 'selected' : '' }}>{{ $t }}</option>
@@ -76,103 +77,58 @@
                 </select>
             </div>
 
-            {{-- Sorting --}}
             <div class="col-lg-2 col-md-6 col-12">
-                <label for="sort" class="form-label text-light small fw-semibold">Sort By</label>
-                <select name="sort" id="sort" class="form-select bg-dark text-white border-secondary">
-                    <option value="latest" {{ request('sort') == 'latest' ? 'selected' : '' }}>Newest Listed</option>
-                    <option value="price_asc" {{ request('sort') == 'price_asc' ? 'selected' : '' }}>Price: Low to High</option>
-                    <option value="price_desc" {{ request('sort') == 'price_desc' ? 'selected' : '' }}>Price: High to Low</option>
-                    <option value="year_desc" {{ request('sort') == 'year_desc' ? 'selected' : '' }}>Year: Newest</option>
-                    <option value="year_asc" {{ request('sort') == 'year_asc' ? 'selected' : '' }}>Year: Oldest</option>
+                <label for="sort" class="form-label">Sort by</label>
+                <select name="sort" id="sort" class="form-select">
+                    <option value="latest" {{ request('sort') == 'latest' ? 'selected' : '' }}>Newest listed</option>
+                    <option value="price_asc" {{ request('sort') == 'price_asc' ? 'selected' : '' }}>Price: low to high</option>
+                    <option value="price_desc" {{ request('sort') == 'price_desc' ? 'selected' : '' }}>Price: high to low</option>
+                    <option value="year_desc" {{ request('sort') == 'year_desc' ? 'selected' : '' }}>Year: newest</option>
+                    <option value="year_asc" {{ request('sort') == 'year_asc' ? 'selected' : '' }}>Year: oldest</option>
                 </select>
             </div>
+        </div>
 
-            {{-- Buttons --}}
-            <div class="col-12 d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2">
-                <div class="text-secondary small">
-                    Showing <strong class="text-white">{{ $vehicles->total() }}</strong> active vehicles
-                </div>
-                <div class="d-flex gap-2">
-                    @if(request()->hasAny(['q', 'condition', 'brand', 'fuel_type', 'transmission', 'sort', 'body_type']))
-                        <a href="{{ route('cars.index') }}" class="btn btn-outline-secondary btn-sm px-3 rounded-pill">
-                            <i class="bi bi-x-circle me-1"></i> Reset Filters
-                        </a>
-                    @endif
-                    <button type="submit" class="btn btn-danger btn-sm px-4 rounded-pill fw-semibold">
-                        <i class="bi bi-funnel me-1"></i> Apply Filters
-                    </button>
-                </div>
+        <div class="rn-filter__bar">
+            <div class="rn-results-count" aria-live="polite">
+                <strong>{{ $vehicles->total() }}</strong> {{ Str::plural('vehicle', $vehicles->total()) }} available
             </div>
+            <div class="d-flex gap-2">
+                @if(request()->hasAny(['q', 'condition', 'brand', 'fuel_type', 'transmission', 'sort', 'body_type']))
+                    <a href="{{ route('cars.index') }}" class="rn-btn rn-btn--ghost rn-btn--sm">
+                        <i class="bi bi-x-lg"></i> Reset
+                    </a>
+                @endif
+                <button type="submit" class="rn-btn rn-btn--primary rn-btn--sm">
+                    <i class="bi bi-funnel"></i> Apply filters
+                </button>
+            </div>
+        </div>
+    </form>
 
-        </form>
-    </div>
-
-    {{-- 3-Column Desktop / 2-Column Tablet / 1-Column Mobile Grid --}}
-    <div class="row g-4">
+    <div class="row g-4" data-reveal-group>
         @forelse($vehicles as $car)
-            <div class="col-lg-4 col-md-6 col-12">
-                <div class="premium-car-card">
-                    <div class="car-img-box">
-                        <img src="{{ $car->featured_image_url }}" alt="{{ $car->title }}" class="car-img" loading="lazy">
-                        <span class="car-badge-year">{{ $car->year }}</span>
-                        <span class="car-badge-condition">{{ $car->condition }}</span>
-                    </div>
-
-                    <div class="car-info-box">
-                        <div class="car-header">
-                            <span class="car-brand-name">{{ $car->brand }} {{ $car->model }}</span>
-                            <h3 class="car-name-title" title="{{ $car->title }}">
-                                <a href="{{ route('cars.show', $car->id) }}" class="text-white text-decoration-none">
-                                    {{ Str::limit($car->title, 40) }}
-                                </a>
-                            </h3>
-                        </div>
-
-                        <div class="car-specs-grid">
-                            <div class="spec-pill">
-                                <i class="bi bi-speedometer2 text-danger"></i> {{ $car->formatted_mileage }}
-                            </div>
-                            <div class="spec-pill">
-                                <i class="bi bi-fuel-pump text-danger"></i> {{ $car->fuel_type }}
-                            </div>
-                            <div class="spec-pill">
-                                <i class="bi bi-gear-wide-connected text-danger"></i> {{ $car->transmission }}
-                            </div>
-                            <div class="spec-pill">
-                                <i class="bi bi-geo-alt text-danger"></i> {{ $car->location }}
-                            </div>
-                        </div>
-
-                        <div class="car-footer-row">
-                            <div class="price-wrap">
-                                <span class="price-label">Price</span>
-                                <div class="car-price">{{ $car->formatted_price }}</div>
-                            </div>
-
-                            <a href="{{ route('cars.show', $car->id) }}" class="btn-card-action">
-                                <span>View Details</span>
-                                <i class="bi bi-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+            <div class="col-xl-4 col-md-6 col-12">
+                @include('partials.vehicle-card', ['car' => $car])
             </div>
         @empty
-            <div class="col-12 text-center py-5">
-                <div class="text-secondary display-3 mb-3"><i class="bi bi-search"></i></div>
-                <h3 class="text-white">No Vehicles Match Your Search</h3>
-                <p class="text-secondary">Try adjusting your filters or search keywords to find what you are looking for.</p>
-                <a href="{{ route('cars.index') }}" class="btn btn-outline-danger rounded-pill px-4 mt-2">Clear All Filters</a>
+            <div class="col-12">
+                <div class="rn-empty">
+                    <span class="rn-icon rn-icon--lg"><i class="bi bi-search"></i></span>
+                    <h2 class="rn-h3">No vehicles match your search</h2>
+                    <p class="rn-muted">Try fewer filters, or tell us what you're after and we'll source it for you.</p>
+                    <div class="d-flex justify-content-center gap-2 flex-wrap mt-3">
+                        <a href="{{ route('cars.index') }}" class="rn-btn rn-btn--ghost">Clear all filters</a>
+                        <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I am looking for a vehicle: ' . request('q')) }}" target="_blank" rel="noopener" class="rn-btn rn-btn--whatsapp"><i class="bi bi-whatsapp"></i> Ask us on WhatsApp</a>
+                    </div>
+                </div>
             </div>
         @endforelse
     </div>
 
-    {{-- Pagination --}}
     <div class="d-flex justify-content-center mt-5">
         {{ $vehicles->links('pagination::bootstrap-5') }}
     </div>
-
 </div>
 
 @endsection

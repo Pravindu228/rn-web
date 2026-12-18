@@ -14,18 +14,26 @@
         : '';
 @endphp
 
+@section('body_class', 'rn-calc-page')
+
 @section('content')
 
-<section class="tx-hero">
+<section class="rn-page-hero rn-calc-hero">
+    <div class="rn-grid-bg"></div>
     <div class="container">
-        <div class="mb-2">
-            <a href="{{ route('calculator') }}" class="lc-back-link">
-                <i class="bi bi-arrow-left me-1"></i> Back to Calculators
+        <div class="rn-page-hero__inner" data-reveal>
+            <ol class="rn-crumbs">
+                <li><a href="{{ route('home') }}"><i class="bi bi-house" aria-hidden="true"></i> Home</a></li>
+                <li><a href="{{ route('calculator') }}">Calculators</a></li>
+                <li aria-current="page">Leasing Calculator</li>
+            </ol>
+            <span class="rn-eyebrow">Vehicle leasing rental estimator</span>
+            <h1 class="rn-h1">Leasing <span class="rn-grad-text">Calculator</span></h1>
+            <p class="rn-lead mb-0">Estimate your monthly vehicle lease rental in Sri Lankan Rupees (LKR) using lease amount, tenure, advance down payments and annual interest rate.</p>
+            <a href="{{ route('calculator') }}" class="rn-btn rn-btn--ghost rn-btn--sm mt-4">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Calculators
             </a>
         </div>
-        <span class="about-label">VEHICLE LEASING RENTAL ESTIMATOR</span>
-        <h1>Leasing Calculator</h1>
-        <p>Estimate your monthly vehicle lease rental in Sri Lankan Rupees (LKR) using lease amount, tenure, advance down payments, and annual interest rate.</p>
     </div>
 </section>
 

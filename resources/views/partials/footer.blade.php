@@ -1,166 +1,70 @@
-<!-- =========================================
-     FOOTER
-========================================= -->
-
-<footer class="main-footer" id="footer">
-
-    <!-- Red Top Line -->
-    <div class="footer-red-line"></div>
-
-    <div class="container">
-
+<footer class="rn-footer" id="footer">
+    <div class="container rn-relative">
         <div class="row g-5">
-
-            <!-- Company -->
             <div class="col-lg-4 col-md-6">
-
-                <div class="footer-brand">
-
-                    <a href="{{ url('/') }}" class="footer-brand-logo-link mb-3 d-inline-block">
-                        <div class="footer-logo-wrapper">
-                            <img src="{{ asset('images/brands/RN ENTERPRISES.png') }}" alt="RN Enterprises PVT LTD Logo" class="footer-brand-logo">
-                        </div>
-                    </a>
-
-                    <h2>
-                        RN <span>ENTERPRISES</span> PVT LTD
-                    </h2>
-
-                    <p>
-                        RN Enterprises PVT LTD is committed to providing
-                        quality vehicles and reliable automotive solutions
-                        with a focus on customer satisfaction and trust.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- Quick Links -->
-            <div class="col-lg-2 col-md-6">
-
-                <h4 class="footer-title">Quick Links</h4>
-
-                <ul class="footer-links">
-
-                    <li>
-                        <a href="/">Home</a>
-                    </li>
-
-                    <li>
-                        <a href="/about">About Us</a>
-                    </li>
-
-                    <li>
-                        <a href="/cars">Browse Showroom Cars</a>
-                    </li>
-
-                    <li>
-                        <a href="/import-cars">Personal Import Vehicles</a>
-                    </li>
-
-                    <li>
-                        <a href="/sell-car">Sell Your Car</a>
-                    </li>
-
-                    <li>
-                        <a href="/contact">Contact</a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Services -->
-            <div class="col-lg-3 col-md-6">
-
-                <h4 class="footer-title">Our Services</h4>
-
-                <ul class="footer-links">
-
-                    <li>
-                        <a href="#">Vehicle Sales</a>
-                    </li>
-
-                    <li>
-                        <a href="#">Vehicle Buying</a>
-                    </li>
-
-                    <li>
-                        <a href="#">Vehicle Consultation</a>
-                    </li>
-
-                    <li>
-                        <a href="#">Automotive Solutions</a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Contact -->
-            <div class="col-lg-3 col-md-6">
-
-                <h4 class="footer-title">Contact Us</h4>
-
-                <div class="footer-contact">
-
-                    <p>
-                        <strong>PARADUWA,AKURESSA</strong><br>
-                        Sri Lanka
-                    </p>
-
-                    <p>
-                        <strong>Phone</strong><br>
-                        0774884304
-                    </p>
-
-                    <p>
-                        <strong>Email</strong><br>
-                        rnenterprisespvtltdofficial@gmail.com
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- Bottom -->
-        <div class="footer-bottom">
-
-            <div class="footer-bottom-left d-flex align-items-center">
-                <!-- <a href="{{ url('/') }}" class="footer-logo-wrapper me-3" aria-label="RN Enterprises Home">
-                    <img src="{{ asset('images/brands/RN ENTERPRISES.png') }}" alt="RN Enterprises Logo" class="footer-bottom-logo">
-                </a> -->
-                <p>
-                    © {{ date('Y') }} RN Enterprises PVT LTD.
-                    All Rights Reserved.
+                <a href="{{ url('/') }}" class="rn-footer__brand" aria-label="RN Enterprises PVT LTD – Home">
+                    <span class="rn-nav__logo">
+                        <img src="{{ asset('images/brands/RN ENTERPRISES.png') }}" alt="RN Enterprises PVT LTD Logo">
+                    </span>
+                    <span class="rn-nav__name">
+                        <strong>RN <span>ENTERPRISES</span></strong>
+                        <small>PVT LTD · Akuressa</small>
+                    </span>
+                </a>
+                <p class="rn-footer__about">
+                    Quality brand new and reconditioned vehicles, direct personal imports from Japan auctions,
+                    and honest advice — with customer trust at the heart of every deal.
                 </p>
+                <div class="rn-socials">
+                    <a href="https://wa.me/94774884304" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                    <a href="tel:+94774884304" aria-label="Call us"><i class="bi bi-telephone"></i></a>
+                    <a href="mailto:rnenterprisespvtltdofficial@gmail.com" aria-label="Email us"><i class="bi bi-envelope"></i></a>
+                    @foreach(config('seo.social', []) as $social)
+                        @php $host = parse_url($social, PHP_URL_HOST) ?: ''; @endphp
+                        <a href="{{ $social }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $host }}">
+                            <i class="bi {{ str_contains($host, 'facebook') ? 'bi-facebook' : (str_contains($host, 'instagram') ? 'bi-instagram' : (str_contains($host, 'tiktok') ? 'bi-tiktok' : (str_contains($host, 'youtube') ? 'bi-youtube' : 'bi-link-45deg'))) }}"></i>
+                        </a>
+                    @endforeach
+                </div>
             </div>
 
-            <div class="footer-social">
-
-                <a href="#">
-                    Facebook
-                </a>
-
-                <a href="#">
-                    Instagram
-                </a>
-
-                <a href="https://wa.me/94774884304" target="_blank" rel="noopener noreferrer">
-                    WhatsApp
-                </a>
-
+            <div class="col-lg-2 col-md-6 col-6">
+                <h2 class="rn-footer__title">Explore</h2>
+                <ul class="rn-footer__links">
+                    <li><a href="{{ url('/') }}">Home</a></li>
+                    <li><a href="{{ url('/cars') }}">Browse Cars</a></li>
+                    <li><a href="{{ url('/import-cars') }}">Personal Imports</a></li>
+                    <li><a href="{{ route('happy-customers.index') }}">Happy Customers</a></li>
+                    <li><a href="{{ url('/about') }}">About Us</a></li>
+                    <li><a href="{{ url('/contact') }}">Contact</a></li>
+                </ul>
             </div>
 
+            <div class="col-lg-3 col-md-6 col-6">
+                <h2 class="rn-footer__title">Tools &amp; Services</h2>
+                <ul class="rn-footer__links">
+                    <li><a href="{{ route('tax-calculator') }}"><i class="bi bi-calculator"></i> Vehicle Tax Calculator</a></li>
+                    <li><a href="{{ route('leasing-calculator') }}"><i class="bi bi-bank2"></i> Leasing Calculator</a></li>
+                    <li><a href="{{ url('/import-cars') }}"><i class="bi bi-airplane"></i> Japan Auction Import</a></li>
+                    <li><a href="{{ url('/sell-car') }}"><i class="bi bi-cash-coin"></i> Sell Your Car</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <h2 class="rn-footer__title">Visit the showroom</h2>
+                <div class="rn-footer__contact">
+                    <div><i class="bi bi-geo-alt-fill"></i><span>Paraduwa, Akuressa<br>Southern Province, Sri Lanka</span></div>
+                    <a href="tel:+94774884304"><i class="bi bi-telephone-fill"></i><span>077 488 4304</span></a>
+                    <a href="mailto:rnenterprisespvtltdofficial@gmail.com"><i class="bi bi-envelope-fill"></i><span>rnenterprisespvtltdofficial@gmail.com</span></a>
+                    <div><i class="bi bi-clock-fill"></i><span>Open daily · 8:30 AM – 6:00 PM</span></div>
+                </div>
+            </div>
         </div>
 
+        <div class="rn-footer__bottom">
+            <span>© {{ date('Y') }} RN Enterprises PVT LTD. All rights reserved.</span>
+            <span><a href="{{ route('sitemap') }}">Sitemap</a> · Made with care in Sri Lanka</span>
+        </div>
     </div>
-
+    <div class="rn-footer__wordmark" aria-hidden="true">RN ENTERPRISES</div>
 </footer>

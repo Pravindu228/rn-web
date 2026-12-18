@@ -4,73 +4,65 @@
 @section('meta_description', 'Vehicle handovers and reviews from happy RN Enterprises PVT LTD customers across Sri Lanka – brand new, reconditioned and directly imported vehicles.')
 
 @section('content')
-{{-- Page Header --}}
-<div class="py-5 bg-dark border-bottom border-danger border-opacity-50">
-    <div class="container text-center">
-        <span class="badge bg-danger text-uppercase px-3 py-2 mb-2 rounded-pill fw-semibold">
-            <i class="bi bi-heart-fill me-1"></i> Customer Deliveries
-        </span>
-        <h1 class="text-white fw-bold display-5">Our Happy Customers</h1>
-        <p class="text-secondary mx-auto mb-0" style="max-width: 650px;">
-            Proud vehicle handover moments with our valued customers across Sri Lanka. Every smile represents our commitment to honesty, genuine mileage, and unmatched service.
-        </p>
+
+<section class="rn-page-hero rn-page-hero--center">
+    <div class="rn-grid-bg"></div>
+    <div class="container">
+        <div class="rn-page-hero__inner" data-reveal>
+            <ol class="rn-crumbs">
+                <li><a href="{{ route('home') }}"><i class="bi bi-house" aria-hidden="true"></i> Home</a></li>
+                <li aria-current="page">Happy Customers</li>
+            </ol>
+            <span class="rn-eyebrow rn-eyebrow--center"><i class="bi bi-heart-fill" aria-hidden="true"></i> Customer deliveries</span>
+            <h1 class="rn-h1">Our <span class="rn-grad-text">happy customers</span></h1>
+            <p class="rn-lead mb-0">
+                Proud vehicle handover moments with our valued customers across Sri Lanka. Every smile represents our
+                commitment to honesty, genuine mileage and unmatched service.
+            </p>
+        </div>
     </div>
-</div>
+</section>
 
-<div class="container py-5">
-    <div class="row g-4">
+<section class="rn-section rn-section--tight">
+<div class="container">
+    <div class="row g-4" data-reveal-group>
         @forelse($customers as $c)
-            <div class="col-lg-3 col-md-4 col-sm-6 col-12">
-                <div class="happy-customer-card h-100 rounded-4 overflow-hidden border border-secondary border-opacity-25 shadow-sm d-flex flex-column"
-                     role="button" tabindex="0"
-                     data-bs-toggle="modal" data-bs-target="#customerImageModal"
-                     data-img="{{ $c->image_url }}"
-                     data-name="{{ $c->name }}"
-                     data-vehicle="{{ $c->vehicle_name ?? '' }}"
-                     data-story="{{ $c->story ?? '' }}"
-                     style="cursor: pointer;">
-                    <div class="happy-customer-img-wrapper position-relative" style="height: 250px; background: #000;">
-                        <img src="{{ $c->image_url }}" alt="{{ $c->name }}" 
-                             class="w-100 h-100 object-fit-cover" 
-                             loading="lazy">
-                        <div class="happy-customer-badge-overlay">
-                            <span class="badge bg-danger text-white rounded-pill px-3 py-1 shadow-sm">
-                                <i class="bi bi-patch-check-fill me-1"></i> Verified Handover
-                            </span>
-                        </div>
-                    </div>
-
-                    <div class="p-3 bg-dark d-flex flex-column flex-grow-1">
+            <div class="col-xl-3 col-lg-4 col-sm-6 col-12">
+                <article class="rn-story" data-reveal
+                         role="button" tabindex="0"
+                         aria-label="View handover photo{{ $c->name ? ' of ' . $c->name : '' }}{{ $c->vehicle_name ? ' – ' . $c->vehicle_name : '' }}"
+                         data-bs-toggle="modal" data-bs-target="#customerImageModal"
+                         data-img="{{ $c->image_url }}"
+                         data-name="{{ $c->name }}"
+                         data-vehicle="{{ $c->vehicle_name ?? '' }}"
+                         data-story="{{ $c->story ?? '' }}">
+                    <img src="{{ $c->image_url }}" alt="{{ $c->name ?: 'Customer vehicle handover' }}" loading="lazy" decoding="async">
+                    <span class="rn-badge rn-badge--red rn-story__tag"><i class="bi bi-patch-check-fill" aria-hidden="true"></i> Verified handover</span>
+                    <span class="rn-story__zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                    <div class="rn-story__body">
                         @if($c->name)
-                            <h5 class="text-white fw-bold mb-1">{{ $c->name }}</h5>
+                            <h2 class="rn-story__name">{{ $c->name }}</h2>
                         @endif
                         @if($c->vehicle_name)
-                            <div class="text-danger small fw-semibold mb-2">
-                                <i class="bi bi-car-front-fill me-1"></i> {{ $c->vehicle_name }}
-                            </div>
+                            <div class="rn-story__car"><i class="bi bi-car-front-fill" aria-hidden="true"></i> {{ $c->vehicle_name }}</div>
                         @endif
-
                         @if($c->story)
-                            <p class="text-secondary small fst-italic mb-0 mt-1 flex-grow-1">
-                                "{{ $c->story }}"
-                            </p>
+                            <p class="rn-story__quote">“{{ $c->story }}”</p>
                         @endif
                         @if(!$c->name && !$c->vehicle_name && !$c->story)
-                            <div class="text-white-50 small fw-semibold text-uppercase tracking-wider">
-                                Customer Handover
-                            </div>
+                            <div class="rn-story__car">Customer handover</div>
                         @endif
                     </div>
-                </div>
+                </article>
             </div>
         @empty
-            <div class="col-12 text-center py-5">
-                <i class="bi bi-emoji-smile display-3 text-secondary mb-3 d-block"></i>
-                <h4 class="text-white">Customer Gallery Coming Soon</h4>
-                <p class="text-secondary">We are currently updating our latest customer delivery stories.</p>
-                <a href="{{ url('/') }}" class="btn btn-outline-danger rounded-pill px-4 mt-2">
-                    Back to Home
-                </a>
+            <div class="col-12">
+                <div class="rn-empty">
+                    <span class="rn-icon rn-icon--lg"><i class="bi bi-emoji-smile" aria-hidden="true"></i></span>
+                    <h2 class="rn-h3">Customer gallery coming soon</h2>
+                    <p class="rn-muted">We are currently updating our latest customer delivery stories.</p>
+                    <a href="{{ url('/') }}" class="rn-btn rn-btn--ghost mt-2">Back to home</a>
+                </div>
             </div>
         @endforelse
     </div>
@@ -79,28 +71,45 @@
         {{ $customers->links('pagination::bootstrap-5') }}
     </div>
 </div>
+</section>
 
-{{-- Lightbox Modal Popup --}}
-<div class="modal fade" id="customerImageModal" tabindex="-1" aria-labelledby="customerImageModalLabel" aria-hidden="true">
+{{-- CTA --}}
+<section class="rn-section pt-0">
+    <div class="container">
+        <div class="rn-cta" data-reveal="zoom">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h2 class="rn-h2 mb-2">Your handover could be next.</h2>
+                    <p class="mb-0">Browse our showroom stock or ask us to import the exact model you want.</p>
+                </div>
+                <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+                    <a href="{{ route('cars.index') }}" class="rn-btn rn-btn--light">Browse cars <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                    <a href="{{ route('import-cars.index') }}" class="rn-btn rn-btn--ghost">Import a vehicle</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- Lightbox modal --}}
+<div class="modal fade rn-lightbox" id="customerImageModal" tabindex="-1" aria-labelledby="modalCustomerName" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content border border-secondary border-opacity-50 position-relative" style="background: #0d1117; border-radius: 16px; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.85);">
-            <button type="button" class="customer-modal-close-btn" data-bs-dismiss="modal" aria-label="Close" title="Close" style="top: 15px; right: 15px; background: #e50914; color: #fff; width: 38px; height: 38px; border-radius: 50%; border: none; position: absolute; z-index: 1056; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.4); cursor: pointer;">
-                <i class="bi bi-x-lg fw-bold"></i>
+        <div class="modal-content">
+            <button type="button" class="rn-lightbox__close" data-bs-dismiss="modal" aria-label="Close" title="Close">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
             </button>
 
-            <div class="modal-body p-0 position-relative text-center" style="background: #000;">
-                <img id="modalCustomerImg" src="#" alt="Customer Photo" class="img-fluid w-100" style="max-height: 75vh; object-fit: contain;">
+            <div class="modal-body p-0 text-center rn-lightbox__stage">
+                <img id="modalCustomerImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Customer photo" class="img-fluid w-100">
             </div>
 
-            <div class="modal-footer d-flex justify-content-between align-items-center py-3 px-4 border-top border-secondary border-opacity-25" style="background: #11151e;">
+            <div class="modal-footer rn-lightbox__footer">
                 <div class="text-start">
-                    <h5 class="text-white fw-bold mb-1" id="modalCustomerName"></h5>
-                    <div class="text-danger small fw-semibold" id="modalCustomerVehicle"></div>
-                    <p class="text-secondary small fst-italic mb-0 mt-1" id="modalCustomerStory"></p>
+                    <h2 class="rn-h3 mb-1" id="modalCustomerName"></h2>
+                    <div class="rn-story__car" id="modalCustomerVehicle"></div>
+                    <p class="rn-lightbox__story mb-0 mt-1" id="modalCustomerStory"></p>
                 </div>
-                <button type="button" class="btn btn-danger btn-sm rounded-pill px-4 text-white fw-bold shadow-sm" data-bs-dismiss="modal">
-                    Close
-                </button>
+                <button type="button" class="rn-btn rn-btn--primary rn-btn--sm" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>
@@ -109,6 +118,16 @@
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        // Let keyboard users open a story card with Enter / Space
+        document.querySelectorAll('.rn-story[data-bs-toggle="modal"]').forEach(function (card) {
+            card.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    card.click();
+                }
+            });
+        });
+
         const customerModal = document.getElementById('customerImageModal');
         if (customerModal) {
             customerModal.addEventListener('show.bs.modal', function (event) {
@@ -120,12 +139,15 @@
                 const vehicle = card.getAttribute('data-vehicle');
                 const story = card.getAttribute('data-story');
 
-                document.getElementById('modalCustomerImg').src = imgUrl;
+                const img = document.getElementById('modalCustomerImg');
+                img.src = imgUrl;
+                img.alt = name ? 'Handover photo of ' + name : 'Customer handover photo';
                 document.getElementById('modalCustomerName').textContent = name || '';
-                
+
                 const vehicleEl = document.getElementById('modalCustomerVehicle');
                 if (vehicle) {
-                    vehicleEl.innerHTML = '<i class="bi bi-car-front-fill me-1"></i> ' + vehicle;
+                    vehicleEl.innerHTML = '<i class="bi bi-car-front-fill me-1" aria-hidden="true"></i> ';
+                    vehicleEl.appendChild(document.createTextNode(vehicle));
                     vehicleEl.style.display = 'block';
                 } else {
                     vehicleEl.style.display = 'none';
@@ -133,7 +155,7 @@
 
                 const storyEl = document.getElementById('modalCustomerStory');
                 if (story) {
-                    storyEl.textContent = '"' + story + '"';
+                    storyEl.textContent = '“' + story + '”';
                     storyEl.style.display = 'block';
                 } else {
                     storyEl.style.display = 'none';

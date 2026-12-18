@@ -1,0 +1,124 @@
+/* =========================================================
+   RN Enterprises design tokens — LIGHT theme
+   Shared by the public site (app.css) and the admin panel (admin.css).
+   Bright white/cool-grey surfaces, deep navy ink, RN red accent.
+   Use the --rn-dark-* tokens only for the few deliberately dark bands
+   (photo hero, footer) — everything else is light.
+   ========================================================= */
+:root {
+    /* Brand */
+    --rn-red: #e50914;
+    --rn-red-600: #c40812;
+    --rn-red-700: #a3060f;
+    --rn-red-400: #ff3b45;
+    --rn-red-ink: #d20a14;               /* red used for text on light backgrounds (AA contrast) */
+    --rn-red-soft: rgba(229, 9, 20, 0.08);
+    --rn-red-soft-2: rgba(229, 9, 20, 0.14);
+    --rn-red-line: rgba(229, 9, 20, 0.28);
+    --rn-red-glow: 0 12px 32px -12px rgba(229, 9, 20, 0.55);
+    --rn-gradient: linear-gradient(135deg, #ff3b45 0%, #e50914 50%, #b5070f 100%);
+    --rn-gradient-text: linear-gradient(100deg, #e50914 0%, #ff3b45 55%, #ff7a3d 100%);
+    --rn-gold: #b7791f;
+    --rn-gold-soft: rgba(245, 196, 81, 0.18);
+
+    /* Surfaces (page → raised) */
+    --rn-bg: #f5f6fa;
+    --rn-bg-2: #eef0f6;
+    --rn-surface: #ffffff;
+    --rn-surface-2: #ffffff;
+    --rn-surface-3: #f3f5f9;
+    --rn-glass: rgba(255, 255, 255, 0.72);
+    --rn-glass-strong: rgba(255, 255, 255, 0.9);
+
+    /* Neutral tints (ink at low alpha) for hovers, chips and wells */
+    --rn-tint-1: rgba(15, 23, 42, 0.03);
+    --rn-tint-2: rgba(15, 23, 42, 0.05);
+    --rn-tint-3: rgba(15, 23, 42, 0.08);
+    --rn-grid: rgba(15, 23, 42, 0.045);
+
+    /* Lines */
+    --rn-border: rgba(15, 23, 42, 0.08);
+    --rn-border-2: rgba(15, 23, 42, 0.13);
+
+    /* Text */
+    --rn-text: #0f172a;
+    --rn-text-2: #334155;
+    --rn-muted: #5b6577;
+    --rn-faint: #8a94a6;
+    --rn-on-accent: #ffffff;
+
+    /* Dark bands (photo hero, footer) */
+    --rn-dark: #0b0f19;
+    --rn-dark-2: #111827;
+    --rn-dark-text: #f8fafc;
+    --rn-dark-muted: #a7b0c0;
+    --rn-dark-border: rgba(255, 255, 255, 0.1);
+
+    /* Status */
+    --rn-success: #16a34a;
+    --rn-warning: #d97706;
+    --rn-info: #0284c7;
+    --rn-whatsapp: #25d366;
+    --rn-whatsapp-ink: #128c4a;
+
+    /* Type */
+    --rn-font-display: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --rn-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Shape & depth */
+    --rn-radius-sm: 10px;
+    --rn-radius: 16px;
+    --rn-radius-lg: 24px;
+    --rn-radius-xl: 32px;
+    --rn-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 1px rgba(15, 23, 42, 0.04);
+    --rn-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 32px -16px rgba(15, 23, 42, 0.18);
+    --rn-shadow-lg: 0 2px 6px rgba(15, 23, 42, 0.05), 0 30px 70px -30px rgba(15, 23, 42, 0.32);
+
+    /* Motion */
+    --rn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --rn-fast: 0.2s var(--rn-ease);
+    --rn-med: 0.45s var(--rn-ease);
+}
+
+/* =========================================================
+   Dark bands. The site is light, but a few showroom-style areas are
+   deliberately dark: navbar, photo hero, page banners, feature bands
+   and the footer. Inside them the same tokens flip to dark values, so
+   every rn- component (cards, chips, buttons, badges) adapts by itself.
+   Add .rn-dark to any element to get the same effect.
+   ========================================================= */
+.rn-dark, .rn-nav, .rn-hero, .rn-page-hero, .rn-band, .rn-footer, .adm-sidebar {
+    --rn-red-ink: #ff5560;
+    --rn-red-soft: rgba(229, 9, 20, 0.16);
+    --rn-red-soft-2: rgba(229, 9, 20, 0.26);
+    --rn-red-line: rgba(255, 85, 96, 0.42);
+    --rn-gradient-text: linear-gradient(100deg, #ffffff 0%, #ffd3d6 38%, #ff3b45 100%);
+    --rn-gold: #f5c451;
+
+    --rn-bg: #07080b;
+    --rn-bg-2: #0b0d12;
+    --rn-surface: #12151c;
+    --rn-surface-2: #161a23;
+    --rn-surface-3: #1b202b;
+    --rn-glass: rgba(18, 21, 28, 0.66);
+    --rn-glass-strong: rgba(10, 12, 16, 0.88);
+
+    --rn-tint-1: rgba(255, 255, 255, 0.04);
+    --rn-tint-2: rgba(255, 255, 255, 0.07);
+    --rn-tint-3: rgba(255, 255, 255, 0.11);
+    --rn-grid: rgba(255, 255, 255, 0.05);
+
+    --rn-border: rgba(255, 255, 255, 0.1);
+    --rn-border-2: rgba(255, 255, 255, 0.17);
+
+    --rn-text: #f8fafc;
+    --rn-text-2: #cfd6e1;
+    --rn-muted: #a3acbb;
+    --rn-faint: #7b8494;
+
+    --rn-shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+    --rn-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 50px -20px rgba(0, 0, 0, 0.8);
+    --rn-shadow-lg: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+
+    color: var(--rn-text);
+}
