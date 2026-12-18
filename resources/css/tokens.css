@@ -34,6 +34,7 @@
     --rn-tint-1: rgba(15, 23, 42, 0.03);
     --rn-tint-2: rgba(15, 23, 42, 0.05);
     --rn-tint-3: rgba(15, 23, 42, 0.08);
+    --rn-grid: rgba(15, 23, 42, 0.045);
 
     /* Lines */
     --rn-border: rgba(15, 23, 42, 0.08);
@@ -77,4 +78,47 @@
     --rn-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --rn-fast: 0.2s var(--rn-ease);
     --rn-med: 0.45s var(--rn-ease);
+}
+
+/* =========================================================
+   Dark bands. The site is light, but a few showroom-style areas are
+   deliberately dark: navbar, photo hero, page banners, feature bands
+   and the footer. Inside them the same tokens flip to dark values, so
+   every rn- component (cards, chips, buttons, badges) adapts by itself.
+   Add .rn-dark to any element to get the same effect.
+   ========================================================= */
+.rn-dark, .rn-nav, .rn-hero, .rn-page-hero, .rn-band, .rn-footer, .adm-sidebar {
+    --rn-red-ink: #ff5560;
+    --rn-red-soft: rgba(229, 9, 20, 0.16);
+    --rn-red-soft-2: rgba(229, 9, 20, 0.26);
+    --rn-red-line: rgba(255, 85, 96, 0.42);
+    --rn-gradient-text: linear-gradient(100deg, #ffffff 0%, #ffd3d6 38%, #ff3b45 100%);
+    --rn-gold: #f5c451;
+
+    --rn-bg: #07080b;
+    --rn-bg-2: #0b0d12;
+    --rn-surface: #12151c;
+    --rn-surface-2: #161a23;
+    --rn-surface-3: #1b202b;
+    --rn-glass: rgba(18, 21, 28, 0.66);
+    --rn-glass-strong: rgba(10, 12, 16, 0.88);
+
+    --rn-tint-1: rgba(255, 255, 255, 0.04);
+    --rn-tint-2: rgba(255, 255, 255, 0.07);
+    --rn-tint-3: rgba(255, 255, 255, 0.11);
+    --rn-grid: rgba(255, 255, 255, 0.05);
+
+    --rn-border: rgba(255, 255, 255, 0.1);
+    --rn-border-2: rgba(255, 255, 255, 0.17);
+
+    --rn-text: #f8fafc;
+    --rn-text-2: #cfd6e1;
+    --rn-muted: #a3acbb;
+    --rn-faint: #7b8494;
+
+    --rn-shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+    --rn-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 50px -20px rgba(0, 0, 0, 0.8);
+    --rn-shadow-lg: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+
+    color: var(--rn-text);
 }

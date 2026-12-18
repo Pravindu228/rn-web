@@ -2682,3 +2682,12 @@ input[type='date'].form-control {
 .min-w-0 {
     min-width: 0;
 }
+
+/* Dark sidebar (its tokens flip to dark in tokens.css) beside the light content area */
+.adm-sidebar {
+    background: linear-gradient(180deg, rgba(229, 9, 20, 0.14) 0%, transparent 22%), #0b0d12;
+    border-right: 0;
+    box-shadow: 10px 0 40px -24px rgba(15, 23, 42, 0.45);
+    color: var(--rn-text);
+}
+.adm-sidebar .adm-brand__logo { background: #fff; }

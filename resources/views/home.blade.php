@@ -53,6 +53,8 @@
         ['title' => 'Clearance & handover',    'text' => 'Customs clearance, registration help, full detailing and handover to your doorstep.'],
     ];
 
+    $tickerWords = ['Brand new', 'Reconditioned', 'Japan auction imports', 'Vehicle tax calculator', 'Leasing calculator', 'Islandwide delivery', 'Sell your car'];
+
     $cars = $cars ?? \App\Models\Vehicle::where('status', 'Active')->with(['primaryImage', 'images'])->latest()->take(6)->get();
 @endphp
 
@@ -65,6 +67,7 @@
     </div>
 
     <div class="container rn-relative">
+      <div class="rn-hero__grid">
         <div class="rn-hero__content">
             <div class="rn-hero__kicker" data-reveal>
                 <b>New</b> Free Sri Lanka vehicle tax calculator is live
@@ -86,6 +89,23 @@
                 <div class="rn-hero__stat"><strong>7 days</strong><span>Open every day, 8:30–6:00</span></div>
             </div>
         </div>
+        @if($heroCar = collect($cars)->first())
+            <a href="{{ route('cars.show', $heroCar->id) }}" class="rn-hero__card" aria-label="Just arrived: {{ $heroCar->title }}">
+                <div class="rn-hero__card-media">
+                    <img src="{{ $heroCar->featured_image_url }}" alt="{{ $heroCar->title }}">
+                    <span class="rn-badge rn-badge--red"><i class="bi bi-stars"></i> Just arrived</span>
+                </div>
+                <div class="rn-hero__card-body">
+                    <div>
+                        <small>{{ $heroCar->brand }} · {{ $heroCar->year }}</small>
+                        <strong>{{ Str::limit($heroCar->title, 40) }}</strong>
+                        <span class="price">{{ $heroCar->formatted_price }}</span>
+                    </div>
+                    <span class="rn-vcard__go" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
+                </div>
+            </a>
+        @endif
+      </div>
     </div>
     <span class="rn-hero__scroll d-none d-md-block" aria-hidden="true"></span>
 </section>
@@ -188,6 +208,17 @@
     </div>
 </section>
 
+{{-- ================= TICKER ================= --}}
+<div class="rn-ticker-wrap" aria-hidden="true">
+    <div class="rn-ticker">
+        <div class="rn-ticker__track">
+            @foreach(array_merge($tickerWords, $tickerWords) as $word)
+                <span>{{ $word }}</span>
+            @endforeach
+        </div>
+    </div>
+</div>
+
 {{-- ================= SERVICES ================= --}}
 <section class="rn-section rn-section--alt rn-section--line" aria-labelledby="services-title">
     <div class="rn-grid-bg"></div>
@@ -213,9 +244,10 @@
 </section>
 
 {{-- ================= PERSONAL IMPORT SERVICE ================= --}}
-<section class="rn-section" aria-labelledby="import-service-title">
+<section class="rn-section rn-band" aria-labelledby="import-service-title">
+    <div class="rn-band__bg" style="background-image: url('{{ asset('images/car2.png') }}');"></div>
     <div class="container">
-        <div class="rn-panel" data-reveal="zoom">
+        <div class="rn-panel rn-panel--bare" data-reveal>
             <div class="row g-5 align-items-center">
                 <div class="col-lg-6">
                     <span class="rn-badge rn-badge--red mb-3"><i class="bi bi-airplane-engines"></i> Direct vehicle import · since 2025</span>
