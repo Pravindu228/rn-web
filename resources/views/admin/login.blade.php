@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#060709">
     <title>Admin Authentication | RN Enterprises PVT LTD</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/brands/RN ENTERPRISES.png') }}">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,153 +16,133 @@
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-        body {
-            background: radial-gradient(circle at top right, #1a0507, #0b0c10 70%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            color: #ffffff;
-            padding: 1.5rem;
-        }
-
-        .login-card {
-            width: 100%;
-            max-width: 440px;
-            background: rgba(18, 22, 31, 0.95);
-            backdrop-filter: blur(16px);
-            border: 1px solid #232936;
-            border-top: 3px solid #e50914;
-            border-radius: 16px;
-            padding: 2.5rem 2rem;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-        }
-
-        .brand-heading {
-            font-family: 'Outfit', sans-serif;
-            font-weight: 800;
-            font-size: 1.6rem;
-            letter-spacing: 0.5px;
-        }
-
-        .brand-heading span {
-            color: #e50914;
-        }
-
-        .form-control-custom {
-            background-color: #0d1117 !important;
-            border: 1px solid #2d333b !important;
-            color: #ffffff !important;
-            border-radius: 10px;
-            padding: 0.75rem 1rem;
-            font-size: 0.95rem;
-        }
-
-        .form-control-custom:focus {
-            border-color: #e50914 !important;
-            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.25) !important;
-        }
-
-        .btn-admin-login {
-            background: linear-gradient(135deg, #e50914, #b80710);
-            border: none;
-            color: #ffffff;
-            font-weight: 600;
-            padding: 0.8rem;
-            border-radius: 10px;
-            transition: all 0.2s ease;
-        }
-
-        .btn-admin-login:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 15px rgba(229, 9, 20, 0.4);
-            color: #ffffff;
-        }
-    </style>
+    @vite(['resources/css/admin.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="adm-login-body">
 
-    <div class="login-card">
-
-        <div class="text-center mb-4">
-            <div class="brand-heading mb-1">
-                RN <span>ENTERPRISES</span>
-            </div>
-            <div class="text-secondary small text-uppercase tracking-wider" style="letter-spacing: 1px;">
-                Authorized Staff Access
+<div class="adm-login">
+    {{-- Brand panel --}}
+    <section class="adm-login__art" aria-hidden="true">
+        <div class="d-flex align-items-center gap-3">
+            <img src="{{ asset('images/brands/RN ENTERPRISES.png') }}" alt="" class="adm-login__logo">
+            <div>
+                <div class="adm-brand__name" style="font-size:1.15rem">RN <span>ENTERPRISES</span></div>
+                <span class="adm-brand__tag">PVT LTD &middot; Sri Lanka</span>
             </div>
         </div>
 
-        @if(session('success'))
-            <div class="alert alert-success border-0 bg-success bg-opacity-25 text-white small py-2 px-3 mb-3 rounded-3">
-                <i class="bi bi-check-circle me-1"></i> {{ session('success') }}
-            </div>
-        @endif
+        <div>
+            <h1 class="adm-login__headline">Drive your<br><span>showroom</span> forward.</h1>
+            <p class="adm-login__lead">Manage showroom inventory, personal imports, tax rates and customer stories &mdash; all from one secure control centre.</p>
+        </div>
 
-        @if(session('error'))
-            <div class="alert alert-danger border-0 bg-danger bg-opacity-25 text-white small py-2 px-3 mb-3 rounded-3">
-                <i class="bi bi-exclamation-triangle me-1"></i> {{ session('error') }}
-            </div>
-        @endif
+        <ul class="adm-login__features">
+            <li class="adm-chip"><i class="bi bi-car-front-fill text-danger"></i> Inventory</li>
+            <li class="adm-chip"><i class="bi bi-airplane-engines-fill text-danger"></i> Imports</li>
+            <li class="adm-chip"><i class="bi bi-calculator-fill text-danger"></i> Tax engine</li>
+            <li class="adm-chip"><i class="bi bi-cloud-check-fill text-danger"></i> Cloudinary media</li>
+        </ul>
+    </section>
 
-        @if($errors->any())
-            <div class="alert alert-danger border-0 bg-danger bg-opacity-25 text-white small py-2 px-3 mb-3 rounded-3">
-                <ul class="mb-0 ps-3">
-                    @foreach($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+    {{-- Form panel --}}
+    <main class="adm-login__form-wrap">
+        <div class="adm-login__card">
+            <img src="{{ asset('images/brands/RN ENTERPRISES.png') }}" alt="RN Enterprises" class="adm-login__logo adm-login__card-logo">
 
-        <form method="POST" action="{{ route('admin.login.submit') }}">
-            @csrf
+            <span class="adm-page-head__eyebrow"><i class="bi bi-shield-lock-fill"></i> Authorized Staff Access</span>
+            <h2 class="adm-login__title">Welcome back</h2>
+            <p class="adm-login__sub">Sign in to the RN Enterprises management portal.</p>
 
-            <div class="mb-3">
-                <label for="email" class="form-label text-light small fw-semibold">Admin Email</label>
-                <div class="input-group">
-                    <span class="input-group-text bg-dark border-secondary text-secondary"><i class="bi bi-envelope"></i></span>
-                    <input type="email" name="email" id="email" class="form-control form-control-custom"
-                           value="{{ old('email') }}" required autofocus placeholder="admin@rnenterprises.com">
+            @if(session('success'))
+                <div class="adm-alert adm-alert--success" role="status">
+                    <span class="adm-alert__icon"><i class="bi bi-check-lg"></i></span>
+                    <div class="pt-1">{{ session('success') }}</div>
                 </div>
-            </div>
+            @endif
 
-            <div class="mb-4">
-                <label for="password" class="form-label text-light small fw-semibold">Password</label>
-                <div class="input-group">
-                    <span class="input-group-text bg-dark border-secondary text-secondary"><i class="bi bi-lock"></i></span>
-                    <input type="password" name="password" id="password" class="form-control form-control-custom"
-                           required placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+            @if(session('error'))
+                <div class="adm-alert adm-alert--danger" role="alert">
+                    <span class="adm-alert__icon"><i class="bi bi-exclamation-triangle-fill"></i></span>
+                    <div class="pt-1">{{ session('error') }}</div>
                 </div>
-            </div>
+            @endif
 
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <div class="form-check">
-                    <input class="form-check-input bg-dark border-secondary" type="checkbox" name="remember" id="remember" value="1">
-                    <label class="form-check-label text-secondary small" for="remember">
-                        Remember Session
-                    </label>
+            @if($errors->any())
+                <div class="adm-alert adm-alert--danger" role="alert">
+                    <span class="adm-alert__icon"><i class="bi bi-x-octagon-fill"></i></span>
+                    <ul class="mb-0 mt-1">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
                 </div>
-            </div>
+            @endif
 
-            <div class="d-grid mb-3">
-                <button type="submit" class="btn btn-admin-login">
-                    <i class="bi bi-box-arrow-in-right me-1"></i> Authenticate & Enter
+            <form method="POST" action="{{ route('admin.login.submit') }}" id="adminLoginForm">
+                @csrf
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Admin Email</label>
+                    <div class="adm-field">
+                        <i class="bi bi-envelope"></i>
+                        <input type="email" name="email" id="email" class="form-control"
+                               value="{{ old('email') }}" required autofocus autocomplete="username" placeholder="admin@rnenterprises.com">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="adm-field adm-field--pw">
+                        <i class="bi bi-lock"></i>
+                        <input type="password" name="password" id="password" class="form-control"
+                               required autocomplete="current-password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+                        <button type="button" class="adm-field__toggle" id="pwToggle" aria-label="Show password" aria-pressed="false">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="remember" id="remember" value="1">
+                        <label class="form-check-label small" for="remember">Remember Session</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-rn btn-lg w-100" id="loginBtn">
+                    <i class="bi bi-box-arrow-in-right"></i> Authenticate &amp; Enter
                 </button>
-            </div>
 
-            <div class="text-center text-muted small mt-4 pt-3 border-top border-secondary border-opacity-25">
-                <i class="bi bi-shield-lock-fill text-danger me-1"></i> Strictly Restricted Corporate Portal
-            </div>
+                <div class="adm-login__secure">
+                    <i class="bi bi-shield-lock-fill"></i> Strictly Restricted Corporate Portal
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
 
-        </form>
-
-    </div>
-
+<script>
+    (function () {
+        const pw = document.getElementById('password');
+        const t = document.getElementById('pwToggle');
+        if (pw && t) {
+            t.addEventListener('click', function () {
+                const show = pw.type === 'password';
+                pw.type = show ? 'text' : 'password';
+                t.setAttribute('aria-pressed', show ? 'true' : 'false');
+                t.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+                t.innerHTML = show ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+            });
+        }
+        const f = document.getElementById('adminLoginForm');
+        const b = document.getElementById('loginBtn');
+        if (f && b) {
+            f.addEventListener('submit', function () {
+                b.disabled = true;
+                b.innerHTML = '<span class="spinner-border spinner-border-sm" role="status"></span> Signing in...';
+            });
+        }
+    })();
+</script>
 </body>
 </html>

@@ -1,6 +1,79 @@
 import './bootstrap';
 import 'bootstrap';
 
+/* ---------- Site-wide UI: sticky nav, scroll reveal, counters, back-to-top ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const nav = document.querySelector('[data-rn-nav]');
+    const topBtn = document.querySelector('[data-back-to-top]');
+    const onScroll = () => {
+        const y = window.scrollY;
+        if (nav) nav.classList.toggle('is-scrolled', y > 24);
+        if (topBtn) topBtn.classList.toggle('is-visible', y > 700);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    if (topBtn) {
+        topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+    }
+
+    // Close the mobile menu after picking a link
+    const collapseEl = document.getElementById('mainNav');
+    if (collapseEl) {
+        collapseEl.querySelectorAll('a.nav-link:not(.calc-main-link), .calc-dropdown-link').forEach((link) => {
+            link.addEventListener('click', () => {
+                if (collapseEl.classList.contains('show')) {
+                    document.querySelector('[data-bs-target="#mainNav"]')?.click();
+                }
+            });
+        });
+    }
+
+    // Count-up numbers: <span data-count="200">0</span>
+    const runCounter = (el) => {
+        const target = parseFloat(el.dataset.count);
+        if (!Number.isFinite(target)) return;
+        if (reduceMotion) { el.textContent = target.toLocaleString(); return; }
+        const duration = 1600;
+        const start = performance.now();
+        const tick = (now) => {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased).toLocaleString();
+            if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+    };
+
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    const counters = document.querySelectorAll('[data-count]');
+    if (!('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+        counters.forEach(runCounter);
+        return;
+    }
+
+    // Stagger siblings that share a [data-reveal-group] parent
+    document.querySelectorAll('[data-reveal-group]').forEach((group) => {
+        group.querySelectorAll(':scope > [data-reveal], :scope > * > [data-reveal]').forEach((el, i) => {
+            el.style.setProperty('--reveal-delay', `${Math.min(i, 8) * 80}ms`);
+        });
+    });
+
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            if (entry.target.dataset.count !== undefined) runCounter(entry.target);
+            io.unobserve(entry.target);
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach((el) => io.observe(el));
+    counters.forEach((el) => io.observe(el));
+});
+
 document.addEventListener('DOMContentLoaded', () => {
     // Calculator navbar dropdown (click on desktop, tap on mobile)
     document.querySelectorAll('[data-calc-dropdown]').forEach((dropdown) => {

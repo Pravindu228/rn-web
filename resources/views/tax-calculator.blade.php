@@ -14,13 +14,23 @@
     ];
 @endphp
 
+@section('body_class', 'rn-calc-page')
+
 @section('content')
 
-<section class="tx-hero">
+<section class="rn-page-hero rn-calc-hero">
+    <div class="rn-grid-bg"></div>
     <div class="container">
-        <span class="about-label">SRI LANKA VEHICLE IMPORT TAX CALCULATOR</span>
-        <h1>How much tax will my car cost?</h1>
-        <p>Three quick steps. Get the full Sri Lanka vehicle import tax breakdown instantly – Customs Duty, Excise Duty, Luxury Tax, VAT and SSCL – in Yen, Rupees or Dollars.</p>
+        <div class="rn-page-hero__inner" data-reveal>
+            <ol class="rn-crumbs">
+                <li><a href="{{ route('home') }}"><i class="bi bi-house" aria-hidden="true"></i> Home</a></li>
+                <li><a href="{{ route('calculator') }}">Calculators</a></li>
+                <li aria-current="page">Import Tax Calculator</li>
+            </ol>
+            <span class="rn-eyebrow">Sri Lanka vehicle import tax calculator</span>
+            <h1 class="rn-h1">How much tax will <span class="rn-grad-text">my car cost?</span></h1>
+            <p class="rn-lead mb-0">Three quick steps. Get the full Sri Lanka vehicle import tax breakdown instantly – Customs Duty, Excise Duty, Luxury Tax, VAT and SSCL – in Yen, Rupees or Dollars.</p>
+        </div>
     </div>
 </section>
 

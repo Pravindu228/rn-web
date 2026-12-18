@@ -5,187 +5,267 @@
 @section('page_subtitle', 'Update specifications, pricing, and gallery photos for: ' . $vehicle->title)
 
 @section('content')
+@php
+    $tone = ['Active' => 'success', 'Closed' => 'warning', 'Hidden' => 'muted'][$vehicle->status] ?? 'muted';
+@endphp
 <div class="row justify-content-center">
-    <div class="col-lg-10">
-        <div class="admin-card p-4 p-md-5">
-            <form action="{{ route('admin.import-cars.update', $vehicle->id) }}" method="POST" enctype="multipart/form-data">
-                @csrf
-                @method('PUT')
+    <div class="col-xxl-10">
 
-                <div class="row g-4">
-                    {{-- Title --}}
-                    <div class="col-md-12">
-                        <label class="form-label text-white fw-semibold">Listing Title <span class="text-danger">*</span></label>
-                        <input type="text" name="title" class="form-control form-control-admin @error('title') is-invalid @enderror" 
-                               value="{{ old('title', $vehicle->title) }}" required>
-                        @error('title')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        <div class="adm-page-head">
+            <div class="d-flex align-items-center gap-3 min-w-0">
+                <div class="adm-thumb d-none d-sm-block" style="width: 88px; height: 64px; flex-basis: 88px;">
+                    <img src="{{ $vehicle->featured_image_url }}" alt="">
+                </div>
+                <div class="min-w-0">
+                    <span class="adm-page-head__eyebrow"><i class="bi bi-pencil-square"></i> Editing import vehicle</span>
+                    <h2 class="adm-page-head__title text-break">{{ $vehicle->title }}</h2>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                        <span class="adm-pill adm-pill--{{ $tone }}">{{ $vehicle->status }}</span>
+                        <span class="adm-chip">{{ $vehicle->formatted_price }}</span>
+                        <span class="adm-chip"><i class="bi bi-images"></i> {{ $vehicle->images->count() }} photos</span>
                     </div>
+                </div>
+            </div>
+            <div class="adm-page-head__actions">
+                <a href="{{ route('admin.import-cars.index') }}" class="btn btn-ghost"><i class="bi bi-arrow-left"></i> Back to Imports</a>
+                <a href="{{ route('import-cars.show', $vehicle->id) }}" target="_blank" rel="noopener" class="btn btn-outline-danger"><i class="bi bi-box-arrow-up-right"></i> View Listing</a>
+            </div>
+        </div>
 
-                    {{-- Brand --}}
-                    <div class="col-md-4 col-sm-6">
-                        <label class="form-label text-white fw-semibold">Brand / Make <span class="text-danger">*</span></label>
-                        <input type="text" name="brand" class="form-control form-control-admin @error('brand') is-invalid @enderror" 
-                               value="{{ old('brand', $vehicle->brand) }}" required>
-                        @error('brand')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        <form action="{{ route('admin.import-cars.update', $vehicle->id) }}" method="POST" enctype="multipart/form-data" id="importEditForm">
+            @csrf
+            @method('PUT')
+
+            {{-- 1. Vehicle --}}
+            <section class="adm-card adm-section">
+                <header class="adm-section__head">
+                    <span class="adm-section__num"><i class="bi bi-info-circle-fill"></i></span>
+                    <div>
+                        <h3 class="adm-section__title">1. Vehicle Details</h3>
+                        <p class="adm-section__sub">Highlighted fields are shown prominently on the public import card.</p>
                     </div>
+                </header>
+                <div class="adm-section__body">
+                    <div class="row g-3 g-lg-4">
+                        {{-- Title --}}
+                        <div class="col-md-12">
+                            <label class="form-label" for="ic_title">Listing Title <span class="adm-req">*</span></label>
+                            <input type="text" name="title" id="ic_title" class="form-control form-control-admin @error('title') is-invalid @enderror"
+                                   value="{{ old('title', $vehicle->title) }}" required>
+                            @error('title')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
 
-                    {{-- Model --}}
-                    <div class="col-md-4 col-sm-6">
-                        <label class="form-label text-white fw-semibold">Model <span class="text-danger">*</span></label>
-                        <input type="text" name="model" class="form-control form-control-admin @error('model') is-invalid @enderror" 
-                               value="{{ old('model', $vehicle->model) }}" required>
-                        @error('model')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                    </div>
+                        {{-- Brand --}}
+                        <div class="col-md-4 col-sm-6">
+                            <label class="form-label" for="ic_brand">Brand / Make <span class="adm-req">*</span></label>
+                            <input type="text" name="brand" id="ic_brand" class="form-control form-control-admin @error('brand') is-invalid @enderror"
+                                   value="{{ old('brand', $vehicle->brand) }}" required>
+                            @error('brand')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
 
-                    {{-- Year (HIGHLIGHTED) --}}
-                    <div class="col-md-4 col-sm-6">
-                        <label class="form-label text-white fw-semibold">
-                            Manufacture Year <span class="text-danger">*</span>
-                            <span class="badge bg-danger ms-1">Highlight</span>
-                        </label>
-                        <input type="number" name="year" class="form-control form-control-admin @error('year') is-invalid @enderror" 
-                               value="{{ old('year', $vehicle->year) }}" required min="2000" max="{{ date('Y') + 2 }}">
-                        @error('year')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                    </div>
+                        {{-- Model --}}
+                        <div class="col-md-4 col-sm-6">
+                            <label class="form-label" for="ic_model">Model <span class="adm-req">*</span></label>
+                            <input type="text" name="model" id="ic_model" class="form-control form-control-admin @error('model') is-invalid @enderror"
+                                   value="{{ old('model', $vehicle->model) }}" required>
+                            @error('model')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
 
-                    {{-- Condition (HIGHLIGHTED) --}}
-                    <div class="col-md-4 col-sm-6">
-                        <label class="form-label text-white fw-semibold">
-                            Condition <span class="text-danger">*</span>
-                            <span class="badge bg-danger ms-1">Highlight</span>
-                        </label>
-                        <select name="condition" class="form-select form-select-admin @error('condition') is-invalid @enderror" required>
-                            <option value="Brand New" {{ old('condition', $vehicle->condition) == 'Brand New' ? 'selected' : '' }}>Brand New</option>
-                            <option value="Reconditioned" {{ old('condition', $vehicle->condition) == 'Reconditioned' ? 'selected' : '' }}>Reconditioned</option>
-                        </select>
-                        @error('condition')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                    </div>
+                        {{-- Year (HIGHLIGHTED) --}}
+                        <div class="col-md-4 col-sm-6">
+                            <label class="form-label" for="ic_year">Manufacture Year <span class="adm-req">*</span> <span class="adm-tag">Highlight</span></label>
+                            <input type="number" name="year" id="ic_year" class="form-control form-control-admin @error('year') is-invalid @enderror"
+                                   value="{{ old('year', $vehicle->year) }}" required min="2000" max="{{ date('Y') + 2 }}">
+                            @error('year')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
 
-                    {{-- Auction Grade --}}
-                    <div class="col-md-4 col-sm-6">
-                        <label class="form-label text-white fw-semibold">Auction Grade</label>
-                        <input type="text" name="auction_grade" class="form-control form-control-admin @error('auction_grade') is-invalid @enderror" 
-                               value="{{ old('auction_grade', $vehicle->auction_grade) }}">
-                        @error('auction_grade')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                    </div>
+                        {{-- Condition (HIGHLIGHTED) --}}
+                        <div class="col-md-4 col-sm-6">
+                            <label class="form-label" for="ic_condition">Condition <span class="adm-req">*</span> <span class="adm-tag">Highlight</span></label>
+                            <select name="condition" id="ic_condition" class="form-select form-select-admin @error('condition') is-invalid @enderror" required>
+                                <option value="Brand New" {{ old('condition', $vehicle->condition) == 'Brand New' ? 'selected' : '' }}>Brand New</option>
+                                <option value="Reconditioned" {{ old('condition', $vehicle->condition) == 'Reconditioned' ? 'selected' : '' }}>Reconditioned</option>
+                            </select>
+                            @error('condition')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
 
-                    {{-- Mileage --}}
-                    <div class="col-md-4 col-sm-6">
-                        <label class="form-label text-white fw-semibold">Mileage (KM)</label>
-                        <input type="number" name="mileage" class="form-control form-control-admin @error('mileage') is-invalid @enderror" 
-                               value="{{ old('mileage', $vehicle->mileage) }}" min="0">
-                        @error('mileage')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                    </div>
+                        {{-- Auction Grade --}}
+                        <div class="col-md-4 col-sm-6">
+                            <label class="form-label" for="ic_grade">Auction Grade</label>
+                            <input type="text" name="auction_grade" id="ic_grade" class="form-control form-control-admin @error('auction_grade') is-invalid @enderror"
+                                   value="{{ old('auction_grade', $vehicle->auction_grade) }}">
+                            @error('auction_grade')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
 
-                    {{-- Price (LKR) --}}
-                    <div class="col-md-6 col-sm-12">
-                        <label class="form-label text-white fw-semibold">Base Price (LKR)</label>
-                        <input type="number" step="1000" name="price" class="form-control form-control-admin @error('price') is-invalid @enderror" 
-                               value="{{ old('price', $vehicle->price) }}">
-                        <div class="form-check form-switch mt-2">
-                            <input class="form-check-input" type="checkbox" name="is_upwards_price" value="1" id="isUpwardsPrice" {{ old('is_upwards_price', $vehicle->is_upwards_price) ? 'checked' : '' }}>
-                            <label class="form-check-label text-white small" for="isUpwardsPrice">
-                                Append <strong class="text-danger">"Upwards"</strong> to price (e.g. "Rs. 18,500,000 Upwards")
-                            </label>
+                        {{-- Mileage --}}
+                        <div class="col-md-4 col-sm-6">
+                            <label class="form-label" for="ic_mileage">Mileage (KM)</label>
+                            <div class="input-group">
+                                <input type="number" name="mileage" id="ic_mileage" class="form-control form-control-admin @error('mileage') is-invalid @enderror"
+                                       value="{{ old('mileage', $vehicle->mileage) }}" min="0">
+                                <span class="input-group-text">km</span>
+                            </div>
+                            @error('mileage')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                         </div>
                     </div>
+                </div>
+            </section>
 
-                    {{-- Price Custom Text Override --}}
-                    <div class="col-md-6 col-sm-12">
-                        <label class="form-label text-white fw-semibold">Custom Price Display Text (Optional)</label>
-                        <input type="text" name="price_display_text" class="form-control form-control-admin" 
-                               placeholder="e.g. Rs. 24.5M Upwards" value="{{ old('price_display_text', $vehicle->price_display_text) }}">
+            {{-- 2. Pricing --}}
+            <section class="adm-card adm-section">
+                <header class="adm-section__head">
+                    <span class="adm-section__num"><i class="bi bi-cash-coin"></i></span>
+                    <div>
+                        <h3 class="adm-section__title">2. Pricing</h3>
+                        <p class="adm-section__sub">Show a numeric estimate, or override it with your own text.</p>
                     </div>
+                </header>
+                <div class="adm-section__body">
+                    <div class="row g-3 g-lg-4">
+                        {{-- Price (LKR) --}}
+                        <div class="col-md-6 col-sm-12">
+                            <label class="form-label" for="ic_price">Base Price (LKR)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">Rs.</span>
+                                <input type="number" step="1000" name="price" id="ic_price" class="form-control form-control-admin @error('price') is-invalid @enderror"
+                                       value="{{ old('price', $vehicle->price) }}">
+                            </div>
+                            @error('price')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
 
-                    {{-- Existing Photos Manager --}}
-                    <div class="col-12">
-                        <label class="form-label text-white fw-semibold mb-2">Existing Photos & Order</label>
-                        <p class="text-secondary small mb-2">Set custom sort numbers (0, 1, 2...) to arrange photo order. Select radio to set primary image.</p>
-                        <div class="row g-3">
-                            @foreach($vehicle->images as $img)
-                                <div class="col-6 col-sm-4 col-md-3 col-lg-2">
-                                    <div class="p-2 border rounded bg-black {{ $img->is_primary ? 'border-danger border-2' : 'border-secondary' }}">
-                                        <div class="rounded overflow-hidden position-relative mb-2" style="height: 100px; background: #1a1a1a;">
-                                            <img src="{{ $img->image_url }}" class="w-100 h-100 object-fit-cover">
-                                            @if($img->is_primary)
-                                                <span class="position-absolute top-0 start-0 badge bg-danger m-1" style="font-size: 0.65rem;">Primary</span>
-                                            @endif
+                            <div class="adm-toggle mt-3">
+                                <label for="isUpwardsPrice" class="mb-0">
+                                    <span class="adm-toggle__title">Append <span class="text-danger">"Upwards"</span> to price</span>
+                                    <span class="adm-toggle__sub">e.g. "Rs. 18,500,000 Upwards"</span>
+                                </label>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" role="switch" name="is_upwards_price" value="1" id="isUpwardsPrice" {{ old('is_upwards_price', $vehicle->is_upwards_price) ? 'checked' : '' }}>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Price Custom Text Override --}}
+                        <div class="col-md-6 col-sm-12">
+                            <label class="form-label" for="ic_price_text">Custom Price Display Text (Optional)</label>
+                            <input type="text" name="price_display_text" id="ic_price_text" class="form-control form-control-admin"
+                                   placeholder="e.g. Rs. 24.5M Upwards" value="{{ old('price_display_text', $vehicle->price_display_text) }}">
+                            <small class="adm-hint">If specified, this exact text will be displayed instead of numeric price.</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {{-- 3. Photos --}}
+            <section class="adm-card adm-section">
+                <header class="adm-section__head">
+                    <span class="adm-section__num"><i class="bi bi-images"></i></span>
+                    <div>
+                        <h3 class="adm-section__title">3. Existing Photos &amp; Order</h3>
+                        <p class="adm-section__sub">Set custom sort numbers (0, 1, 2...) to arrange photo order. Select radio to set primary image.</p>
+                    </div>
+                </header>
+                <div class="adm-section__body">
+                    <div class="row g-3">
+                        @foreach($vehicle->images as $img)
+                            <div class="col-6 col-md-4 col-xl-3 col-xxl-2">
+                                <div class="adm-media {{ $img->is_primary ? 'is-primary' : '' }}">
+                                    <div class="adm-media__img adm-media__img--sm">
+                                        <img src="{{ $img->image_url }}" alt="" loading="lazy">
+                                        @if($img->is_primary)
+                                            <span class="adm-media__badge"><i class="bi bi-star-fill"></i> Primary</span>
+                                        @endif
+                                    </div>
+                                    <div class="adm-media__row justify-content-between">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="primary_image_id" value="{{ $img->id }}" {{ $img->is_primary ? 'checked' : '' }} id="existing_p_{{ $img->id }}">
+                                            <label class="form-check-label" for="existing_p_{{ $img->id }}">Primary</label>
                                         </div>
-                                        <div class="d-flex justify-content-between align-items-center mb-1">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="radio" name="primary_image_id" value="{{ $img->id }}" {{ $img->is_primary ? 'checked' : '' }} id="existing_p_{{ $img->id }}">
-                                                <label class="form-check-label text-white small" for="existing_p_{{ $img->id }}" style="font-size: 0.7rem;">Primary</label>
-                                            </div>
-                                            @if($vehicle->images->count() > 1)
-                                                <button type="submit" form="delImgForm_{{ $img->id }}" class="btn btn-link text-danger p-0" title="Delete Photo">
-                                                    <i class="bi bi-x-circle-fill"></i>
-                                                </button>
-                                            @endif
-                                        </div>
-                                        <div class="input-group input-group-sm">
-                                            <span class="input-group-text bg-dark text-secondary border-secondary px-2" style="font-size: 0.7rem;">Order</span>
-                                            <input type="number" name="existing_sort_orders[{{ $img->id }}]" class="form-control form-control-sm bg-dark text-white border-secondary text-center" value="{{ $img->sort_order }}" min="0">
-                                        </div>
+                                        @if($vehicle->images->count() > 1)
+                                            <button type="button" class="btn btn-outline-danger btn-icon btn-sm" data-tip="Delete photo" aria-label="Delete photo"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#deleteConfirmModal"
+                                                    data-delete-url="{{ route('admin.import-cars.images.destroy', [$vehicle->id, $img->id]) }}"
+                                                    data-delete-heading="Delete this photo?"
+                                                    data-delete-message="Remove this photo from the import vehicle gallery?"
+                                                    data-delete-note="It will be permanently removed from Cloudinary and the database. Unsaved changes on this page will be lost."
+                                                    data-delete-confirm="Yes, Delete Photo">
+                                                <i class="bi bi-trash3"></i>
+                                            </button>
+                                        @endif
+                                    </div>
+                                    <div class="input-group input-group-sm mt-2">
+                                        <span class="input-group-text">Order</span>
+                                        <input type="number" name="existing_sort_orders[{{ $img->id }}]" class="form-control form-control-sm text-center" value="{{ $img->sort_order }}" min="0" aria-label="Display order">
                                     </div>
                                 </div>
-                            @endforeach
-                        </div>
+                            </div>
+                        @endforeach
                     </div>
+
+                    <hr class="adm-divider my-4">
 
                     {{-- Upload Additional Photos --}}
-                    <div class="col-12">
-                        <label class="form-label text-white fw-semibold">Upload Additional Photos</label>
-                        <input type="file" name="images[]" multiple class="form-control form-control-admin" 
+                    <label class="form-label" for="importEditImagesInput">Upload Additional Photos</label>
+                    <div class="adm-dropzone adm-dropzone--compact @error('images') is-invalid @enderror @error('images.*') is-invalid @enderror" data-dropzone>
+                        <input type="file" name="images[]" id="importEditImagesInput" multiple
                                accept="image/jpeg,image/png,image/jpg,image/webp"
                                onchange="previewAdditionalImages(this)">
-                        <small class="text-secondary">Upload new images to append to the gallery. Uploaded to Cloudinary.</small>
-
-                        {{-- Additional Previews --}}
-                        <div id="additionalPreviewsContainer" class="row g-3 mt-2 d-none"></div>
+                        <span class="adm-dropzone__icon"><i class="bi bi-cloud-plus-fill"></i></span>
+                        <span class="adm-dropzone__title">Drop more photos here, or <span>browse</span></span>
+                        <span class="adm-dropzone__hint">Upload new images to append to the gallery. Uploaded to Cloudinary.</span>
+                        <span class="adm-dropzone__files" data-dropzone-files></span>
                     </div>
+                    @error('images')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+                    @error('images.*')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
 
-                    {{-- Description --}}
-                    <div class="col-12">
-                        <label class="form-label text-white fw-semibold">Vehicle Description & Auction Notes</label>
-                        <textarea name="description" rows="3" class="form-control form-control-admin">{{ old('description', $vehicle->description) }}</textarea>
+                    {{-- Additional Previews --}}
+                    <div id="additionalPreviewsContainer" class="row g-3 mt-2 d-none"></div>
+                </div>
+            </section>
+
+            {{-- 4. Description & publishing --}}
+            <section class="adm-card adm-section">
+                <header class="adm-section__head">
+                    <span class="adm-section__num"><i class="bi bi-megaphone-fill"></i></span>
+                    <div>
+                        <h3 class="adm-section__title">4. Description &amp; Publishing</h3>
+                        <p class="adm-section__sub">Auction notes, homepage order and visibility.</p>
                     </div>
+                </header>
+                <div class="adm-section__body">
+                    <div class="row g-3 g-lg-4">
+                        <div class="col-12">
+                            <label class="form-label" for="ic_desc">Vehicle Description &amp; Auction Notes</label>
+                            <textarea name="description" id="ic_desc" rows="4" class="form-control form-control-admin">{{ old('description', $vehicle->description) }}</textarea>
+                        </div>
 
-                    {{-- Sort Order & Status --}}
-                    <div class="col-md-6 col-sm-6">
-                        <label class="form-label text-white fw-semibold">Sort Order</label>
-                        <input type="number" name="sort_order" class="form-control form-control-admin" value="{{ old('sort_order', $vehicle->sort_order) }}" min="0">
-                    </div>
+                        <div class="col-md-6 col-sm-6">
+                            <label class="form-label" for="ic_sort">Sort Order</label>
+                            <input type="number" name="sort_order" id="ic_sort" class="form-control form-control-admin" value="{{ old('sort_order', $vehicle->sort_order) }}" min="0">
+                            <small class="adm-hint">Lower values display first on homepage.</small>
+                        </div>
 
-                    <div class="col-md-6 col-sm-6">
-                        <label class="form-label text-white fw-semibold">Status <span class="text-danger">*</span></label>
-                        <select name="status" class="form-select form-select-admin" required>
-                            <option value="Active" {{ old('status', $vehicle->status) == 'Active' ? 'selected' : '' }}>Active (Show on Public Site)</option>
-                            <option value="Closed" {{ old('status', $vehicle->status) == 'Closed' ? 'selected' : '' }}>Closed</option>
-                            <option value="Hidden" {{ old('status', $vehicle->status) == 'Hidden' ? 'selected' : '' }}>Hidden</option>
-                        </select>
+                        <div class="col-md-6 col-sm-6">
+                            <label class="form-label" for="ic_status">Status <span class="adm-req">*</span></label>
+                            <select name="status" id="ic_status" class="form-select form-select-admin" required>
+                                <option value="Active" {{ old('status', $vehicle->status) == 'Active' ? 'selected' : '' }}>Active (Show on Public Site)</option>
+                                <option value="Closed" {{ old('status', $vehicle->status) == 'Closed' ? 'selected' : '' }}>Closed</option>
+                                <option value="Hidden" {{ old('status', $vehicle->status) == 'Hidden' ? 'selected' : '' }}>Hidden</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
+            </section>
 
-                <div class="d-flex justify-content-between align-items-center pt-4 mt-4 border-top border-secondary border-opacity-25">
-                    <a href="{{ route('admin.import-cars.index') }}" class="btn btn-outline-secondary rounded-pill px-4">
-                        Cancel
-                    </a>
-                    <button type="submit" class="btn btn-danger rounded-pill px-5 fw-bold shadow-sm">
-                        <i class="bi bi-check-circle-fill me-1"></i> Update Import Vehicle
+            <div class="adm-savebar">
+                <div class="adm-savebar__info"><i class="bi bi-pencil-fill"></i> Editing <strong class="text-white text-truncate" style="max-width: 280px;">{{ $vehicle->title }}</strong></div>
+                <div class="adm-savebar__actions">
+                    <a href="{{ route('admin.import-cars.index') }}" class="btn btn-ghost">Cancel</a>
+                    <button type="submit" class="btn btn-rn" id="importUpdateBtn">
+                        <i class="bi bi-check-circle-fill"></i> Update Import Vehicle
                     </button>
                 </div>
-            </form>
-
-            {{-- Hidden delete forms for individual images --}}
-            @foreach($vehicle->images as $img)
-                @if($vehicle->images->count() > 1)
-                    <form id="delImgForm_{{ $img->id }}" action="{{ route('admin.import-cars.images.destroy', [$vehicle->id, $img->id]) }}" method="POST" class="d-none">
-                        @csrf
-                        @method('DELETE')
-                    </form>
-                @endif
-            @endforeach
-        </div>
+            </div>
+        </form>
     </div>
 </div>
 @endsection
@@ -202,18 +282,17 @@
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     const col = document.createElement('div');
-                    col.className = 'col-6 col-sm-4 col-md-3 position-relative';
+                    col.className = 'col-6 col-md-4 col-xl-3 col-xxl-2';
+                    col.style.order = index;
                     col.innerHTML = `
-                        <div class="p-2 border border-secondary rounded bg-black">
-                            <div class="rounded overflow-hidden mb-2" style="height: 100px; background: #1a1a1a;">
-                                <img src="${e.target.result}" class="w-100 h-100 object-fit-cover">
+                        <div class="adm-media">
+                            <div class="adm-media__img adm-media__img--sm">
+                                <img src="${e.target.result}" alt="">
+                                <span class="adm-media__badge adm-media__badge--dark">New #${index + 1}</span>
                             </div>
-                            <div class="d-flex align-items-center justify-content-between mb-1">
-                                <span class="badge bg-secondary" style="font-size: 0.65rem;">New #${index + 1}</span>
-                            </div>
-                            <div class="input-group input-group-sm mt-1">
-                                <span class="input-group-text bg-dark text-secondary border-secondary px-2" style="font-size: 0.7rem;">Order</span>
-                                <input type="number" name="image_sort_orders[${index}]" class="form-control form-control-sm bg-dark text-white border-secondary text-center" value="${startIndex + index}" min="0">
+                            <div class="input-group input-group-sm mt-2">
+                                <span class="input-group-text">Order</span>
+                                <input type="number" name="image_sort_orders[${index}]" class="form-control form-control-sm text-center" value="${startIndex + index}" min="0" aria-label="Display order for new image ${index + 1}">
                             </div>
                         </div>
                     `;
@@ -225,5 +304,16 @@
             container.classList.add('d-none');
         }
     }
+
+    (function () {
+        const f = document.getElementById('importEditForm');
+        const b = document.getElementById('importUpdateBtn');
+        if (f && b) {
+            f.addEventListener('submit', function () {
+                b.disabled = true;
+                b.innerHTML = '<span class="spinner-border spinner-border-sm" role="status"></span> Saving Changes...';
+            });
+        }
+    })();
 </script>
 @endpush

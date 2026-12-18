@@ -4,6 +4,7 @@
 @section('meta_description', \App\Support\Seo::vehicleDescription($vehicle, 'For sale at RN Enterprises PVT LTD, Akuressa. View photos, specs and price.'))
 @section('og_type', 'product')
 @section('og_image', $vehicle->featured_image_url)
+@section('body_class', 'rn-has-mobile-bar')
 
 @push('structured_data')
 {!! \App\Support\Seo::jsonLd(\App\Support\Seo::carSchema($vehicle, route('cars.show', $vehicle->id), 'https://schema.org/InStock')) !!}
@@ -11,283 +12,195 @@
 @endpush
 
 @section('content')
+@php
+    $galleryImages = $vehicle->images->isNotEmpty()
+        ? $vehicle->images
+        : collect([(object) [
+            'id' => 0,
+            'image_url' => 'https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=1200&q=80',
+            'is_primary' => true,
+        ]]);
+    $ref = 'RN-' . str_pad($vehicle->id, 5, '0', STR_PAD_LEFT);
+    $waLink = 'https://wa.me/94774884304?text=' . urlencode('Hello RN Enterprises, I am interested in: ' . $vehicle->title . ' (Ref #' . $ref . ') listed at ' . $vehicle->formatted_price . '. Link: ' . url()->current());
+    $specs = [
+        ['bi-building', 'Brand', $vehicle->brand],
+        ['bi-car-front', 'Model', $vehicle->model],
+        ['bi-stars', 'Trim / Edition', $vehicle->trim ?: 'Standard Edition'],
+        ['bi-calendar3', 'Year (YOM)', $vehicle->year],
+        ['bi-gear-wide-connected', 'Transmission', $vehicle->transmission],
+        ['bi-patch-check', 'Condition', $vehicle->condition],
+        ['bi-fuel-pump', 'Fuel type', $vehicle->fuel_type],
+        ['bi-truck-front', 'Body type', $vehicle->body_type],
+        ['bi-speedometer2', 'Mileage', $vehicle->formatted_mileage],
+        ['bi-cpu', 'Engine capacity', $vehicle->engine_capacity ?: 'N/A'],
+        ['bi-geo-alt', 'Location', $vehicle->location],
+        ['bi-upc-scan', 'Reference', '#' . $ref],
+    ];
+@endphp
 
-{{-- Breadcrumbs --}}
-<div class="bg-dark py-3 border-bottom border-secondary border-opacity-25">
-    <div class="container">
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb mb-0 small">
-                <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-secondary text-decoration-none"><i class="bi bi-house me-1"></i>Home</a></li>
-                <li class="breadcrumb-item"><a href="{{ route('cars.index') }}" class="text-secondary text-decoration-none">Browse Cars</a></li>
-                <li class="breadcrumb-item"><a href="{{ route('cars.index', ['brand' => $vehicle->brand]) }}" class="text-secondary text-decoration-none">{{ $vehicle->brand }}</a></li>
-                <li class="breadcrumb-item active text-white" aria-current="page">{{ $vehicle->model }}</li>
-            </ol>
-        </nav>
-    </div>
+<div class="container pt-4">
+    <nav aria-label="Breadcrumb">
+        <ol class="rn-crumbs">
+            <li><a href="{{ route('home') }}"><i class="bi bi-house"></i> Home</a></li>
+            <li><a href="{{ route('cars.index') }}">Browse Cars</a></li>
+            <li><a href="{{ route('cars.index', ['brand' => $vehicle->brand]) }}">{{ $vehicle->brand }}</a></li>
+            <li aria-current="page">{{ $vehicle->model }}</li>
+        </ol>
+    </nav>
 </div>
 
-<div class="container py-5">
-    <div class="row g-4">
+<div class="container py-4 py-lg-5">
+    <div class="rn-detail">
 
-        {{-- =========================================
-             LEFT SIDE: Large Main Image + Gallery
-        ========================================= --}}
-        <div class="col-lg-7">
-            @php
-                $galleryImages = $vehicle->images->isNotEmpty()
-                    ? $vehicle->images
-                    : collect([(object)[
-                        'id' => 0,
-                        'image_url' => 'https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=1200&q=80',
-                        'is_primary' => true
-                    ]]);
-            @endphp
+        {{-- Gallery --}}
+        <div class="rn-detail__gallery">
+            <div class="rn-gallery" data-reveal>
+                <div class="rn-gallery__main">
+                    <img id="mainVehicleImage" src="{{ $galleryImages->first()->image_url }}" alt="{{ $vehicle->title }}">
 
-            <div class="vehicle-gallery-wrapper">
-                {{-- Main Image Box --}}
-                <div class="main-gallery-viewport position-relative rounded-4 overflow-hidden border border-secondary border-opacity-25 shadow-lg bg-black">
-                    <img id="mainVehicleImage"
-                         src="{{ $galleryImages->first()->image_url }}"
-                         alt="{{ $vehicle->title }}"
-                         class="main-vehicle-display-img w-100">
-
-                    {{-- Badges overlay --}}
-                    <div class="position-absolute top-0 start-0 p-3 d-flex gap-2">
-                        <span class="badge bg-danger px-3 py-2 rounded-pill fw-semibold">{{ $vehicle->condition }}</span>
-                        <span class="badge bg-dark border border-secondary px-3 py-2 rounded-pill">{{ $vehicle->year }}</span>
+                    <div class="rn-gallery__badges">
+                        <span class="rn-badge rn-badge--red">{{ $vehicle->condition }}</span>
+                        <span class="rn-badge rn-badge--glass">{{ $vehicle->year }}</span>
                         @if($vehicle->status !== 'Active')
-                            <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold">{{ $vehicle->status }}</span>
+                            <span class="rn-badge rn-badge--warning">{{ $vehicle->status }}</span>
                         @endif
                     </div>
 
-                    {{-- Prev / Next Navigation Buttons --}}
                     @if($galleryImages->count() > 1)
-                        <button type="button" class="gallery-nav-btn prev-btn" id="prevGalleryBtn" aria-label="Previous Image">
-                            <i class="bi bi-chevron-left"></i>
-                        </button>
-                        <button type="button" class="gallery-nav-btn next-btn" id="nextGalleryBtn" aria-label="Next Image">
-                            <i class="bi bi-chevron-right"></i>
-                        </button>
+                        <button type="button" class="rn-gallery__nav rn-gallery__nav--prev" id="prevGalleryBtn" aria-label="Previous image"><i class="bi bi-chevron-left"></i></button>
+                        <button type="button" class="rn-gallery__nav rn-gallery__nav--next" id="nextGalleryBtn" aria-label="Next image"><i class="bi bi-chevron-right"></i></button>
                     @endif
 
-                    {{-- Image Counter --}}
-                    <div class="position-absolute bottom-0 end-0 p-3">
-                        <span class="badge bg-dark bg-opacity-75 text-white px-3 py-2 rounded-pill" id="imageCounterBadge">
-                            <i class="bi bi-camera me-1"></i> <span id="currentImageIdx">1</span> / {{ $galleryImages->count() }}
-                        </span>
-                    </div>
+                    <span class="rn-gallery__count rn-badge rn-badge--glass">
+                        <i class="bi bi-camera"></i> <span id="currentImageIdx">1</span> / {{ $galleryImages->count() }}
+                    </span>
                 </div>
 
-                {{-- Thumbnails Row --}}
                 @if($galleryImages->count() > 1)
-                    <div class="gallery-thumbnails-strip mt-3 d-flex gap-2 overflow-auto pb-2">
+                    <div class="rn-gallery__thumbs" role="list">
                         @foreach($galleryImages as $index => $img)
-                            <div class="thumb-box {{ $index === 0 ? 'active-thumb' : '' }}"
-                                 data-index="{{ $index }}"
-                                 data-src="{{ $img->image_url }}">
-                                <img src="{{ $img->image_url }}" alt="Thumbnail {{ $index + 1 }}" class="thumb-img">
-                            </div>
+                            <button type="button" role="listitem"
+                                    class="rn-gallery__thumb thumb-box {{ $index === 0 ? 'active-thumb' : '' }}"
+                                    data-index="{{ $index }}" data-src="{{ $img->image_url }}"
+                                    aria-label="Show photo {{ $index + 1 }}">
+                                <img src="{{ $img->image_url }}" alt="" loading="lazy">
+                            </button>
                         @endforeach
                     </div>
                 @endif
             </div>
-
-            {{-- Vehicle Seller Description --}}
-            <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 shadow-sm mt-4">
-                <div class="card-header bg-black bg-opacity-50 border-bottom border-secondary border-opacity-25 py-3">
-                    <h5 class="text-white fw-bold mb-0"><i class="bi bi-card-text text-danger me-2"></i>Seller's Description & Notes</h5>
-                </div>
-                <div class="card-body p-4 text-light">
-                    @if($vehicle->description)
-                        <div class="vehicle-description-text lh-lg" style="white-space: pre-line;">
-                            {{ $vehicle->description }}
-                        </div>
-                    @else
-                        <p class="text-secondary mb-0">No specific description provided. Please contact RN Enterprises showroom for full history, inspection reports, and maintenance records.</p>
-                    @endif
-
-                    <div class="row g-3 mt-4 pt-3 border-top border-secondary border-opacity-25">
-                        <div class="col-sm-4">
-                            <div class="d-flex align-items-center text-secondary small">
-                                <i class="bi bi-check2-circle text-danger fs-5 me-2"></i> 100% Genuine Mileage
-                            </div>
-                        </div>
-                        <div class="col-sm-4">
-                            <div class="d-flex align-items-center text-secondary small">
-                                <i class="bi bi-file-earmark-check text-danger fs-5 me-2"></i> Clear Legal Title
-                            </div>
-                        </div>
-                        <div class="col-sm-4">
-                            <div class="d-flex align-items-center text-secondary small">
-                                <i class="bi bi-truck text-danger fs-5 me-2"></i> Islandwide Delivery
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
         </div>
 
-        {{-- =========================================
-             RIGHT SIDE: Specifications, Price, Contact
-        ========================================= --}}
-        <div class="col-lg-5">
-
-            <div class="detail-sidebar-card p-4 rounded-4 border border-secondary border-opacity-25 shadow-sm" style="background: #111111;">
-
-                {{-- Header info --}}
-                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                    <span class="badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-50 px-3 py-1 rounded-pill fw-semibold">
-                        {{ $vehicle->brand }} &bull; {{ $vehicle->model }}
-                    </span>
-                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle" id="shareBtn" title="Share listing">
-                        <i class="bi bi-share"></i>
-                    </button>
+        {{-- Description --}}
+        <div class="rn-detail__desc">
+            <div class="rn-card rn-card--pad" data-reveal>
+                <h2 class="rn-h3 d-flex align-items-center gap-2 mb-3">
+                    <i class="bi bi-card-text rn-red"></i> Seller's description
+                </h2>
+                @if($vehicle->description)
+                    <div class="rn-prose">{{ $vehicle->description }}</div>
+                @else
+                    <p class="rn-muted mb-0">No description yet. Contact the RN Enterprises showroom for the full history, inspection report and service records.</p>
+                @endif
+                <hr class="rn-divider">
+                <div class="rn-trust">
+                    <div><i class="bi bi-check2-circle"></i> Genuine mileage</div>
+                    <div><i class="bi bi-file-earmark-check"></i> Clear legal title</div>
+                    <div><i class="bi bi-truck"></i> Islandwide delivery</div>
                 </div>
-
-                <h1 class="text-white fw-bold h3 mb-2">{{ $vehicle->title }}</h1>
-
-                <div class="d-flex flex-wrap gap-3 align-items-center text-secondary small mb-3">
-                    <span><i class="bi bi-calendar3 me-1 text-danger"></i> Posted {{ $vehicle->created_at->format('M d, Y') }}</span>
-                    <span><i class="bi bi-geo-alt me-1 text-danger"></i> {{ $vehicle->location }}</span>
-                    <span><i class="bi bi-eye me-1 text-danger"></i> Ref #RN-{{ str_pad($vehicle->id, 5, '0', STR_PAD_LEFT) }}</span>
-                </div>
-
-                {{-- Price Display --}}
-                <div class="price-container py-3 px-4 rounded-3 mb-4 bg-black border border-danger border-opacity-50">
-                    <span class="text-secondary small text-uppercase tracking-wider d-block">Expected Price</span>
-                    <div class="text-danger fw-extrabold display-6 mb-0">{{ $vehicle->formatted_price }}</div>
-                    <small class="text-muted">Negotiable upon showroom physical inspection</small>
-                </div>
-
-                {{-- Action CTAs --}}
-                <div class="d-grid gap-2 mb-4">
-                    <a href="https://wa.me/94774884304?text={{ urlencode('Hello RN Enterprises, I am interested in: ' . $vehicle->title . ' (Ref #RN-' . str_pad($vehicle->id, 5, '0', STR_PAD_LEFT) . ') listed at ' . $vehicle->formatted_price . '. Link: ' . url()->current()) }}"
-                       target="_blank" class="btn btn-success py-2 fw-semibold rounded-pill shadow-sm">
-                        <i class="bi bi-whatsapp me-2"></i> Inquire via WhatsApp
-                    </a>
-
-                    <a href="tel:0774884304" class="btn btn-danger py-2 fw-semibold rounded-pill shadow-sm">
-                        <i class="bi bi-telephone-fill me-2"></i> Call RN Enterprises Showroom
-                    </a>
-                </div>
-
-                {{-- Two-Column Specification Layout --}}
-                <div class="specs-section">
-                    <h5 class="text-white fw-bold mb-3 border-bottom border-secondary border-opacity-25 pb-2">
-                        <i class="bi bi-info-circle text-danger me-2"></i>Vehicle Details
-                    </h5>
-
-                    <div class="table-responsive">
-                        <table class="table table-dark table-striped table-borderless vehicle-spec-table mb-0">
-                            <tbody>
-                                <tr>
-                                    <th class="text-secondary fw-medium py-2" style="width: 45%;">Brand</th>
-                                    <td class="text-white fw-semibold py-2">: {{ $vehicle->brand }}</td>
-                                </tr>
-                                <tr>
-                                    <th class="text-secondary fw-medium py-2">Model</th>
-                                    <td class="text-white fw-semibold py-2">: {{ $vehicle->model }}</td>
-                                </tr>
-                                <tr>
-                                    <th class="text-secondary fw-medium py-2">Trim / Edition</th>
-                                    <td class="text-white fw-semibold py-2">: {{ $vehicle->trim ?: 'Standard Edition' }}</td>
-                                </tr>
-                                <tr>
-                                    <th class="text-secondary fw-medium py-2">YOM</th>
-                                    <td class="text-white fw-semibold py-2">: {{ $vehicle->year }}</td>
-                                </tr>
-                                <tr>
-                                    <th class="text-secondary fw-medium py-2">Transmission</th>
-                                    <td class="text-white fw-semibold py-2">: {{ $vehicle->transmission }}</td>
-                                </tr>
-                                <tr>
-                                    <th class="text-secondary fw-medium py-2">Condition</th>
-                                    <td class="text-white fw-semibold py-2">: {{ $vehicle->condition }}</td>
-                                </tr>
-                                <tr>
-                                    <th class="text-secondary fw-medium py-2">Fuel Type</th>
-                                    <td class="text-white fw-semibold py-2">: {{ $vehicle->fuel_type }}</td>
-                                </tr>
-                                <tr>
-                                    <th class="text-secondary fw-medium py-2">Body Type</th>
-                                    <td class="text-white fw-semibold py-2">: {{ $vehicle->body_type }}</td>
-                                </tr>
-                                <tr>
-                                    <th class="text-secondary fw-medium py-2">Mileage</th>
-                                    <td class="text-white fw-semibold py-2">: {{ $vehicle->formatted_mileage }}</td>
-                                </tr>
-                                <tr>
-                                    <th class="text-secondary fw-medium py-2">Engine Capacity</th>
-                                    <td class="text-white fw-semibold py-2">: {{ $vehicle->engine_capacity ?: 'N/A' }}</td>
-                                </tr>
-                                <tr>
-                                    <th class="text-secondary fw-medium py-2">Location</th>
-                                    <td class="text-white fw-semibold py-2">: {{ $vehicle->location }}</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                {{-- Showroom Trust Card --}}
-                <div class="p-3 rounded-3 mt-4 bg-black border border-secondary border-opacity-25 text-secondary small">
-                    <div class="d-flex align-items-center mb-2">
-                        <i class="bi bi-building text-danger me-2 fs-5"></i>
-                        <strong class="text-white">RN Enterprises PVT LTD</strong>
-                    </div>
-                    <p class="mb-1">Showroom open Monday &ndash; Saturday: 8:30 AM to 6:30 PM.</p>
-                    <p class="mb-0">Test drives and physical vehicle inspection available on prior appointment.</p>
-                </div>
-
             </div>
-
         </div>
 
+        {{-- Buy box --}}
+        <div class="rn-detail__buy">
+            <aside class="rn-buybox" data-reveal="right">
+                <div class="rn-card rn-card--pad">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <span class="rn-badge rn-badge--soft">{{ $vehicle->brand }} · {{ $vehicle->model }}</span>
+                        <button type="button" class="rn-round-btn" id="shareBtn" aria-label="Share this listing" title="Share listing">
+                            <i class="bi bi-share"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="rn-h2 mt-3 mb-3" style="font-size: clamp(1.6rem, 2.6vw, 2.1rem);">{{ $vehicle->title }}</h1>
+
+                    <div class="rn-buybox__meta">
+                        <span><i class="bi bi-calendar3"></i>Listed {{ $vehicle->created_at->format('M d, Y') }}</span>
+                        <span><i class="bi bi-geo-alt"></i>{{ $vehicle->location }}</span>
+                        <span><i class="bi bi-upc-scan"></i>#{{ $ref }}</span>
+                    </div>
+
+                    <div class="rn-buybox__price">
+                        <small>Expected price</small>
+                        <strong>{{ $vehicle->formatted_price }}</strong>
+                        <span class="rn-muted small">Negotiable after a physical inspection at the showroom</span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a href="{{ $waLink }}" target="_blank" rel="noopener noreferrer" class="rn-btn rn-btn--whatsapp rn-btn--lg">
+                            <i class="bi bi-whatsapp"></i> Inquire via WhatsApp
+                        </a>
+                        <a href="tel:0774884304" class="rn-btn rn-btn--primary rn-btn--lg">
+                            <i class="bi bi-telephone-fill"></i> Call the showroom
+                        </a>
+                        <a href="{{ route('leasing-calculator') }}" class="rn-btn rn-btn--ghost">
+                            <i class="bi bi-bank2"></i> Work out a lease
+                        </a>
+                    </div>
+
+                    <hr class="rn-divider">
+
+                    <h2 class="rn-h3 mb-3">Vehicle details</h2>
+                    <div class="rn-specs">
+                        @foreach($specs as [$icon, $label, $value])
+                            <div class="rn-spec">
+                                <i class="bi {{ $icon }}" aria-hidden="true"></i>
+                                <div><small>{{ $label }}</small><strong title="{{ $value }}">{{ $value }}</strong></div>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <div class="rn-contact-tile mt-4 p-3" style="border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--rn-border);">
+                        <span class="rn-icon rn-icon--sm"><i class="bi bi-building"></i></span>
+                        <div>
+                            <strong>RN Enterprises PVT LTD</strong>
+                            <span>Open daily 8:30 AM – 6:00 PM. Test drives and inspections by appointment.</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
     </div>
 
-    {{-- Related Vehicles Section --}}
     @if(isset($relatedVehicles) && $relatedVehicles->count() > 0)
-        <div class="mt-5 pt-5 border-top border-secondary border-opacity-25">
-            <div class="d-flex justify-content-between align-items-center mb-4">
+        <section class="pt-5 mt-5" style="border-top: 1px solid var(--rn-border);">
+            <div class="rn-section-head rn-section-head--split">
                 <div>
-                    <span class="text-danger fw-bold text-uppercase small">MORE OPTIONS</span>
-                    <h3 class="text-white fw-bold">Similar Available Vehicles</h3>
+                    <span class="rn-eyebrow">More options</span>
+                    <h2 class="rn-h2">Similar vehicles</h2>
                 </div>
-                <a href="{{ route('cars.index') }}" class="btn btn-outline-danger btn-sm rounded-pill px-3">View All</a>
+                <a href="{{ route('cars.index') }}" class="rn-btn rn-btn--ghost">View all cars <i class="bi bi-arrow-right"></i></a>
             </div>
-
-            <div class="row g-4">
+            <div class="row g-4" data-reveal-group>
                 @foreach($relatedVehicles as $relCar)
-                    <div class="col-lg-4 col-md-6 col-12">
-                        <div class="premium-car-card">
-                            <div class="car-img-box">
-                                <img src="{{ $relCar->featured_image_url }}" alt="{{ $relCar->title }}" class="car-img">
-                                <span class="car-badge-year">{{ $relCar->year }}</span>
-                            </div>
-                            <div class="car-info-box">
-                                <span class="car-brand-name">{{ $relCar->brand }} {{ $relCar->model }}</span>
-                                <h4 class="car-name-title">
-                                    <a href="{{ route('cars.show', $relCar->id) }}" class="text-white text-decoration-none">
-                                        {{ Str::limit($relCar->title, 40) }}
-                                    </a>
-                                </h4>
-                                <div class="car-footer-row mt-3">
-                                    <div class="car-price">{{ $relCar->formatted_price }}</div>
-                                    <a href="{{ route('cars.show', $relCar->id) }}" class="btn-card-action">
-                                        <span>View</span> <i class="bi bi-arrow-right"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="col-xl-4 col-md-6 col-12">
+                        @include('partials.vehicle-card', ['car' => $relCar])
                     </div>
                 @endforeach
             </div>
-        </div>
+        </section>
     @endif
-
 </div>
 
+{{-- Mobile sticky action bar --}}
+<div class="rn-mobile-bar">
+    <div class="rn-mobile-bar__price">
+        <small>Price</small>
+        <strong>{{ $vehicle->formatted_price }}</strong>
+    </div>
+    <a href="tel:0774884304" class="rn-btn rn-btn--ghost rn-btn--icon" aria-label="Call the showroom"><i class="bi bi-telephone-fill"></i></a>
+    <a href="{{ $waLink }}" target="_blank" rel="noopener noreferrer" class="rn-btn rn-btn--whatsapp"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+</div>
 @endsection
 
 @push('scripts')
@@ -299,6 +212,25 @@ document.addEventListener('DOMContentLoaded', function () {
     const nextBtn = document.getElementById('nextGalleryBtn');
     const counterBadge = document.getElementById('currentImageIdx');
 
+    // Share button
+    const shareBtn = document.getElementById('shareBtn');
+    if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+            if (navigator.share) {
+                navigator.share({
+                    title: @json($vehicle->title),
+                    text: @json('Check out this ' . $vehicle->title . ' available at RN Enterprises PVT LTD!'),
+                    url: window.location.href,
+                }).catch(() => {});
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    shareBtn.innerHTML = '<i class="bi bi-check2"></i>';
+                    setTimeout(() => { shareBtn.innerHTML = '<i class="bi bi-share"></i>'; }, 1800);
+                });
+            }
+        });
+    }
+
     if (!mainImg || thumbs.length === 0) return;
 
     let currentIndex = 0;
@@ -307,69 +239,40 @@ document.addEventListener('DOMContentLoaded', function () {
     function updateGallery(index) {
         if (index < 0) index = imagesList.length - 1;
         if (index >= imagesList.length) index = 0;
-
         currentIndex = index;
-        mainImg.style.opacity = '0.4';
+        mainImg.style.opacity = '0.35';
         setTimeout(() => {
             mainImg.src = imagesList[currentIndex];
             mainImg.style.opacity = '1';
         }, 150);
-
         thumbs.forEach((thumb, i) => {
-            if (i === currentIndex) {
-                thumb.classList.add('active-thumb');
-                thumb.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
-            } else {
-                thumb.classList.remove('active-thumb');
-            }
+            thumb.classList.toggle('active-thumb', i === currentIndex);
+            if (i === currentIndex) thumb.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
         });
-
-        if (counterBadge) {
-            counterBadge.textContent = (currentIndex + 1);
-        }
+        if (counterBadge) counterBadge.textContent = currentIndex + 1;
     }
 
-    thumbs.forEach(thumb => {
-        thumb.addEventListener('click', function () {
-            const idx = parseInt(this.getAttribute('data-index'), 10);
-            updateGallery(idx);
-        });
-    });
+    thumbs.forEach(thumb => thumb.addEventListener('click', function () {
+        updateGallery(parseInt(this.getAttribute('data-index'), 10));
+    }));
+    if (prevBtn) prevBtn.addEventListener('click', () => updateGallery(currentIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => updateGallery(currentIndex + 1));
 
-    if (prevBtn) {
-        prevBtn.addEventListener('click', function () {
-            updateGallery(currentIndex - 1);
-        });
-    }
-
-    if (nextBtn) {
-        nextBtn.addEventListener('click', function () {
-            updateGallery(currentIndex + 1);
-        });
-    }
-
-    // Keyboard arrow keys
     document.addEventListener('keydown', function (e) {
+        if (e.target.closest('input, textarea, select')) return;
         if (e.key === 'ArrowLeft') updateGallery(currentIndex - 1);
         if (e.key === 'ArrowRight') updateGallery(currentIndex + 1);
     });
 
-    // Share button
-    const shareBtn = document.getElementById('shareBtn');
-    if (shareBtn) {
-        shareBtn.addEventListener('click', function () {
-            if (navigator.share) {
-                navigator.share({
-                    title: "{{ $vehicle->title }}",
-                    text: "Check out this {{ $vehicle->title }} available at RN Enterprises PVT LTD!",
-                    url: window.location.href,
-                }).catch(() => {});
-            } else {
-                navigator.clipboard.writeText(window.location.href);
-                alert('Vehicle listing URL copied to clipboard!');
-            }
-        });
-    }
+    // Swipe on touch screens
+    let startX = null;
+    mainImg.parentElement.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    mainImg.parentElement.addEventListener('touchend', e => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) updateGallery(currentIndex + (dx < 0 ? 1 : -1));
+        startX = null;
+    });
 });
 </script>
 @endpush

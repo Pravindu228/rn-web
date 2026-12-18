@@ -1,0 +1,59 @@
+/* =========================================================
+   RN Enterprises design tokens
+   Shared by the public site (app.css) and the admin panel (admin.css).
+   Theme: deep black + RN red, with white type.
+   ========================================================= */
+:root {
+    /* Brand */
+    --rn-red: #e50914;
+    --rn-red-600: #c40812;
+    --rn-red-400: #ff3b45;
+    --rn-red-soft: rgba(229, 9, 20, 0.12);
+    --rn-red-line: rgba(229, 9, 20, 0.35);
+    --rn-red-glow: 0 10px 40px -10px rgba(229, 9, 20, 0.65);
+    --rn-gradient: linear-gradient(135deg, #ff3b45 0%, #e50914 45%, #9b0610 100%);
+    --rn-gradient-text: linear-gradient(100deg, #ffffff 0%, #ffd9db 40%, #ff3b45 100%);
+    --rn-gold: #f5c451;
+
+    /* Surfaces (darkest → lightest) */
+    --rn-bg: #060709;
+    --rn-bg-2: #0a0c10;
+    --rn-surface: #101319;
+    --rn-surface-2: #151922;
+    --rn-surface-3: #1c212c;
+    --rn-glass: rgba(16, 19, 25, 0.66);
+    --rn-glass-strong: rgba(10, 12, 16, 0.86);
+
+    /* Lines */
+    --rn-border: rgba(255, 255, 255, 0.08);
+    --rn-border-2: rgba(255, 255, 255, 0.14);
+
+    /* Text */
+    --rn-text: #f5f6f8;
+    --rn-text-2: #b8bec9;
+    --rn-muted: #8a91a0;
+    --rn-faint: #5d6472;
+
+    /* Status */
+    --rn-success: #22c55e;
+    --rn-warning: #f59e0b;
+    --rn-info: #38bdf8;
+    --rn-whatsapp: #25d366;
+
+    /* Type */
+    --rn-font-display: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --rn-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Shape & depth */
+    --rn-radius-sm: 10px;
+    --rn-radius: 16px;
+    --rn-radius-lg: 24px;
+    --rn-radius-xl: 32px;
+    --rn-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 50px -20px rgba(0, 0, 0, 0.8);
+    --rn-shadow-lg: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+
+    /* Motion */
+    --rn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --rn-fast: 0.2s var(--rn-ease);
+    --rn-med: 0.45s var(--rn-ease);
+}
