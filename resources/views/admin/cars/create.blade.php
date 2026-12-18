@@ -288,7 +288,7 @@
                     {{-- Image Previews Container --}}
                     <div id="imagePreviewContainer" class="mt-4" style="display: none;">
                         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                            <span class="fw-semibold text-white small">Selected Images Preview (<span id="selectedCount">0</span>)</span>
+                            <span class="fw-semibold small">Selected Images Preview (<span id="selectedCount">0</span>)</span>
                             <span class="text-secondary small">Click <span class="adm-pill adm-pill--danger adm-pill--nodot">Set as Primary</span> to choose the card thumbnail</span>
                         </div>
                         <div id="previewGrid" class="row g-3"></div>

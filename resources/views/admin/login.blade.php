@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#060709">
+    <meta name="theme-color" content="#f5f6fa">
     <title>Admin Authentication | RN Enterprises PVT LTD</title>
     <link rel="icon" type="image/png" href="{{ asset('images/brands/RN ENTERPRISES.png') }}">
 

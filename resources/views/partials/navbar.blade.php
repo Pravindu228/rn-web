@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-xl navbar-dark rn-nav" data-bs-theme="dark" data-rn-nav aria-label="Main">
+<nav class="navbar navbar-expand-xl navbar-light rn-nav" data-bs-theme="light" data-rn-nav aria-label="Main">
     <div class="container">
         <a class="navbar-brand" href="{{ url('/') }}" aria-label="RN Enterprises PVT LTD – Home">
             <span class="rn-nav__logo">

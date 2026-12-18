@@ -160,7 +160,7 @@
                         @endforeach
                     </div>
 
-                    <div class="rn-contact-tile mt-4 p-3" style="border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--rn-border);">
+                    <div class="rn-contact-tile mt-4 p-3" style="border-radius: 16px; background: var(--rn-surface-3); border: 1px solid var(--rn-border);">
                         <span class="rn-icon rn-icon--sm"><i class="bi bi-building"></i></span>
                         <div>
                             <strong>RN Enterprises PVT LTD</strong>

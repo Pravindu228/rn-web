@@ -19,7 +19,7 @@
     @stack('styles')
 </head>
 
-<body class="rn-body bg-black text-white @yield('body_class')">
+<body class="rn-body @yield('body_class')">
 
     <a href="#main" class="rn-skip">Skip to content</a>
 
@@ -30,13 +30,13 @@
             @if(session('success'))
                 <div class="rn-flash alert alert-dismissible fade show" role="alert">
                     <i class="bi bi-check-circle-fill"></i> <span>{{ session('success') }}</span>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             @endif
             @if(session('error'))
                 <div class="rn-flash rn-flash--error alert alert-dismissible fade show" role="alert">
                     <i class="bi bi-exclamation-triangle-fill"></i> <span>{{ session('error') }}</span>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             @endif
         </div>

@@ -1,44 +1,64 @@
 /* =========================================================
-   RN Enterprises design tokens
+   RN Enterprises design tokens — LIGHT theme
    Shared by the public site (app.css) and the admin panel (admin.css).
-   Theme: deep black + RN red, with white type.
+   Bright white/cool-grey surfaces, deep navy ink, RN red accent.
+   Use the --rn-dark-* tokens only for the few deliberately dark bands
+   (photo hero, footer) — everything else is light.
    ========================================================= */
 :root {
     /* Brand */
     --rn-red: #e50914;
     --rn-red-600: #c40812;
+    --rn-red-700: #a3060f;
     --rn-red-400: #ff3b45;
-    --rn-red-soft: rgba(229, 9, 20, 0.12);
-    --rn-red-line: rgba(229, 9, 20, 0.35);
-    --rn-red-glow: 0 10px 40px -10px rgba(229, 9, 20, 0.65);
-    --rn-gradient: linear-gradient(135deg, #ff3b45 0%, #e50914 45%, #9b0610 100%);
-    --rn-gradient-text: linear-gradient(100deg, #ffffff 0%, #ffd9db 40%, #ff3b45 100%);
-    --rn-gold: #f5c451;
+    --rn-red-ink: #d20a14;               /* red used for text on light backgrounds (AA contrast) */
+    --rn-red-soft: rgba(229, 9, 20, 0.08);
+    --rn-red-soft-2: rgba(229, 9, 20, 0.14);
+    --rn-red-line: rgba(229, 9, 20, 0.28);
+    --rn-red-glow: 0 12px 32px -12px rgba(229, 9, 20, 0.55);
+    --rn-gradient: linear-gradient(135deg, #ff3b45 0%, #e50914 50%, #b5070f 100%);
+    --rn-gradient-text: linear-gradient(100deg, #e50914 0%, #ff3b45 55%, #ff7a3d 100%);
+    --rn-gold: #b7791f;
+    --rn-gold-soft: rgba(245, 196, 81, 0.18);
 
-    /* Surfaces (darkest → lightest) */
-    --rn-bg: #060709;
-    --rn-bg-2: #0a0c10;
-    --rn-surface: #101319;
-    --rn-surface-2: #151922;
-    --rn-surface-3: #1c212c;
-    --rn-glass: rgba(16, 19, 25, 0.66);
-    --rn-glass-strong: rgba(10, 12, 16, 0.86);
+    /* Surfaces (page → raised) */
+    --rn-bg: #f5f6fa;
+    --rn-bg-2: #eef0f6;
+    --rn-surface: #ffffff;
+    --rn-surface-2: #ffffff;
+    --rn-surface-3: #f3f5f9;
+    --rn-glass: rgba(255, 255, 255, 0.72);
+    --rn-glass-strong: rgba(255, 255, 255, 0.9);
+
+    /* Neutral tints (ink at low alpha) for hovers, chips and wells */
+    --rn-tint-1: rgba(15, 23, 42, 0.03);
+    --rn-tint-2: rgba(15, 23, 42, 0.05);
+    --rn-tint-3: rgba(15, 23, 42, 0.08);
 
     /* Lines */
-    --rn-border: rgba(255, 255, 255, 0.08);
-    --rn-border-2: rgba(255, 255, 255, 0.14);
+    --rn-border: rgba(15, 23, 42, 0.08);
+    --rn-border-2: rgba(15, 23, 42, 0.13);
 
     /* Text */
-    --rn-text: #f5f6f8;
-    --rn-text-2: #b8bec9;
-    --rn-muted: #8a91a0;
-    --rn-faint: #5d6472;
+    --rn-text: #0f172a;
+    --rn-text-2: #334155;
+    --rn-muted: #5b6577;
+    --rn-faint: #8a94a6;
+    --rn-on-accent: #ffffff;
+
+    /* Dark bands (photo hero, footer) */
+    --rn-dark: #0b0f19;
+    --rn-dark-2: #111827;
+    --rn-dark-text: #f8fafc;
+    --rn-dark-muted: #a7b0c0;
+    --rn-dark-border: rgba(255, 255, 255, 0.1);
 
     /* Status */
-    --rn-success: #22c55e;
-    --rn-warning: #f59e0b;
-    --rn-info: #38bdf8;
+    --rn-success: #16a34a;
+    --rn-warning: #d97706;
+    --rn-info: #0284c7;
     --rn-whatsapp: #25d366;
+    --rn-whatsapp-ink: #128c4a;
 
     /* Type */
     --rn-font-display: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -49,8 +69,9 @@
     --rn-radius: 16px;
     --rn-radius-lg: 24px;
     --rn-radius-xl: 32px;
-    --rn-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 50px -20px rgba(0, 0, 0, 0.8);
-    --rn-shadow-lg: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+    --rn-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 1px rgba(15, 23, 42, 0.04);
+    --rn-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 32px -16px rgba(15, 23, 42, 0.18);
+    --rn-shadow-lg: 0 2px 6px rgba(15, 23, 42, 0.05), 0 30px 70px -30px rgba(15, 23, 42, 0.32);
 
     /* Motion */
     --rn-ease: cubic-bezier(0.22, 1, 0.36, 1);

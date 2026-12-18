@@ -17,7 +17,7 @@
     <div>
         <p class="adm-hero__hello">{{ $greeting }}, {{ $firstName }}</p>
         <h2 class="adm-hero__title">Vehicle Overview &amp; Dashboard</h2>
-        <p class="adm-hero__sub">You have <strong class="text-white">{{ number_format($activeVehicles) }}</strong> vehicles live on the website right now. Keep your showroom fresh &mdash; add new stock, update prices and mark sales as they happen.</p>
+        <p class="adm-hero__sub">You have <strong>{{ number_format($activeVehicles) }}</strong> vehicles live on the website right now. Keep your showroom fresh &mdash; add new stock, update prices and mark sales as they happen.</p>
     </div>
     <div class="d-flex flex-wrap gap-2">
         <a href="{{ route('admin.cars.create') }}" class="btn btn-rn btn-lg"><i class="bi bi-plus-lg"></i> Add Vehicle</a>

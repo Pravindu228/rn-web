@@ -141,7 +141,7 @@
             </div>
 
             <div class="adm-savebar">
-                <div class="adm-savebar__info"><i class="bi bi-pencil-fill"></i> Editing <strong class="text-white">{{ $customer->name ?: 'customer' }}</strong></div>
+                <div class="adm-savebar__info"><i class="bi bi-pencil-fill"></i> Editing <strong>{{ $customer->name ?: 'customer' }}</strong></div>
                 <div class="adm-savebar__actions">
                     <a href="{{ route('admin.happy-customers.index') }}" class="btn btn-ghost">Cancel</a>
                     <button type="submit" class="btn btn-rn" id="customerSubmitBtn">

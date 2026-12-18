@@ -99,7 +99,7 @@
 
                     <div class="adm-info mb-4">
                         <i class="bi bi-info-circle-fill"></i>
-                        <span>VAT &amp; SSCL base = (CIF × (1 + uplift)) + CID + SUR + XID. Luxury tax is <strong class="text-white">not</strong> in that base – this matches the verified CusDec.</span>
+                        <span>VAT &amp; SSCL base = (CIF × (1 + uplift)) + CID + SUR + XID. Luxury tax is <strong>not</strong> in that base – this matches the verified CusDec.</span>
                     </div>
 
                     <button class="btn btn-rn"><i class="bi bi-check2"></i> Save duties</button>

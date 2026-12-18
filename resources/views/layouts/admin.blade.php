@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#060709">
+    <meta name="theme-color" content="#f5f6fa">
     <title>@yield('title', 'Admin Dashboard') | RN Enterprises PVT LTD</title>
     <link rel="icon" type="image/png" href="{{ asset('images/brands/RN ENTERPRISES.png') }}">
 
@@ -222,9 +222,9 @@
                     <div class="adm-modal-icon"><i class="bi bi-trash3-fill"></i></div>
                     <h2 class="h5 fw-bold mb-2" id="deleteModalLabel">Confirm Vehicle Deletion</h2>
                     <p class="text-secondary mb-2" id="deleteModalMessage">Are you sure you want to delete this vehicle?</p>
-                    <p class="fw-semibold mb-3" style="color: var(--rn-gold);" id="deleteVehicleTitle"></p>
-                    <div class="adm-info text-start" style="background: rgba(229,9,20,.06); border-color: var(--rn-red-line);">
-                        <i class="bi bi-info-circle-fill" style="color: var(--rn-red-400);"></i>
+                    <p class="fw-semibold mb-3" style="color: var(--rn-text);" id="deleteVehicleTitle"></p>
+                    <div class="adm-info text-start" style="background: #fff5f5; border-color: var(--rn-red-line);">
+                        <i class="bi bi-info-circle-fill" style="color: var(--rn-red-ink);"></i>
                         <span id="deleteModalNote">This will permanently remove the record and all associated Cloudinary images. This action cannot be undone.</span>
                     </div>
                 </div>

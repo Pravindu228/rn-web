@@ -62,7 +62,7 @@
 <meta name="robots" content="@yield('robots', 'index, follow, max-image-preview:large, max-snippet:-1')">
 <link rel="canonical" href="{{ $canonical }}">
 <meta name="author" content="{{ $seo['name'] }}">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#ffffff">
 <meta name="geo.region" content="{{ $seo['geo_region'] }}">
 <meta name="geo.placename" content="{{ $address['locality'] }}, Sri Lanka">
 @if($seo['google_site_verification'])

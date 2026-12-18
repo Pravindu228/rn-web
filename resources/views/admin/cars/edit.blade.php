@@ -329,7 +329,7 @@
                     @enderror
 
                     <div id="newImagesPreview" class="mt-4" style="display: none;">
-                        <div class="fw-semibold text-white small mb-3">New Photos to Upload:</div>
+                        <div class="fw-semibold small mb-3">New Photos to Upload:</div>
                         <div id="newPreviewGrid" class="row g-3"></div>
                     </div>
                 </div>
@@ -337,7 +337,7 @@
 
             {{-- Save Actions --}}
             <div class="adm-savebar">
-                <div class="adm-savebar__info"><i class="bi bi-pencil-fill"></i> Editing <strong class="text-white text-truncate" style="max-width: 280px;">{{ $vehicle->title }}</strong></div>
+                <div class="adm-savebar__info"><i class="bi bi-pencil-fill"></i> Editing <strong class="text-truncate" style="max-width: 280px;">{{ $vehicle->title }}</strong></div>
                 <div class="adm-savebar__actions">
                     <a href="{{ route('admin.cars.index') }}" class="btn btn-ghost">
                         <i class="bi bi-arrow-left"></i> Cancel

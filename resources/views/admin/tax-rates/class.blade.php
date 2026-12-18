@@ -121,8 +121,8 @@
                 <div>
                     <h3 class="adm-section__title">Excise duty bands</h3>
                     <p class="adm-section__sub mb-0" style="line-height:1.55">
-                        A band covers everything above the previous band's limit up to its own <strong class="text-white">max {{ $class->unit }}</strong> (blank = no limit).
-                        @if($class->basis === 'cc') <strong class="text-white">Flat</strong> bands are checked first and charge a fixed amount for a {{ $class->unit }} range. @endif
+                        A band covers everything above the previous band's limit up to its own <strong>max {{ $class->unit }}</strong> (blank = no limit).
+                        @if($class->basis === 'cc') <strong>Flat</strong> bands are checked first and charge a fixed amount for a {{ $class->unit }} range. @endif
                         Leave a rate blank if it is unknown – the calculator will then ask the customer to contact you instead of guessing.
                     </p>
                 </div>

@@ -272,7 +272,7 @@
                         <small class="rn-muted">Step by step: importing your car through RN Enterprises</small>
                     </div>
                 </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-4">
                 <p class="rn-muted mb-4">
@@ -560,7 +560,7 @@
                 </div>
                 <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
                     <a href="{{ route('tax-calculator') }}" class="rn-btn rn-btn--light rn-btn--lg"><i class="bi bi-calculator"></i> Calculate tax</a>
-                    <a href="tel:+94774884304" class="rn-btn rn-btn--ghost rn-btn--lg" style="color:#fff; border-color: rgba(255,255,255,.5)"><i class="bi bi-telephone"></i> Call</a>
+                    <a href="tel:+94774884304" class="rn-btn rn-btn--ghost rn-btn--lg"><i class="bi bi-telephone"></i> Call</a>
                 </div>
             </div>
         </div>
