@@ -208,6 +208,71 @@
     </div>
 </section>
 
+{{-- ================= HAPPY CUSTOMERS ================= --}}
+@if(isset($happyCustomers) && $happyCustomers->count() > 0)
+<section class="rn-section" aria-labelledby="customers-title">
+    <div class="container">
+        <div class="rn-section-head rn-section-head--split" data-reveal>
+            <div>
+                <span class="rn-eyebrow"><i class="bi bi-heart-fill"></i> Delighted clients</span>
+                <h2 id="customers-title" class="rn-h2">Happy customers</h2>
+                <p class="rn-lead mb-0">Handover moments — vehicles delivered with trust, transparency and care.</p>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" class="rn-round-btn" id="custSlidePrev" aria-label="Previous customers"><i class="bi bi-chevron-left"></i></button>
+                <button type="button" class="rn-round-btn" id="custSlideNext" aria-label="Next customers"><i class="bi bi-chevron-right"></i></button>
+                <a href="{{ route('happy-customers.index') }}" class="rn-btn rn-btn--ghost ms-1">See all <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <div class="rn-hscroll" id="customerSliderTrack">
+            @foreach($happyCustomers as $customer)
+                <div class="rn-story" role="button" tabindex="0"
+                     data-bs-toggle="modal"
+                     data-bs-target="#customerImageModal"
+                     data-img="{{ $customer->image_url }}"
+                     data-name="{{ $customer->name }}"
+                     data-vehicle="{{ $customer->vehicle_name ?? '' }}"
+                     data-story="{{ $customer->story ?? '' }}"
+                     aria-label="View handover photo{{ $customer->name ? ' of ' . $customer->name : '' }}">
+                    <img src="{{ $customer->image_url }}" alt="{{ $customer->name ?: 'Happy RN Enterprises customer' }}" loading="lazy">
+                    <span class="rn-story__tag rn-badge rn-badge--glass"><i class="bi bi-patch-check-fill rn-red"></i> Handover</span>
+                    <span class="rn-story__zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                    <div class="rn-story__body">
+                        <p class="rn-story__name">{{ $customer->name ?: 'Customer delivery' }}</p>
+                        @if($customer->vehicle_name)
+                            <div class="rn-story__car"><i class="bi bi-car-front"></i> {{ $customer->vehicle_name }}</div>
+                        @endif
+                        @if($customer->story)
+                            <p class="rn-story__quote">“{{ Str::limit($customer->story, 90) }}”</p>
+                        @endif
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="customerImageModal" tabindex="-1" aria-labelledby="modalCustomerName" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-body p-0 position-relative text-center" style="background: #000;">
+                <img id="modalCustomerImg" src="" alt="Customer photo" class="img-fluid w-100" style="max-height: 75vh; object-fit: contain;">
+                <button type="button" class="rn-round-btn position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="modal-footer justify-content-between p-3">
+                <div>
+                    <h2 class="h6 fw-bold mb-1" id="modalCustomerName"></h2>
+                    <div class="rn-red small fw-semibold" id="modalCustomerVehicle"></div>
+                    <p class="rn-muted small fst-italic mb-0 mt-1" id="modalCustomerStory"></p>
+                </div>
+                <button type="button" class="rn-btn rn-btn--ghost rn-btn--sm" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+@endif
+
 {{-- ================= TICKER ================= --}}
 <div class="rn-ticker-wrap" aria-hidden="true">
     <div class="rn-ticker">
@@ -442,71 +507,6 @@
                         <span class="rn-badge rn-badge--gold" id="modalImportVehicleGrade"></span>
                         <strong class="rn-red" id="modalImportVehiclePrice"></strong>
                     </div>
-                </div>
-                <button type="button" class="rn-btn rn-btn--ghost rn-btn--sm" data-bs-dismiss="modal">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
-@endif
-
-{{-- ================= HAPPY CUSTOMERS ================= --}}
-@if(isset($happyCustomers) && $happyCustomers->count() > 0)
-<section class="rn-section" aria-labelledby="customers-title">
-    <div class="container">
-        <div class="rn-section-head rn-section-head--split" data-reveal>
-            <div>
-                <span class="rn-eyebrow"><i class="bi bi-heart-fill"></i> Delighted clients</span>
-                <h2 id="customers-title" class="rn-h2">Happy customers</h2>
-                <p class="rn-lead mb-0">Handover moments — vehicles delivered with trust, transparency and care.</p>
-            </div>
-            <div class="d-flex align-items-center gap-2">
-                <button type="button" class="rn-round-btn" id="custSlidePrev" aria-label="Previous customers"><i class="bi bi-chevron-left"></i></button>
-                <button type="button" class="rn-round-btn" id="custSlideNext" aria-label="Next customers"><i class="bi bi-chevron-right"></i></button>
-                <a href="{{ route('happy-customers.index') }}" class="rn-btn rn-btn--ghost ms-1">See all <i class="bi bi-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <div class="rn-hscroll" id="customerSliderTrack">
-            @foreach($happyCustomers as $customer)
-                <div class="rn-story" role="button" tabindex="0"
-                     data-bs-toggle="modal"
-                     data-bs-target="#customerImageModal"
-                     data-img="{{ $customer->image_url }}"
-                     data-name="{{ $customer->name }}"
-                     data-vehicle="{{ $customer->vehicle_name ?? '' }}"
-                     data-story="{{ $customer->story ?? '' }}"
-                     aria-label="View handover photo{{ $customer->name ? ' of ' . $customer->name : '' }}">
-                    <img src="{{ $customer->image_url }}" alt="{{ $customer->name ?: 'Happy RN Enterprises customer' }}" loading="lazy">
-                    <span class="rn-story__tag rn-badge rn-badge--glass"><i class="bi bi-patch-check-fill rn-red"></i> Handover</span>
-                    <span class="rn-story__zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
-                    <div class="rn-story__body">
-                        <p class="rn-story__name">{{ $customer->name ?: 'Customer delivery' }}</p>
-                        @if($customer->vehicle_name)
-                            <div class="rn-story__car"><i class="bi bi-car-front"></i> {{ $customer->vehicle_name }}</div>
-                        @endif
-                        @if($customer->story)
-                            <p class="rn-story__quote">“{{ Str::limit($customer->story, 90) }}”</p>
-                        @endif
-                    </div>
-                </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-<div class="modal fade" id="customerImageModal" tabindex="-1" aria-labelledby="modalCustomerName" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content">
-            <div class="modal-body p-0 position-relative text-center" style="background: #000;">
-                <img id="modalCustomerImg" src="" alt="Customer photo" class="img-fluid w-100" style="max-height: 75vh; object-fit: contain;">
-                <button type="button" class="rn-round-btn position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg"></i></button>
-            </div>
-            <div class="modal-footer justify-content-between p-3">
-                <div>
-                    <h2 class="h6 fw-bold mb-1" id="modalCustomerName"></h2>
-                    <div class="rn-red small fw-semibold" id="modalCustomerVehicle"></div>
-                    <p class="rn-muted small fst-italic mb-0 mt-1" id="modalCustomerStory"></p>
                 </div>
                 <button type="button" class="rn-btn rn-btn--ghost rn-btn--sm" data-bs-dismiss="modal">Close</button>
             </div>
