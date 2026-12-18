@@ -156,6 +156,84 @@
     </div>
 </div>
 
+{{-- ================= HAPPY CUSTOMERS ================= --}}
+@if(isset($happyCustomers) && $happyCustomers->count() > 0)
+<section class="rn-section rn-band rn-loves" aria-labelledby="customers-title">
+    <div class="container">
+        <div class="rn-section-head rn-section-head--split" data-reveal>
+            <div>
+                <span class="rn-eyebrow"><i class="bi bi-heart-fill"></i> Delighted clients</span>
+                <h2 id="customers-title" class="rn-h2">Our <span class="rn-grad-text">happy customers</span></h2>
+                <p class="rn-lead mb-0">Real handover moments at RN Enterprises — vehicles delivered with trust, transparency and care.</p>
+            </div>
+            <div class="rn-loves__meta">
+                <div class="rn-loves__score">
+                    <span class="rn-loves__stars" aria-hidden="true"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
+                    <span><strong>{{ $happyCustomers->count() }}+</strong> happy owners</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="rn-round-btn" id="custSlidePrev" aria-label="Previous customers"><i class="bi bi-chevron-left"></i></button>
+                    <button type="button" class="rn-round-btn" id="custSlideNext" aria-label="Next customers"><i class="bi bi-chevron-right"></i></button>
+                    <a href="{{ route('happy-customers.index') }}" class="rn-btn rn-btn--ghost ms-1">See all <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="rn-loves__viewport">
+        <div class="rn-loves__track" id="customerSliderTrack">
+            @foreach([false, true] as $isClone)
+                @foreach($happyCustomers as $customer)
+                    <div class="rn-story rn-loves__card" role="button"
+                         tabindex="{{ $isClone ? '-1' : '0' }}"
+                         @if($isClone) aria-hidden="true" data-clone @endif
+                         data-bs-toggle="modal"
+                         data-bs-target="#customerImageModal"
+                         data-img="{{ $customer->image_url }}"
+                         data-name="{{ $customer->name }}"
+                         data-vehicle="{{ $customer->vehicle_name ?? '' }}"
+                         data-story="{{ $customer->story ?? '' }}"
+                         aria-label="View handover photo{{ $customer->name ? ' of ' . $customer->name : '' }}">
+                        <img src="{{ $customer->image_url }}" alt="{{ $isClone ? '' : ($customer->name ?: 'Happy RN Enterprises customer') }}" loading="lazy">
+                        <span class="rn-story__tag rn-badge rn-badge--glass"><i class="bi bi-patch-check-fill"></i> Handover</span>
+                        <span class="rn-story__zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                        <div class="rn-story__body">
+                            <span class="rn-loves__stars rn-loves__stars--sm" aria-hidden="true"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
+                            <p class="rn-story__name">{{ $customer->name ?: 'Customer delivery' }}</p>
+                            @if($customer->vehicle_name)
+                                <div class="rn-story__car"><i class="bi bi-car-front-fill"></i> {{ $customer->vehicle_name }}</div>
+                            @endif
+                            @if($customer->story)
+                                <p class="rn-story__quote">“{{ Str::limit($customer->story, 90) }}”</p>
+                            @endif
+                        </div>
+                    </div>
+                @endforeach
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="customerImageModal" tabindex="-1" aria-labelledby="modalCustomerName" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-body p-0 position-relative text-center" style="background: #000;">
+                <img id="modalCustomerImg" src="" alt="Customer photo" class="img-fluid w-100" style="max-height: 75vh; object-fit: contain;">
+                <button type="button" class="rn-round-btn position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="modal-footer justify-content-between p-3">
+                <div>
+                    <h2 class="h6 fw-bold mb-1" id="modalCustomerName"></h2>
+                    <div class="rn-red small fw-semibold" id="modalCustomerVehicle"></div>
+                    <p class="rn-muted small fst-italic mb-0 mt-1" id="modalCustomerStory"></p>
+                </div>
+                <button type="button" class="rn-btn rn-btn--ghost rn-btn--sm" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+@endif
+
 {{-- ================= BRANDS ================= --}}
 <section class="rn-section--tight" aria-labelledby="brands-title">
     <div class="container">
@@ -207,71 +285,6 @@
         </div>
     </div>
 </section>
-
-{{-- ================= HAPPY CUSTOMERS ================= --}}
-@if(isset($happyCustomers) && $happyCustomers->count() > 0)
-<section class="rn-section" aria-labelledby="customers-title">
-    <div class="container">
-        <div class="rn-section-head rn-section-head--split" data-reveal>
-            <div>
-                <span class="rn-eyebrow"><i class="bi bi-heart-fill"></i> Delighted clients</span>
-                <h2 id="customers-title" class="rn-h2">Happy customers</h2>
-                <p class="rn-lead mb-0">Handover moments — vehicles delivered with trust, transparency and care.</p>
-            </div>
-            <div class="d-flex align-items-center gap-2">
-                <button type="button" class="rn-round-btn" id="custSlidePrev" aria-label="Previous customers"><i class="bi bi-chevron-left"></i></button>
-                <button type="button" class="rn-round-btn" id="custSlideNext" aria-label="Next customers"><i class="bi bi-chevron-right"></i></button>
-                <a href="{{ route('happy-customers.index') }}" class="rn-btn rn-btn--ghost ms-1">See all <i class="bi bi-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <div class="rn-hscroll" id="customerSliderTrack">
-            @foreach($happyCustomers as $customer)
-                <div class="rn-story" role="button" tabindex="0"
-                     data-bs-toggle="modal"
-                     data-bs-target="#customerImageModal"
-                     data-img="{{ $customer->image_url }}"
-                     data-name="{{ $customer->name }}"
-                     data-vehicle="{{ $customer->vehicle_name ?? '' }}"
-                     data-story="{{ $customer->story ?? '' }}"
-                     aria-label="View handover photo{{ $customer->name ? ' of ' . $customer->name : '' }}">
-                    <img src="{{ $customer->image_url }}" alt="{{ $customer->name ?: 'Happy RN Enterprises customer' }}" loading="lazy">
-                    <span class="rn-story__tag rn-badge rn-badge--glass"><i class="bi bi-patch-check-fill rn-red"></i> Handover</span>
-                    <span class="rn-story__zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
-                    <div class="rn-story__body">
-                        <p class="rn-story__name">{{ $customer->name ?: 'Customer delivery' }}</p>
-                        @if($customer->vehicle_name)
-                            <div class="rn-story__car"><i class="bi bi-car-front"></i> {{ $customer->vehicle_name }}</div>
-                        @endif
-                        @if($customer->story)
-                            <p class="rn-story__quote">“{{ Str::limit($customer->story, 90) }}”</p>
-                        @endif
-                    </div>
-                </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-<div class="modal fade" id="customerImageModal" tabindex="-1" aria-labelledby="modalCustomerName" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content">
-            <div class="modal-body p-0 position-relative text-center" style="background: #000;">
-                <img id="modalCustomerImg" src="" alt="Customer photo" class="img-fluid w-100" style="max-height: 75vh; object-fit: contain;">
-                <button type="button" class="rn-round-btn position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg"></i></button>
-            </div>
-            <div class="modal-footer justify-content-between p-3">
-                <div>
-                    <h2 class="h6 fw-bold mb-1" id="modalCustomerName"></h2>
-                    <div class="rn-red small fw-semibold" id="modalCustomerVehicle"></div>
-                    <p class="rn-muted small fst-italic mb-0 mt-1" id="modalCustomerStory"></p>
-                </div>
-                <button type="button" class="rn-btn rn-btn--ghost rn-btn--sm" data-bs-dismiss="modal">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
-@endif
 
 {{-- ================= TICKER ================= --}}
 <div class="rn-ticker-wrap" aria-hidden="true">
@@ -604,35 +617,65 @@
 document.addEventListener('DOMContentLoaded', function () {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Happy customers: arrows + gentle auto-scroll that pauses on interaction
+    // Happy customers: endless auto-slide (the list is rendered twice, so it
+    // wraps seamlessly), arrows, drag/swipe, pauses on hover and focus.
     const track = document.getElementById('customerSliderTrack');
-    if (track) {
-        const step = () => Math.max(280, track.clientWidth * 0.8);
-        let paused = false, resumeTimer = null;
-        const pause = () => { paused = true; clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; }, 4000); };
-        document.getElementById('custSlidePrev')?.addEventListener('click', () => { pause(); track.scrollBy({ left: -step(), behavior: 'smooth' }); });
-        document.getElementById('custSlideNext')?.addEventListener('click', () => { pause(); track.scrollBy({ left: step(), behavior: 'smooth' }); });
-        track.addEventListener('mouseenter', () => { paused = true; });
-        track.addEventListener('mouseleave', () => { paused = false; });
-        track.addEventListener('touchstart', pause, { passive: true });
+    const viewport = track?.parentElement;
+    if (track && viewport) {
+        const cards = () => [...track.children];
+        const half = () => track.scrollWidth / 2;
+        const stepSize = () => (cards()[0]?.getBoundingClientRect().width || 300) + 22;
+        let offset = 0, paused = false, resumeTimer = null, glide = null;
+
+        const render = () => {
+            const h = half();
+            if (h > 0) offset = ((offset % h) + h) % h;
+            track.style.transform = 'translate3d(' + (-offset) + 'px,0,0)';
+        };
+        const pauseFor = (ms) => { paused = true; clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; }, ms); };
+        const slideBy = (dx) => {
+            pauseFor(5000);
+            const from = offset, start = performance.now();
+            cancelAnimationFrame(glide);
+            const anim = (now) => {
+                const t = Math.min(1, (now - start) / 650);
+                offset = from + dx * (1 - Math.pow(1 - t, 3));
+                render();
+                if (t < 1) glide = requestAnimationFrame(anim);
+            };
+            glide = requestAnimationFrame(anim);
+        };
+        document.getElementById('custSlidePrev')?.addEventListener('click', () => slideBy(-stepSize()));
+        document.getElementById('custSlideNext')?.addEventListener('click', () => slideBy(stepSize()));
+        viewport.addEventListener('mouseenter', () => { paused = true; });
+        viewport.addEventListener('mouseleave', () => { paused = false; });
         track.addEventListener('focusin', () => { paused = true; });
+        track.addEventListener('focusout', () => { paused = false; });
+
+        // Drag / swipe
+        let dragX = null, dragOffset = 0, moved = 0;
+        viewport.addEventListener('pointerdown', (e) => { dragX = e.clientX; dragOffset = offset; moved = 0; paused = true; cancelAnimationFrame(glide); });
+        window.addEventListener('pointermove', (e) => {
+            if (dragX === null) return;
+            moved = Math.max(moved, Math.abs(e.clientX - dragX));
+            offset = dragOffset - (e.clientX - dragX);
+            render();
+        });
+        window.addEventListener('pointerup', () => { if (dragX !== null) { dragX = null; pauseFor(3000); } });
+        track.addEventListener('click', (e) => { if (moved > 8) { e.stopPropagation(); e.preventDefault(); moved = 0; } }, true);
+        track.addEventListener('dragstart', (e) => e.preventDefault());
+
         track.querySelectorAll('.rn-story').forEach(card => card.addEventListener('keydown', e => {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
         }));
 
-        if (!reduceMotion) {
-            let last = performance.now();
-            const loop = (now) => {
-                const dt = now - last; last = now;
-                const max = track.scrollWidth - track.clientWidth;
-                if (!paused && max > 5) {
-                    if (track.scrollLeft >= max - 1) track.scrollLeft = 0;
-                    else track.scrollLeft += dt * 0.04;
-                }
-                requestAnimationFrame(loop);
-            };
+        let last = performance.now();
+        const loop = (now) => {
+            const dt = Math.min(64, now - last); last = now;
+            if (!paused && !reduceMotion && dragX === null) { offset += dt * 0.055; render(); }
             requestAnimationFrame(loop);
-        }
+        };
+        requestAnimationFrame(loop);
     }
 
     // Happy customer lightbox
