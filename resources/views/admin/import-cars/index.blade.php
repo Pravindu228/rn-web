@@ -5,103 +5,90 @@
 @section('page_subtitle', 'Manage vehicles available for direct personal import orders from Japan & Europe')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-    <div class="d-flex align-items-center gap-2">
-        <span class="badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-50 px-3 py-2 rounded-pill fw-semibold">
-            <i class="bi bi-airplane-engines me-1"></i> {{ $vehicles->total() }} Listed Import Cars
-        </span>
-    </div>
+@php
+    $tone = fn ($s) => ['Active' => 'success', 'Closed' => 'warning', 'Hidden' => 'muted'][$s] ?? 'muted';
+@endphp
 
-    <a href="{{ route('admin.import-cars.create') }}" class="btn btn-danger rounded-pill px-4 fw-semibold shadow-sm">
-        <i class="bi bi-plus-circle me-1"></i> Add Import Vehicle
-    </a>
+<div class="adm-page-head">
+    <div>
+        <span class="adm-page-head__eyebrow"><i class="bi bi-airplane-engines-fill"></i> Personal Imports</span>
+        <h2 class="adm-page-head__title">Import Vehicle Listings</h2>
+        <p class="adm-page-head__sub">Manage vehicles available for direct personal import orders from Japan &amp; Europe.</p>
+    </div>
+    <div class="adm-page-head__actions">
+        <span class="adm-chip adm-chip--red"><i class="bi bi-airplane-engines"></i> <strong>{{ $vehicles->total() }}</strong> Listed Import Cars</span>
+        <a href="{{ route('admin.import-cars.create') }}" class="btn btn-rn"><i class="bi bi-plus-lg"></i> Add Import Vehicle</a>
+    </div>
 </div>
 
 {{-- Filters --}}
-<div class="admin-card p-3 mb-4">
-    <form method="GET" action="{{ route('admin.import-cars.index') }}" class="row g-2 align-items-center">
-        <div class="col-md-6">
-            <input type="text" name="search" class="form-control form-control-admin" 
-                   placeholder="Search title, brand, or model..." value="{{ request('search') }}">
+<div class="adm-card adm-card__body mb-4 py-3">
+    <form method="GET" action="{{ route('admin.import-cars.index') }}" class="adm-toolbar" role="search">
+        <div class="adm-search">
+            <i class="bi bi-search"></i>
+            <input type="text" name="search" class="form-control form-control-admin"
+                   placeholder="Search title, brand, or model..." value="{{ request('search') }}" aria-label="Search import vehicles">
         </div>
-        <div class="col-md-3">
-            <select name="status" class="form-select form-select-admin">
-                <option value="">All Statuses</option>
-                <option value="Active" {{ request('status') == 'Active' ? 'selected' : '' }}>Active</option>
-                <option value="Closed" {{ request('status') == 'Closed' ? 'selected' : '' }}>Closed</option>
-                <option value="Hidden" {{ request('status') == 'Hidden' ? 'selected' : '' }}>Hidden</option>
-            </select>
-        </div>
-        <div class="col-md-3 d-flex gap-2">
-            <button type="submit" class="btn btn-secondary w-100 rounded-pill">Filter</button>
-            @if(request()->hasAny(['search', 'status']))
-                <a href="{{ route('admin.import-cars.index') }}" class="btn btn-outline-secondary rounded-pill">Reset</a>
-            @endif
-        </div>
+        <select name="status" class="form-select form-select-admin" aria-label="Filter by status">
+            <option value="">All Statuses</option>
+            <option value="Active" {{ request('status') == 'Active' ? 'selected' : '' }}>Active</option>
+            <option value="Closed" {{ request('status') == 'Closed' ? 'selected' : '' }}>Closed</option>
+            <option value="Hidden" {{ request('status') == 'Hidden' ? 'selected' : '' }}>Hidden</option>
+        </select>
+        <button type="submit" class="btn btn-rn"><i class="bi bi-funnel-fill"></i> Filter</button>
+        @if(request()->hasAny(['search', 'status']))
+            <a href="{{ route('admin.import-cars.index') }}" class="btn btn-ghost"><i class="bi bi-x-lg"></i> Reset</a>
+        @endif
     </form>
 </div>
 
-{{-- Vehicles Table / Cards --}}
+{{-- Vehicle cards --}}
 <div class="row g-4">
     @forelse($vehicles as $v)
-        <div class="col-xl-4 col-md-6 col-12">
-            <div class="admin-card h-100 d-flex flex-column overflow-hidden border border-secondary border-opacity-25 shadow-sm">
-                <div class="position-relative" style="height: 220px; background: #000;">
-                    <img src="{{ $v->featured_image_url }}" alt="{{ $v->title }}" class="w-100 h-100 object-fit-cover">
-                    <div class="position-absolute top-0 start-0 m-2 d-flex gap-1">
-                        <span class="badge bg-danger text-white rounded-pill px-2 py-1 fw-bold">{{ $v->year }}</span>
-                        <span class="badge bg-dark bg-opacity-75 text-warning border border-warning border-opacity-50 rounded-pill px-2 py-1 fw-bold">
-                            {{ $v->condition }}
-                        </span>
+        <div class="col-xxl-3 col-xl-4 col-md-6 col-12">
+            <article class="adm-gcard">
+                <div class="adm-gcard__media">
+                    <img src="{{ $v->featured_image_url }}" alt="{{ $v->title }}" loading="lazy">
+                    <div class="adm-gcard__tl">
+                        <span class="adm-badge adm-badge--red">{{ $v->year }}</span>
+                        <span class="adm-badge adm-badge--gold">{{ $v->condition }}</span>
                         @if($v->auction_grade)
-                            <span class="badge bg-primary text-white rounded-pill px-2 py-1 fw-semibold">
-                                Grade: {{ $v->auction_grade }}
-                            </span>
+                            <span class="adm-badge">Grade: {{ $v->auction_grade }}</span>
                         @endif
                     </div>
-
-                    <span class="position-absolute top-0 end-0 m-2 badge {{ $v->status == 'Active' ? 'bg-success' : 'bg-secondary' }} px-3 py-1 rounded-pill">
-                        {{ $v->status }}
-                    </span>
-
-                    <span class="position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75 text-light px-2 py-1 rounded">
-                        <i class="bi bi-images me-1"></i> {{ $v->images->count() }} photos
-                    </span>
+                    <div class="adm-gcard__tr">
+                        <span class="adm-pill adm-pill--{{ $tone($v->status) }}">{{ $v->status }}</span>
+                    </div>
+                    <div class="adm-gcard__br">
+                        <span class="adm-badge"><i class="bi bi-images"></i> {{ $v->images->count() }} photos</span>
+                    </div>
                 </div>
 
-                <div class="p-3 d-flex flex-column flex-grow-1">
-                    <h5 class="text-white fw-bold mb-1">{{ $v->title }}</h5>
-                    <div class="text-danger fw-bold fs-6 mb-2">
-                        {{ $v->formatted_price }}
-                    </div>
+                <div class="adm-gcard__body">
+                    <h3 class="adm-gcard__title">{{ $v->title }}</h3>
+                    <div class="adm-gcard__price">{{ $v->formatted_price }}</div>
 
-                    <div class="row g-2 text-secondary small mb-3">
-                        <div class="col-6">
-                            <i class="bi bi-speedometer2 text-danger me-1"></i> {{ $v->formatted_mileage }}
-                        </div>
-                        <div class="col-6">
-                            <i class="bi bi-fuel-pump text-danger me-1"></i> {{ $v->fuel_type ?? 'Petrol' }}
-                        </div>
-                        <div class="col-6">
-                            <i class="bi bi-gear-wide-connected text-danger me-1"></i> {{ $v->transmission ?? 'Automatic' }}
-                        </div>
-                        <div class="col-6">
-                            <i class="bi bi-globe text-danger me-1"></i> {{ $v->country_source ?? 'Japan' }}
-                        </div>
-                    </div>
+                    <ul class="adm-specs">
+                        <li><i class="bi bi-speedometer2"></i> {{ $v->formatted_mileage }}</li>
+                        <li><i class="bi bi-fuel-pump"></i> {{ $v->fuel_type ?? 'Petrol' }}</li>
+                        <li><i class="bi bi-gear-wide-connected"></i> {{ $v->transmission ?? 'Automatic' }}</li>
+                        <li><i class="bi bi-globe"></i> {{ $v->country_source ?? 'Japan' }}</li>
+                    </ul>
 
-                    <div class="d-flex justify-content-between align-items-center pt-2 mt-auto border-top border-secondary border-opacity-25">
+                    <div class="adm-gcard__foot">
                         <div class="dropdown">
-                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle rounded-pill" type="button" data-bs-toggle="dropdown">
+                            <button class="btn btn-ghost btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="dropdown-dot" style="background: var(--rn-{{ $v->status === 'Active' ? 'success' : ($v->status === 'Closed' ? 'warning' : 'muted') }});"></span>
                                 {{ $v->status }}
                             </button>
-                            <ul class="dropdown-menu dropdown-menu-dark">
+                            <ul class="dropdown-menu">
+                                <li><h6 class="dropdown-header">Change status</h6></li>
                                 <li>
                                     <form action="{{ route('admin.import-cars.status', $v->id) }}" method="POST">
                                         @csrf
                                         @method('PATCH')
                                         <input type="hidden" name="status" value="Active">
-                                        <button class="dropdown-item text-success" type="submit">Set Active</button>
+                                        <button class="dropdown-item" type="submit"><span class="dropdown-dot" style="background: var(--rn-success)"></span> Set Active</button>
                                     </form>
                                 </li>
                                 <li>
@@ -109,7 +96,7 @@
                                         @csrf
                                         @method('PATCH')
                                         <input type="hidden" name="status" value="Closed">
-                                        <button class="dropdown-item text-warning" type="submit">Set Closed</button>
+                                        <button class="dropdown-item" type="submit"><span class="dropdown-dot" style="background: var(--rn-warning)"></span> Set Closed</button>
                                     </form>
                                 </li>
                                 <li>
@@ -117,42 +104,48 @@
                                         @csrf
                                         @method('PATCH')
                                         <input type="hidden" name="status" value="Hidden">
-                                        <button class="dropdown-item text-muted" type="submit">Set Hidden</button>
+                                        <button class="dropdown-item" type="submit"><span class="dropdown-dot" style="background: var(--rn-muted)"></span> Set Hidden</button>
                                     </form>
                                 </li>
                             </ul>
                         </div>
 
-                        <div class="d-flex gap-2">
-                            <a href="{{ route('admin.import-cars.edit', $v->id) }}" class="btn btn-sm btn-outline-light rounded-pill px-3">
+                        <div class="adm-actions">
+                            <a href="{{ route('import-cars.show', $v->id) }}" target="_blank" rel="noopener" class="btn btn-ghost btn-icon btn-sm" data-tip="View on website" aria-label="View on website">
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                            <a href="{{ route('admin.import-cars.edit', $v->id) }}" class="btn btn-ghost btn-sm">
                                 <i class="bi bi-pencil-square"></i> Edit
                             </a>
-                            <form action="{{ route('admin.import-cars.destroy', $v->id) }}" method="POST"
-                                  onsubmit="return confirm('Delete this personal import vehicle and its photos from Cloudinary?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
-                                    <i class="bi bi-trash-fill"></i>
-                                </button>
-                            </form>
+                            <button type="button" class="btn btn-outline-danger btn-icon btn-sm" data-tip="Delete" aria-label="Delete import vehicle"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#deleteConfirmModal"
+                                    data-delete-url="{{ route('admin.import-cars.destroy', $v->id) }}"
+                                    data-vehicle-title="{{ $v->title }}"
+                                    data-delete-heading="Delete Import Vehicle"
+                                    data-delete-message="Delete this personal import vehicle and its photos from Cloudinary?">
+                                <i class="bi bi-trash3"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
-            </div>
+            </article>
         </div>
     @empty
-        <div class="col-12 text-center py-5">
-            <i class="bi bi-airplane-engines display-3 text-secondary mb-3 d-block"></i>
-            <h4 class="text-white">No Personal Import Vehicles Listed</h4>
-            <p class="text-secondary">Add vehicles available for direct personal permit or auction orders.</p>
-            <a href="{{ route('admin.import-cars.create') }}" class="btn btn-danger rounded-pill px-4 mt-2">
-                Add First Import Vehicle
-            </a>
+        <div class="col-12">
+            <div class="adm-card adm-empty">
+                <div class="adm-empty__icon"><i class="bi bi-airplane-engines"></i></div>
+                <h3 class="adm-empty__title">No Personal Import Vehicles Listed</h3>
+                <p class="adm-empty__text">Add vehicles available for direct personal permit or auction orders.</p>
+                <a href="{{ route('admin.import-cars.create') }}" class="btn btn-rn"><i class="bi bi-plus-lg"></i> Add First Import Vehicle</a>
+            </div>
         </div>
     @endforelse
 </div>
 
-<div class="mt-4">
-    {{ $vehicles->links() }}
-</div>
+@if($vehicles->hasPages())
+    <div class="mt-4 adm-pager">
+        {{ $vehicles->links() }}
+    </div>
+@endif
 @endsection

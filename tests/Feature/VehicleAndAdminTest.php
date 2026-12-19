@@ -53,7 +53,7 @@ class VehicleAndAdminTest extends TestCase
         $response = $this->get('/cars');
 
         $response->assertStatus(200);
-        $response->assertSee('Available Vehicles For Sale');
+        $response->assertSee('Cars for sale, <span class="rn-grad-text">ready to drive</span>', false);
         $response->assertDontSee('/rnpvtadminen');
     }
 

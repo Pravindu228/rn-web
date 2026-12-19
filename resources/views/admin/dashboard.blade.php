@@ -1,188 +1,168 @@
 @extends('layouts.admin')
 
 @section('title', 'Admin Dashboard')
-@section('page_title', 'Vehicle Overview & Dashboard')
+@section('page_title', 'Dashboard')
+@section('page_subtitle', 'Vehicle overview & inventory')
 
 @section('content')
+@php
+    $hour = (int) now()->format('G');
+    $greeting = $hour < 12 ? 'Good morning' : ($hour < 17 ? 'Good afternoon' : 'Good evening');
+    $firstName = \Illuminate\Support\Str::before(trim(auth()->user()->name ?? 'Admin'), ' ');
+    $pct = fn ($n) => $totalVehicles > 0 ? round($n / $totalVehicles * 100) : 0;
+@endphp
 
-{{-- Metrics Row --}}
-<div class="row g-3 mb-4">
+{{-- Welcome hero --}}
+<section class="adm-hero">
+    <div>
+        <p class="adm-hero__hello">{{ $greeting }}, {{ $firstName }}</p>
+        <h2 class="adm-hero__title">Vehicle Overview &amp; Dashboard</h2>
+        <p class="adm-hero__sub">You have <strong>{{ number_format($activeVehicles) }}</strong> vehicles live on the website right now. Keep your showroom fresh &mdash; add new stock, update prices and mark sales as they happen.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{{ route('admin.cars.create') }}" class="btn btn-rn btn-lg"><i class="bi bi-plus-lg"></i> Add Vehicle</a>
+        <a href="{{ url('/') }}" target="_blank" rel="noopener" class="btn btn-ghost btn-lg"><i class="bi bi-globe2"></i> View Site</a>
+    </div>
+</section>
+
+{{-- KPI cards --}}
+<div class="row g-3 g-xl-4 mb-4">
     <div class="col-xl-3 col-sm-6">
-        <div class="stat-card">
-            <div class="d-flex justify-content-between align-items-center">
+        <div class="adm-stat adm-stat--info">
+            <div class="adm-stat__top">
                 <div>
-                    <span class="text-muted small text-uppercase fw-semibold">Total Vehicles</span>
-                    <h2 class="text-white fw-bold mb-0 mt-1">{{ number_format($totalVehicles) }}</h2>
+                    <div class="adm-stat__label">Total Vehicles</div>
+                    <p class="adm-stat__value">{{ number_format($totalVehicles) }}</p>
                 </div>
-                <div class="rounded-3 bg-secondary bg-opacity-25 p-3 text-secondary">
-                    <i class="bi bi-car-front-fill fs-3"></i>
-                </div>
+                <span class="adm-stat__icon"><i class="bi bi-car-front-fill"></i></span>
             </div>
-            <div class="small text-muted mt-2">
-                <i class="bi bi-database me-1"></i> Recorded in MySQL
-            </div>
+            <div class="adm-stat__meta"><i class="bi bi-eye-slash me-1"></i>{{ number_format($hiddenVehicles) }} hidden from website</div>
         </div>
     </div>
 
     <div class="col-xl-3 col-sm-6">
-        <div class="stat-card">
-            <div class="d-flex justify-content-between align-items-center">
+        <div class="adm-stat adm-stat--success">
+            <div class="adm-stat__top">
                 <div>
-                    <span class="text-muted small text-uppercase fw-semibold">Active Vehicles</span>
-                    <h2 class="text-success fw-bold mb-0 mt-1">{{ number_format($activeVehicles) }}</h2>
+                    <div class="adm-stat__label">Active Vehicles</div>
+                    <p class="adm-stat__value">{{ number_format($activeVehicles) }}</p>
                 </div>
-                <div class="rounded-3 bg-success bg-opacity-10 p-3 text-success">
-                    <i class="bi bi-check-circle-fill fs-3"></i>
-                </div>
+                <span class="adm-stat__icon"><i class="bi bi-broadcast"></i></span>
             </div>
-            <div class="small text-muted mt-2">
-                <i class="bi bi-globe me-1"></i> Visible on Public Website
-            </div>
+            <div class="adm-progress" role="progressbar" aria-label="Share of active vehicles" aria-valuenow="{{ $pct($activeVehicles) }}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{ $pct($activeVehicles) }}%"></span></div>
+            <div class="adm-stat__meta">{{ $pct($activeVehicles) }}% of stock visible on public website</div>
         </div>
     </div>
 
     <div class="col-xl-3 col-sm-6">
-        <div class="stat-card">
-            <div class="d-flex justify-content-between align-items-center">
+        <div class="adm-stat adm-stat--warning">
+            <div class="adm-stat__top">
                 <div>
-                    <span class="text-muted small text-uppercase fw-semibold">Sold Vehicles</span>
-                    <h2 class="text-warning fw-bold mb-0 mt-1">{{ number_format($soldVehicles) }}</h2>
+                    <div class="adm-stat__label">Sold Vehicles</div>
+                    <p class="adm-stat__value">{{ number_format($soldVehicles) }}</p>
                 </div>
-                <div class="rounded-3 bg-warning bg-opacity-10 p-3 text-warning">
-                    <i class="bi bi-tag-fill fs-3"></i>
-                </div>
+                <span class="adm-stat__icon"><i class="bi bi-bag-check-fill"></i></span>
             </div>
-            <div class="small text-muted mt-2">
-                <i class="bi bi-bag-check me-1"></i> Successfully Transacted
-            </div>
+            <div class="adm-progress" role="progressbar" aria-label="Share of sold vehicles" aria-valuenow="{{ $pct($soldVehicles) }}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{ $pct($soldVehicles) }}%"></span></div>
+            <div class="adm-stat__meta">{{ $pct($soldVehicles) }}% sell-through &middot; successfully transacted</div>
         </div>
     </div>
 
     <div class="col-xl-3 col-sm-6">
-        <div class="stat-card">
-            <div class="d-flex justify-content-between align-items-center">
+        <div class="adm-stat">
+            <div class="adm-stat__top">
                 <div>
-                    <span class="text-muted small text-uppercase fw-semibold">Inventory Value</span>
-                    <h4 class="text-danger fw-bold mb-0 mt-1">Rs. {{ number_format($totalInventoryValue / 1000000, 1) }}M</h4>
+                    <div class="adm-stat__label">Inventory Value</div>
+                    <p class="adm-stat__value"><small>Rs.</small> {{ number_format($totalInventoryValue / 1000000, 1) }}<small>M</small></p>
                 </div>
-                <div class="rounded-3 bg-danger bg-opacity-10 p-3 text-danger">
-                    <i class="bi bi-cash-stack fs-3"></i>
-                </div>
+                <span class="adm-stat__icon"><i class="bi bi-cash-stack"></i></span>
             </div>
-            <div class="small text-muted mt-2">
-                Active Showroom Valuation
-            </div>
+            <div class="adm-stat__meta"><i class="bi bi-graph-up-arrow me-1"></i>Active showroom valuation</div>
         </div>
     </div>
 </div>
 
+{{-- Quick actions --}}
+<div class="row g-3 mb-4">
+    <div class="col-xl-3 col-sm-6">
+        <a href="{{ route('admin.cars.create') }}" class="adm-quick">
+            <span class="adm-quick__icon"><i class="bi bi-plus-circle-fill"></i></span>
+            <span><span class="adm-quick__title">Add showroom car</span><span class="adm-quick__sub">Upload photos &amp; specs</span></span>
+            <i class="bi bi-arrow-right adm-quick__arrow"></i>
+        </a>
+    </div>
+    <div class="col-xl-3 col-sm-6">
+        <a href="{{ route('admin.import-cars.create') }}" class="adm-quick">
+            <span class="adm-quick__icon"><i class="bi bi-airplane-engines-fill"></i></span>
+            <span><span class="adm-quick__title">Add import vehicle</span><span class="adm-quick__sub">Auction &amp; permit stock</span></span>
+            <i class="bi bi-arrow-right adm-quick__arrow"></i>
+        </a>
+    </div>
+    <div class="col-xl-3 col-sm-6">
+        <a href="{{ route('admin.happy-customers.create') }}" class="adm-quick">
+            <span class="adm-quick__icon"><i class="bi bi-emoji-smile-fill"></i></span>
+            <span><span class="adm-quick__title">Add happy customer</span><span class="adm-quick__sub">Handover photo &amp; review</span></span>
+            <i class="bi bi-arrow-right adm-quick__arrow"></i>
+        </a>
+    </div>
+    <div class="col-xl-3 col-sm-6">
+        <a href="{{ route('admin.tax-rates.index') }}" class="adm-quick">
+            <span class="adm-quick__icon"><i class="bi bi-calculator-fill"></i></span>
+            <span><span class="adm-quick__title">Update tax rates</span><span class="adm-quick__sub">Duties &amp; excise bands</span></span>
+            <i class="bi bi-arrow-right adm-quick__arrow"></i>
+        </a>
+    </div>
+</div>
+
 {{-- Vehicle Management Section --}}
-<div class="admin-card overflow-hidden">
-    <div class="p-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between align-items-center flex-wrap gap-3">
+<div class="adm-card overflow-hidden">
+    <div class="adm-card__head">
         <div>
-            <h5 class="text-white fw-bold mb-0">Vehicle Management Table</h5>
-            <small class="text-muted">Manage active listings, specs, status, and Cloudinary media assets</small>
+            <h2 class="adm-card__title">Vehicle Management Table</h2>
+            <p class="adm-card__sub">Manage active listings, specs, status, and Cloudinary media assets</p>
         </div>
 
-        <div class="d-flex align-items-center gap-2 flex-wrap">
-            {{-- Filter by status --}}
-            <form method="GET" action="{{ route('admin.dashboard') }}" class="d-flex gap-2">
-                <select name="status" class="form-select form-select-sm form-select-admin" onchange="this.form.submit()">
-                    <option value="">All Statuses</option>
-                    <option value="Active" {{ request('status') === 'Active' ? 'selected' : '' }}>Active</option>
-                    <option value="Sold" {{ request('status') === 'Sold' ? 'selected' : '' }}>Sold</option>
-                    <option value="Hidden" {{ request('status') === 'Hidden' ? 'selected' : '' }}>Hidden</option>
-                </select>
-
-                <div class="input-group input-group-sm">
-                    <input type="text" name="search" class="form-control form-control-admin" placeholder="Search title/model..." value="{{ request('search') }}">
-                    <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-search"></i></button>
-                </div>
-            </form>
-
-            <a href="{{ route('admin.cars.create') }}" class="btn btn-danger btn-sm rounded-pill px-3 fw-semibold">
-                <i class="bi bi-plus-lg me-1"></i> Quick Add Vehicle
-            </a>
-        </div>
+        <form method="GET" action="{{ route('admin.dashboard') }}" class="adm-toolbar" role="search">
+            <select name="status" class="form-select form-select-sm" aria-label="Filter by status" onchange="this.form.submit()">
+                <option value="">All Statuses</option>
+                <option value="Active" {{ request('status') === 'Active' ? 'selected' : '' }}>Active</option>
+                <option value="Sold" {{ request('status') === 'Sold' ? 'selected' : '' }}>Sold</option>
+                <option value="Hidden" {{ request('status') === 'Hidden' ? 'selected' : '' }}>Hidden</option>
+            </select>
+            <div class="adm-search">
+                <i class="bi bi-search"></i>
+                <input type="text" name="search" class="form-control form-control-sm" placeholder="Search title/model..." value="{{ request('search') }}" aria-label="Search vehicles">
+            </div>
+            <button class="btn btn-ghost btn-sm" type="submit">Search</button>
+            @if(request()->hasAny(['status', 'search']))
+                <a href="{{ route('admin.dashboard') }}" class="btn btn-link btn-sm">Reset</a>
+            @endif
+        </form>
     </div>
 
     <div class="table-responsive">
-        <table class="table admin-table mb-0 align-middle">
+        <table class="table adm-table align-middle">
             <thead>
                 <tr>
-                    <th style="width: 70px;">Image</th>
-                    <th>Vehicle Title</th>
-                    <th>Brand & Model</th>
-                    <th>Year</th>
+                    <th>Vehicle</th>
+                    <th class="d-none d-xxl-table-cell">Brand &amp; Model</th>
                     <th>Price</th>
                     <th>Status</th>
-                    <th>Created Date</th>
-                    <th class="text-end" style="width: 180px;">Actions</th>
+                    <th class="d-none d-xxl-table-cell">Created Date</th>
+                    <th class="text-end">Actions</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($vehicles as $car)
-                    <tr>
-                        <td>
-                            <div class="rounded-2 overflow-hidden border border-secondary border-opacity-25" style="width: 54px; height: 42px;">
-                                <img src="{{ $car->featured_image_url }}" alt="{{ $car->title }}"
-                                     class="w-100 h-100 object-fit-cover">
-                            </div>
-                        </td>
-                        <td>
-                            <div class="fw-bold text-white">{{ $car->title }}</div>
-                            <small class="text-muted">{{ $car->trim ?: $car->condition }} &bull; {{ $car->formatted_mileage }}</small>
-                        </td>
-                        <td>
-                            <span class="badge bg-secondary bg-opacity-25 text-light">{{ $car->brand }}</span>
-                            <span class="text-secondary small ms-1">{{ $car->model }}</span>
-                        </td>
-                        <td>
-                            <span class="fw-semibold text-light">{{ $car->year }}</span>
-                        </td>
-                        <td>
-                            <span class="text-danger fw-bold">{{ $car->formatted_price }}</span>
-                        </td>
-                        <td>
-                            {{-- Quick Status Toggle Form --}}
-                            <form action="{{ route('admin.cars.status', $car->id) }}" method="POST" class="d-inline">
-                                @csrf
-                                @method('PATCH')
-                                <select name="status" class="form-select form-select-sm form-select-admin py-0 px-2" style="font-size: 0.78rem; height: 26px;" onchange="this.form.submit()">
-                                    <option value="Active" {{ $car->status === 'Active' ? 'selected' : '' }}>Active</option>
-                                    <option value="Sold" {{ $car->status === 'Sold' ? 'selected' : '' }}>Sold</option>
-                                    <option value="Hidden" {{ $car->status === 'Hidden' ? 'selected' : '' }}>Hidden</option>
-                                </select>
-                            </form>
-                        </td>
-                        <td>
-                            <span class="text-muted small">{{ $car->created_at->format('M d, Y') }}</span>
-                        </td>
-                        <td class="text-end">
-                            <div class="btn-group btn-group-sm">
-                                <a href="{{ route('cars.show', $car->id) }}" target="_blank" class="btn btn-outline-secondary" title="View on Website">
-                                    <i class="bi bi-box-arrow-up-right"></i>
-                                </a>
-                                <a href="{{ route('admin.cars.edit', $car->id) }}" class="btn btn-outline-primary" title="Edit Vehicle & Images">
-                                    <i class="bi bi-pencil-square"></i>
-                                </a>
-                                <button type="button" class="btn btn-outline-danger" title="Delete Vehicle"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#deleteConfirmModal"
-                                        data-delete-url="{{ route('admin.cars.destroy', $car->id) }}"
-                                        data-vehicle-title="{{ $car->title }} ({{ $car->brand }} {{ $car->model }} - {{ $car->year }})">
-                                    <i class="bi bi-trash3"></i>
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
+                    @include('admin.partials.vehicle-row', ['car' => $car])
                 @empty
                     <tr>
-                        <td colspan="8" class="text-center py-5 text-muted">
-                            <i class="bi bi-inbox fs-2 d-block mb-2 text-secondary"></i>
-                            No vehicles found matching current criteria.
-                            <div class="mt-2">
-                                <a href="{{ route('admin.cars.create') }}" class="btn btn-danger btn-sm rounded-pill px-3">Add First Vehicle</a>
+                        <td colspan="6">
+                            <div class="adm-empty">
+                                <div class="adm-empty__icon"><i class="bi bi-inbox"></i></div>
+                                <h3 class="adm-empty__title">No vehicles found</h3>
+                                <p class="adm-empty__text">No vehicles found matching current criteria. Try clearing the filters or add a new car to your showroom.</p>
+                                <a href="{{ route('admin.cars.create') }}" class="btn btn-rn"><i class="bi bi-plus-lg"></i> Add First Vehicle</a>
                             </div>
                         </td>
                     </tr>
@@ -192,10 +172,9 @@
     </div>
 
     @if($vehicles->hasPages())
-        <div class="p-3 border-top border-secondary border-opacity-25 d-flex justify-content-end">
+        <div class="adm-card__foot adm-pager">
             {{ $vehicles->links('pagination::bootstrap-5') }}
         </div>
     @endif
 </div>
-
 @endsection

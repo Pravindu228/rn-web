@@ -5,111 +5,109 @@
 @section('page_subtitle', 'Manage customer handover photos and delivery reviews shown on the homepage slider and full gallery')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-    <div class="d-flex align-items-center gap-2">
-        <span class="badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-50 px-3 py-2 rounded-pill fw-semibold">
-            <i class="bi bi-people-fill me-1"></i> {{ $customers->total() }} Total Customers
-        </span>
+<div class="adm-page-head">
+    <div>
+        <span class="adm-page-head__eyebrow"><i class="bi bi-emoji-smile-fill"></i> Customers</span>
+        <h2 class="adm-page-head__title">Happy Customers</h2>
+        <p class="adm-page-head__sub">Manage customer handover photos and delivery reviews shown on the homepage slider and full gallery.</p>
     </div>
-
-    <a href="{{ route('admin.happy-customers.create') }}" class="btn btn-danger rounded-pill px-4 fw-semibold shadow-sm">
-        <i class="bi bi-plus-circle me-1"></i> Add Happy Customer
-    </a>
+    <div class="adm-page-head__actions">
+        <span class="adm-chip adm-chip--red"><i class="bi bi-people-fill"></i> <strong>{{ $customers->total() }}</strong> Total Customers</span>
+        <a href="{{ route('admin.happy-customers.create') }}" class="btn btn-rn"><i class="bi bi-plus-lg"></i> Add Happy Customer</a>
+    </div>
 </div>
 
 {{-- Search Card --}}
-<div class="admin-card p-3 mb-4">
-    <form method="GET" action="{{ route('admin.happy-customers.index') }}" class="row g-2 align-items-center">
-        <div class="col-md-9">
-            <div class="input-group">
-                <span class="input-group-text bg-dark border-secondary border-opacity-50 text-secondary">
-                    <i class="bi bi-search"></i>
-                </span>
-                <input type="text" name="search" class="form-control form-control-admin" 
-                       placeholder="Search by customer name, vehicle or story..." 
-                       value="{{ request('search') }}">
-            </div>
+<div class="adm-card adm-card__body mb-4 py-3">
+    <form method="GET" action="{{ route('admin.happy-customers.index') }}" class="adm-toolbar" role="search">
+        <div class="adm-search">
+            <i class="bi bi-search"></i>
+            <input type="text" name="search" class="form-control form-control-admin"
+                   placeholder="Search by customer name, vehicle or story..."
+                   value="{{ request('search') }}" aria-label="Search customers">
         </div>
-        <div class="col-md-3 d-flex gap-2">
-            <button type="submit" class="btn btn-secondary w-100 rounded-pill">Search</button>
-            @if(request()->filled('search'))
-                <a href="{{ route('admin.happy-customers.index') }}" class="btn btn-outline-secondary rounded-pill">Reset</a>
-            @endif
-        </div>
+        <button type="submit" class="btn btn-rn"><i class="bi bi-search"></i> Search</button>
+        @if(request()->filled('search'))
+            <a href="{{ route('admin.happy-customers.index') }}" class="btn btn-ghost"><i class="bi bi-x-lg"></i> Reset</a>
+        @endif
     </form>
 </div>
 
 {{-- Cards Grid --}}
 <div class="row g-4">
     @forelse($customers as $c)
-        <div class="col-xl-3 col-lg-4 col-md-6 col-12">
-            <div class="admin-card h-100 d-flex flex-column overflow-hidden border border-secondary border-opacity-25 shadow-sm">
-                <div class="position-relative" style="height: 220px; background: #000;">
-                    <img src="{{ $c->image_url }}" alt="{{ $c->name }}" 
-                         class="w-100 h-100 object-fit-cover" 
+        <div class="col-xxl-3 col-lg-4 col-md-6 col-12">
+            <article class="adm-gcard">
+                <div class="adm-gcard__media">
+                    <img src="{{ $c->image_url }}" alt="{{ $c->name }}" loading="lazy"
                          onerror="this.src='https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=800&q=80'">
-
-                    <span class="position-absolute top-0 end-0 m-2 badge {{ $c->is_active ? 'bg-success' : 'bg-secondary' }} px-3 py-1 rounded-pill">
-                        {{ $c->is_active ? 'Active' : 'Hidden' }}
-                    </span>
+                    <div class="adm-gcard__tr">
+                        <span class="adm-pill adm-pill--{{ $c->is_active ? 'success' : 'muted' }}">{{ $c->is_active ? 'Active' : 'Hidden' }}</span>
+                    </div>
+                    @if(isset($c->sort_order))
+                        <div class="adm-gcard__br">
+                            <span class="adm-badge"><i class="bi bi-sort-numeric-down"></i> {{ $c->sort_order }}</span>
+                        </div>
+                    @endif
                 </div>
 
-                <div class="p-3 d-flex flex-column flex-grow-1">
-                    <h5 class="text-white fw-bold mb-1">{{ $c->name }}</h5>
+                <div class="adm-gcard__body">
+                    <h3 class="adm-gcard__title">{{ $c->name ?: 'Valued Customer' }}</h3>
                     @if($c->vehicle_name)
-                        <div class="text-danger small fw-semibold mb-2">
+                        <div class="small fw-semibold text-danger mb-1">
                             <i class="bi bi-car-front-fill me-1"></i> {{ $c->vehicle_name }}
                         </div>
                     @endif
 
                     @if($c->story)
-                        <p class="text-secondary small flex-grow-1 mb-3" style="line-height: 1.5;">
-                            {{ Str::limit($c->story, 90) }}
-                        </p>
+                        <p class="adm-quote flex-grow-1">{{ Str::limit($c->story, 90) }}</p>
                     @else
                         <div class="flex-grow-1"></div>
                     @endif
 
-                    <div class="d-flex justify-content-between align-items-center pt-2 border-top border-secondary border-opacity-25">
-                        <form action="{{ route('admin.happy-customers.toggle', $c->id) }}" method="POST" class="d-inline">
+                    <div class="adm-gcard__foot">
+                        <form action="{{ route('admin.happy-customers.toggle', $c->id) }}" method="POST" class="d-inline m-0">
                             @csrf
                             @method('PATCH')
-                            <button type="submit" class="btn btn-sm {{ $c->is_active ? 'btn-outline-warning' : 'btn-outline-success' }} rounded-pill px-2 py-0" title="Toggle visibility">
-                                <small>{{ $c->is_active ? 'Hide' : 'Show' }}</small>
+                            <button type="submit" class="btn btn-sm {{ $c->is_active ? 'btn-outline-warning' : 'btn-outline-success' }}" title="Toggle visibility">
+                                <i class="bi {{ $c->is_active ? 'bi-eye-slash' : 'bi-eye' }}"></i> {{ $c->is_active ? 'Hide' : 'Show' }}
                             </button>
                         </form>
 
-                        <div class="d-flex gap-2">
-                            <a href="{{ route('admin.happy-customers.edit', $c->id) }}" class="btn btn-sm btn-outline-light rounded-pill px-3">
+                        <div class="adm-actions">
+                            <a href="{{ route('admin.happy-customers.edit', $c->id) }}" class="btn btn-ghost btn-icon btn-sm" data-tip="Edit" aria-label="Edit customer">
                                 <i class="bi bi-pencil-square"></i>
                             </a>
-
-                            <form action="{{ route('admin.happy-customers.destroy', $c->id) }}" method="POST" 
-                                  onsubmit="return confirm('Are you sure you want to delete this customer record and its Cloudinary photo?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
-                                    <i class="bi bi-trash-fill"></i>
-                                </button>
-                            </form>
+                            <button type="button" class="btn btn-outline-danger btn-icon btn-sm" data-tip="Delete" aria-label="Delete customer"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#deleteConfirmModal"
+                                    data-delete-url="{{ route('admin.happy-customers.destroy', $c->id) }}"
+                                    data-vehicle-title="{{ $c->name }}{{ $c->vehicle_name ? ' – ' . $c->vehicle_name : '' }}"
+                                    data-delete-heading="Delete Happy Customer"
+                                    data-delete-message="Are you sure you want to delete this customer record and its Cloudinary photo?"
+                                    data-delete-confirm="Yes, Delete">
+                                <i class="bi bi-trash3"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
-            </div>
+            </article>
         </div>
     @empty
-        <div class="col-12 text-center py-5">
-            <i class="bi bi-emoji-smile display-3 text-secondary mb-3 d-block"></i>
-            <h4 class="text-white">No Happy Customers Found</h4>
-            <p class="text-secondary">Start showcasing vehicle delivery handover photos by clicking "Add Happy Customer".</p>
-            <a href="{{ route('admin.happy-customers.create') }}" class="btn btn-danger rounded-pill px-4 mt-2">
-                Add First Customer
-            </a>
+        <div class="col-12">
+            <div class="adm-card adm-empty">
+                <div class="adm-empty__icon"><i class="bi bi-emoji-smile"></i></div>
+                <h3 class="adm-empty__title">No Happy Customers Found</h3>
+                <p class="adm-empty__text">Start showcasing vehicle delivery handover photos by clicking "Add Happy Customer".</p>
+                <a href="{{ route('admin.happy-customers.create') }}" class="btn btn-rn"><i class="bi bi-plus-lg"></i> Add First Customer</a>
+            </div>
         </div>
     @endforelse
 </div>
 
-<div class="mt-4">
-    {{ $customers->links() }}
-</div>
+@if($customers->hasPages())
+    <div class="mt-4 adm-pager">
+        {{ $customers->links() }}
+    </div>
+@endif
 @endsection
