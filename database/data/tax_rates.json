@@ -22,7 +22,7 @@
     "xav_base_cid_share": 1.0,
     "vel_per_unit": 15000,
     "com_exm_sel": 4000,
-    "_comment": "VAT/SSL base = (CIF * 1.10) + CID + SUR + XID + XAV. LXT is EXCLUDED. SUR is 0 from 1 Jan 2027 (the 50% surcharge expired 31 Dec 2026). XAV = the 'and 10%' of Gazette 2521/43: ((CIF * xav_base_cif_uplift) + CID * xav_base_cid_share) * xav_rate. The gazette does not state the value base; CIF*1.15 + CID is the base other calculators use -- confirm with Customs."
+    "_comment": "VAT/SSL base = (CIF * 1.10) + CID + SUR + XID + XAV. LXT is EXCLUDED. SUR is 0 from 1 Jan 2027 (the 50% surcharge expired 31 Dec 2026). XAV = the 'and 10%' of Gazette 2521/43: ((CIF * xav_base_cif_uplift) + CID * xav_base_cid_share) * xav_rate. Base per Sri Lanka Customs, Computation of Import Levies (customs.gov.lk, Apr 2026): e = (v + 15% of v + d + c + p) x excise rate. Cess and PAL are exempt for vehicles."
   },
   "xid": {
     "petrol": {

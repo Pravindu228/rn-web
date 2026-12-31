@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\DB;
  * - The 50% customs surcharge expired on 31 Dec 2026, so SUR becomes 0%.
  * - The excise schedule now reads "Rs. X per cc and 10%": a 10% ad valorem
  *   part is added on the vehicle value (new xav_* settings, editable in admin).
+ *   The value base is the one in Sri Lanka Customs' "Computation of Import
+ *   Levies": CIF + 15% of CIF + customs duty (cess and PAL are exempt for vehicles).
  * - Confirms petrol hybrid cars up to 1,000 cc at Rs. 1,810,900 per unit.
  * - Adds the diesel car (8703.31-.33) per-cc rates, which were missing.
  *

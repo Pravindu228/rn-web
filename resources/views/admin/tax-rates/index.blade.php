@@ -99,7 +99,7 @@
 
                     <div class="adm-info mb-4">
                         <i class="bi bi-info-circle-fill"></i>
-                        <span>Excise on value = ((CIF × (1 + excise uplift)) + CID × included %) × excise-on-value %. Gazette 2521/43 sets the 10% but not the value base, so adjust the two base fields if Customs confirms a different one.<br>VAT &amp; SSCL base = (CIF × (1 + uplift)) + CID + SUR + both excise parts. Luxury tax is <strong>not</strong> in that base – this matches the verified CusDec.</span>
+                        <span>Excise on value = ((CIF × (1 + excise uplift)) + CID × included %) × excise-on-value %. Gazette 2521/43 sets the 10%; the base (CIF + 15% + customs duty) is from Sri Lanka Customs' "Computation of Import Levies".<br>VAT &amp; SSCL base = (CIF × (1 + uplift)) + CID + SUR + both excise parts. Luxury tax is <strong>not</strong> in that base – this matches the verified CusDec.</span>
                     </div>
 
                     <button class="btn btn-rn"><i class="bi bi-check2"></i> Save duties</button>

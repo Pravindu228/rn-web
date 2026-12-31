@@ -19,6 +19,9 @@ use App\Models\TaxXidBand;
  *         + the "and 10%" of Gazette 2521/43 (from 1 Jan 2027), on value:
  *         ((CIF x (1 + xav uplift)) + CID x cid-in-base%) x xav%
  *         Both parts are one excise duty, shown as one XID line as on the CusDec.
+ *         Base per Sri Lanka Customs "Computation of Import Levies" (Apr 2026):
+ *         e = (v + 15% of v + d + c + p) x rate; cess (c) and PAL (p) are exempt
+ *         for vehicles, and the surcharge is not in the excise base.
  *         The gazette gives the rate but not the value base, so the base is
  *         admin-editable (default CIF x 1.15 + CID, as used by other calculators).
  *   LXT = (CIF - threshold) x rate, excess only
@@ -188,7 +191,8 @@ class TaxEngine
     }
 
     /**
-     * The ad valorem part of excise duty ("Rs. X per cc and 10%").
+     * The ad valorem part of excise duty ("Rs. X per cc and 10%"), on the
+     * Customs excise base (CIF + 15% of CIF + customs duty).
      * Settings are optional so a database without them simply has no such part.
      *
      * @return array{0: float, 1: string}
