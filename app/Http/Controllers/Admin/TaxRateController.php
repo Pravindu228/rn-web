@@ -17,6 +17,9 @@ class TaxRateController extends Controller
     public const DUTY_FIELDS = [
         'cid_rate'            => ['label' => 'Customs Import Duty (CID)', 'suffix' => '% of CIF'],
         'sur_rate_on_cid'     => ['label' => 'Surcharge (SUR)', 'suffix' => '% of CID amount'],
+        'xav_rate'            => ['label' => 'Excise on value (the "and 10%")', 'suffix' => '% of excise value base'],
+        'xav_base_cif_uplift' => ['label' => 'Excise value base: CIF uplift', 'suffix' => '% added to CIF'],
+        'xav_base_cid_share'  => ['label' => 'Excise value base: Customs Duty included', 'suffix' => '% of CID (100 = all, 0 = none)'],
         'vat_base_cif_uplift' => ['label' => 'VAT base CIF uplift', 'suffix' => '% added to CIF'],
         'vat_rate'            => ['label' => 'VAT', 'suffix' => '% of VAT base'],
         'ssl_rate'            => ['label' => 'SSCL (SSL)', 'suffix' => '% of VAT base'],

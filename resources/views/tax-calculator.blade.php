@@ -2,7 +2,7 @@
 
 @section('title', 'Vehicle Import Tax Calculator Sri Lanka ' . now()->year . ' – Excise, Customs & VAT | RN Enterprises')
 @section('canonical', route('tax-calculator'))
-@section('meta_description', 'Free Sri Lanka vehicle import tax calculator. Enter the CIF value in Yen, Rupees or USD and see Customs Duty, Surcharge, Excise Duty per cc / kW, Luxury Tax, VAT and SSCL for petrol, hybrid and e-POWER vehicles.')
+@section('meta_description', 'Free Sri Lanka vehicle import tax calculator. Enter the CIF value in Yen, Rupees or USD and see Customs Duty, Excise Duty per cc / kW and the new 10% on value, Luxury Tax, VAT and SSCL for petrol, hybrid and e-POWER vehicles.')
 
 @php
     $q = fn ($key, $default = null) => request()->query($key, $default);
@@ -239,7 +239,7 @@
     'url' => route('tax-calculator'),
     'applicationCategory' => 'FinanceApplication',
     'operatingSystem' => 'Any',
-    'description' => 'Estimate Customs Duty, Surcharge, Excise Duty, Luxury Tax, VAT and SSCL for importing a petrol, hybrid or e-POWER vehicle to Sri Lanka from the CIF value in JPY, LKR or USD.',
+    'description' => 'Estimate Customs Duty, Excise Duty (including the 2027 10% on value), Luxury Tax, VAT and SSCL for importing a petrol, hybrid or e-POWER vehicle to Sri Lanka from the CIF value in JPY, LKR or USD.',
     'offers' => ['@type' => 'Offer', 'price' => 0, 'priceCurrency' => 'LKR'],
     'provider' => ['@id' => url('/') . '#business'],
 ]) !!}
