@@ -126,10 +126,10 @@ class TaxEngineTest extends TestCase
 
         $this->assertNotContains('SUR', $codes);
         $this->assertEqualsWithDelta(1_500_000, $this->line($q, 'CID'), 1);
-        $this->assertEqualsWithDelta(1496 * 4450, $this->line($q, 'XID'), 1);
-        // ((5,000,000 x 1.15) + 1,500,000) x 10%
-        $this->assertEqualsWithDelta(725_000, $this->line($q, 'XAV'), 1);
-        // (5,000,000 x 1.10) + CID + XID + XAV
+        // Excise = 1,496 x 4,450 + ((5,000,000 x 1.15) + 1,500,000) x 10%, in one XID line
+        $this->assertEqualsWithDelta(6_657_200 + 725_000, $this->line($q, 'XID'), 1);
+        $this->assertCount(2, collect($q['lines'])->firstWhere('code', 'XID')['parts']);
+        // (5,000,000 x 1.10) + CID + XID
         $this->assertEqualsWithDelta(5_500_000 + 1_500_000 + 6_657_200 + 725_000, $q['vat_base'], 1);
     }
 

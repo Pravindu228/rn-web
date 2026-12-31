@@ -23,8 +23,7 @@ class TaxCalculatorController extends Controller
     public const LINE_INFO = [
         'CID' => ['name' => 'Customs Duty',               'hint' => 'Charged on the CIF value of the vehicle.'],
         'SUR' => ['name' => 'Customs Surcharge',          'hint' => 'An extra charge on top of the Customs Duty.'],
-        'XID' => ['name' => 'Excise Duty',                'hint' => 'Based on engine size (cc) or motor power (kW). Usually the biggest tax.'],
-        'XAV' => ['name' => 'Excise Duty – on value',     'hint' => 'The extra percentage of excise added by Gazette 2521/43 from 1 January 2027, charged on the vehicle value.'],
+        'XID' => ['name' => 'Excise Duty',                'hint' => 'A rate per engine cc (or motor kW) plus, from 1 January 2027 (Gazette 2521/43), a percentage of the vehicle value. Usually the biggest tax.'],
         'LXT' => ['name' => 'Luxury Tax',                 'hint' => 'Only on the part of the CIF value above the luxury threshold.'],
         'VAT' => ['name' => 'VAT',                        'hint' => 'On CIF + 10% plus Customs Duty and Excise Duty. Luxury Tax is not included.'],
         'SSL' => ['name' => 'SSCL (Social Security Levy)', 'hint' => 'Charged on the same amount as VAT.'],

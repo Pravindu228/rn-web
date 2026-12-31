@@ -16,8 +16,9 @@ use App\Models\TaxXidBand;
  *   CID = CIF x cid%
  *   SUR = CID x sur%
  *   XID = cc/kW x band rate (or flat band amount)
- *   XAV = ad valorem excise, the "and 10%" in Gazette 2521/43 (from 1 Jan 2027):
+ *         + the "and 10%" of Gazette 2521/43 (from 1 Jan 2027), on value:
  *         ((CIF x (1 + xav uplift)) + CID x cid-in-base%) x xav%
+ *         Both parts are one excise duty, shown as one XID line as on the CusDec.
  *         The gazette gives the rate but not the value base, so the base is
  *         admin-editable (default CIF x 1.15 + CID, as used by other calculators).
  *   LXT = (CIF - threshold) x rate, excess only
@@ -54,14 +55,23 @@ class TaxEngine
 
         $cid = $cifLkr * $cidRate / 100;
         $sur = $cid * $surRate / 100;
-        [$xid, $xidFormula] = $this->computeXid($class, $cc, $kw, $ageBand);
+        [$xidSpecific, $xidFormula] = $this->computeXid($class, $cc, $kw, $ageBand);
         [$xav, $xavFormula] = $this->computeExciseAdValorem($s, $cifLkr, $cid);
+        $xid = $xidSpecific + $xav;
+        $xidParts = [];
+        if ($xav > 0) {
+            $xidParts = [
+                'Per ' . $class->unit . ': ' . $xidFormula . ' = ' . $this->rs($xidSpecific),
+                $this->pct((float) $s['xav_rate']) . ' on value: ' . $xavFormula . ' = ' . $this->rs($xav),
+            ];
+            $xidFormula = $this->rs($xidSpecific) . ' + ' . $this->rs($xav);
+        }
         [$lxt, $lxtFormula] = $this->computeLxt($class, $cifLkr);
 
         // LXT deliberately excluded from the VAT/SSL base -- verified on CusDec.
-        // Both excise parts (per cc/kW and ad valorem) are excise duty, so both are in it.
+        // XID includes both excise parts (per cc/kW and on value).
         $cifUplifted = $cifLkr * (1 + $uplift / 100);
-        $vatBase = $cifUplifted + $cid + $sur + $xid + $xav;
+        $vatBase = $cifUplifted + $cid + $sur + $xid;
         $vat = $vatBase * $vatRate / 100;
         $ssl = $vatBase * $sslRate / 100;
         $vel = $setting('vel_per_unit');
@@ -70,8 +80,7 @@ class TaxEngine
         $lines = [
             ['code' => 'CID', 'name' => 'Customs Import Duty', 'formula' => 'CIF ' . $this->rs($cifLkr) . ' × ' . $this->pct($cidRate), 'amount' => $cid],
             ['code' => 'SUR', 'name' => 'Surcharge on Customs Duty', 'formula' => 'CID ' . $this->rs($cid) . ' × ' . $this->pct($surRate), 'amount' => $sur],
-            ['code' => 'XID', 'name' => 'Excise Duty', 'formula' => $xidFormula, 'amount' => $xid],
-            ['code' => 'XAV', 'name' => 'Excise Duty (on value)', 'formula' => $xavFormula, 'amount' => $xav],
+            ['code' => 'XID', 'name' => 'Excise Duty', 'formula' => $xidFormula, 'parts' => $xidParts, 'amount' => $xid],
             ['code' => 'LXT', 'name' => 'Luxury Tax', 'formula' => $lxtFormula, 'amount' => $lxt],
             ['code' => 'VAT', 'name' => 'Value Added Tax', 'formula' => 'VAT base ' . $this->rs($vatBase) . ' × ' . $this->pct($vatRate), 'amount' => $vat],
             ['code' => 'SSL', 'name' => 'Social Security Contribution Levy', 'formula' => 'VAT base ' . $this->rs($vatBase) . ' × ' . $this->pct($sslRate), 'amount' => $ssl],
@@ -79,11 +88,9 @@ class TaxEngine
             ['code' => 'COM', 'name' => 'COM / EXM / SEL Fees', 'formula' => 'Fixed fee', 'amount' => $com],
         ];
 
-        // A duty set to 0% (the surcharge ended on 31 Dec 2026; no ad valorem
-        // excise before 2027) is left out instead of showing a Rs. 0 line.
-        $lines = array_values(array_filter($lines, fn ($l) => !(
-            ($l['code'] === 'SUR' && $surRate <= 0) || ($l['code'] === 'XAV' && $xav <= 0)
-        )));
+        // The surcharge ended on 31 Dec 2026: at 0% it is left out instead of
+        // showing a Rs. 0 line.
+        $lines = array_values(array_filter($lines, fn ($l) => !($l['code'] === 'SUR' && $surRate <= 0)));
 
         // Bases above stay unrounded (as in tax_engine.py); each line is then
         // rounded to whole rupees and the total is the sum of those lines, the

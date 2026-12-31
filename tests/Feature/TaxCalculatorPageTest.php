@@ -145,14 +145,14 @@ class TaxCalculatorPageTest extends TestCase
         ]))->assertSee('CIF Rs. 1,000,000 × 20%');
     }
 
-    public function test_2027_result_shows_excise_on_value_and_no_surcharge(): void
+    public function test_2027_excise_includes_ten_percent_on_value_and_no_surcharge(): void
     {
         $this->get('/tax-calculator?' . http_build_query([
             'fuel_class' => 'petrol', 'cc' => 1496, 'currency' => 'LKR', 'cif_amount' => 5000000,
         ]))
             ->assertOk()
-            ->assertSee('Excise Duty – on value')
-            ->assertSee('Rs. 725,000')
+            ->assertSee('Rs. 7,382,200')   // excise = 6,657,200 per cc + 725,000 on value
+            ->assertSee('10% on value')
             ->assertDontSee('Customs Surcharge');
     }
 }
