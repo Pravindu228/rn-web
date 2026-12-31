@@ -40,7 +40,10 @@ class TaxCalculatorController extends Controller
             : ['class' => $classes->firstWhere('key', $request->query('fuel_class')) ?? $classes->first(),
                'result' => null, 'missing' => null, 'cifInput' => null];
 
+        $xavRate = (float) ($settings['xav_rate'] ?? 0);
+
         return view('tax-calculator', $state + [
+            'xavRate'    => $xavRate > 0 ? rtrim(rtrim(number_format($xavRate, 2), '0'), '.') . '%' : null,
             'classes'    => $classes,
             'selected'   => $state['class'],
             'currencies' => self::CURRENCIES,
@@ -68,13 +71,32 @@ class TaxCalculatorController extends Controller
             $unit = $class->unit;
             $rows = [];
 
-            foreach ($bands->where('kind', 'flat') as $b) {
-                $rows[] = [number_format($b->min_capacity) . ' – ' . number_format($b->max_capacity) . " {$unit}", [$b->rate === null ? '—' : $rs($b->rate) . ' (flat)']];
+            $flat = $bands->where('kind', 'flat')->values();
+            $perUnit = $bands->where('kind', 'per_unit')
+                ->sort(fn ($a, $b) => ($a->max_capacity === null) <=> ($b->max_capacity === null) ?: $a->max_capacity <=> $b->max_capacity)
+                ->values();
+            $lower = 0;
+
+            // The gazette states the smallest band as one rate: "Rs. X per unit or
+            // Rs. Y per cc" (petrol) or "Rs. X per unit" (hybrid). Show it as one
+            // row instead of a flat band next to a per-cc band.
+            $first = $perUnit->first();
+            if ($flat->isNotEmpty() && $first && $first->max_capacity !== null
+                && $flat->every(fn ($b) => $b->max_capacity <= $first->max_capacity)) {
+                $amounts = $flat->pluck('rate')->filter(fn ($r) => $r !== null)->unique()
+                    ->map(fn ($r) => $rs($r) . ' per vehicle')->implode(' / ');
+                $text = $first->rate === null
+                    ? ($amounts ?: '—')
+                    : ($amounts ? $amounts . ' or ' . $rs($first->rate) . " per {$unit}" : $rs($first->rate));
+                $rows[] = ['Up to ' . number_format($first->max_capacity) . " {$unit}", [$text]];
+                $lower = (int) $first->max_capacity;
+                $perUnit = $perUnit->slice(1);
+            } else {
+                foreach ($flat as $b) {
+                    $rows[] = [number_format($b->min_capacity) . ' – ' . number_format($b->max_capacity) . " {$unit}", [$b->rate === null ? '—' : $rs($b->rate) . ' (flat)']];
+                }
             }
 
-            $lower = 0;
-            $perUnit = $bands->where('kind', 'per_unit')
-                ->sort(fn ($a, $b) => ($a->max_capacity === null) <=> ($b->max_capacity === null) ?: $a->max_capacity <=> $b->max_capacity);
             foreach ($perUnit as $b) {
                 $range = $b->max_capacity === null
                     ? 'Over ' . number_format($lower) . " {$unit}"
@@ -89,7 +111,7 @@ class TaxCalculatorController extends Controller
             $tables[] = [
                 'label'    => $class->label,
                 'unit'     => $unit,
-                'columns'  => $class->requires_age ? ['Under 1 year', '1 – 3 years', 'Over 3 years'] : ["Excise per {$unit}"],
+                'columns'  => $class->requires_age ? ['Under 1 year', '1 – 3 years', 'Over 3 years'] : ['Excise duty'],
                 'rows'     => $rows,
                 'verified' => in_array($class->xid_status, ['CONFIRMED', 'GAZETTE_VERIFIED'], true),
             ];

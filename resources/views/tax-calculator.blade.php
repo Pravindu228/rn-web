@@ -186,7 +186,7 @@
     <div class="container">
         @if(count($rateTables))
             <h2 class="tx-info-title">Sri Lanka vehicle excise duty rates {{ now()->year }}</h2>
-            <p class="tx-info-lead">Excise duty is usually the largest import tax. These are the rates the calculator above uses{{ $gazette ? ' (Gazette ' . $gazette . ')' : '' }}.</p>
+            <p class="tx-info-lead">Excise duty is usually the largest import tax. These are the excise rates{{ $gazette ? ' from Gazette ' . $gazette : '' }}{{ $xavRate ? ', plus ' . $xavRate . ' of the vehicle value on every vehicle' : '' }}.</p>
             <div class="row g-4">
                 @foreach($rateTables as $t)
                     <div class="{{ count($t['columns']) > 1 ? 'col-12' : 'col-lg-6' }}">
@@ -210,6 +210,9 @@
                                     </tbody>
                                 </table>
                             </div>
+                            @if($xavRate)
+                                <p class="tx-rate-note"><i class="bi bi-plus-circle"></i> Plus {{ $xavRate }} of the vehicle value, added to the excise duty on every vehicle (Gazette 2521/43, from 1 January 2027).</p>
+                            @endif
                             @unless($t['verified'])
                                 <p class="tx-rate-note"><i class="bi bi-exclamation-circle"></i> Not yet confirmed against the gazette – contact us before relying on these rates.</p>
                             @endunless

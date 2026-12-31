@@ -155,4 +155,14 @@ class TaxCalculatorPageTest extends TestCase
             ->assertSee('10% on value')
             ->assertDontSee('Customs Surcharge');
     }
+
+    public function test_rate_tables_show_the_smallest_band_as_the_gazette_does(): void
+    {
+        $this->get('/tax-calculator')
+            ->assertOk()
+            ->assertSee('Rs. 1,992,000 per vehicle or Rs. 2,450 per cc')
+            ->assertSee('Rs. 1,810,900 per vehicle')
+            ->assertDontSee('600 – 900 cc')
+            ->assertSee('Plus 10% of the vehicle value');
+    }
 }
