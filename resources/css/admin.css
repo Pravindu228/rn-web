@@ -2691,3 +2691,24 @@ input[type='date'].form-control {
     color: var(--rn-text);
 }
 .adm-sidebar .adm-brand__logo { background: #fff; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 991.98px) {
+    /* The hidden sidebar's close button peeked in at the top-left */
+    .adm-sidebar { visibility: hidden; transition: transform 0.3s ease, visibility 0s linear 0.3s; }
+    .adm-sidebar.show { visibility: visible; transition: transform 0.3s ease, visibility 0s; }
+}
+@media (max-width: 767.98px) {
+    /* Vehicle tables become stacked rows: vehicle on top, then price, status, actions */
+    .adm-table--stack { min-width: 0 !important; }
+    .adm-table--stack thead { display: none; }
+    .adm-table--stack, .adm-table--stack tbody { display: block; width: 100%; }
+    .adm-table--stack tr {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+        padding: 14px 16px; border-bottom: 1px solid var(--rn-border);
+    }
+    .adm-table--stack td { display: block; border: 0 !important; padding: 0 !important; background: transparent !important; }
+    .adm-table--stack td.adm-td-main, .adm-table--stack td[colspan] { flex: 0 0 100%; }
+    .adm-table--stack td.adm-td-price { flex: 1 1 auto; }
+    .adm-table--stack td.text-end { margin-left: auto; }
+}

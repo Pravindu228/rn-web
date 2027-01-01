@@ -141,7 +141,7 @@
     </div>
 
     <div class="table-responsive">
-        <table class="table adm-table align-middle">
+        <table class="table adm-table adm-table--stack align-middle">
             <thead>
                 <tr>
                     <th>Vehicle</th>
