@@ -59,6 +59,7 @@ class TaxEngine
         $cid = $cifLkr * $cidRate / 100;
         $sur = $cid * $surRate / 100;
         [$xidSpecific, $xidFormula] = $this->computeXid($class, $cc, $kw, $ageBand);
+        $xidSpecificFormula = $xidFormula;
         [$xav, $xavFormula] = $this->computeExciseAdValorem($s, $cifLkr, $cid);
         $xid = $xidSpecific + $xav;
         $xidParts = [];
@@ -104,6 +105,14 @@ class TaxEngine
         unset($line);
         $totalTax = array_sum(array_column($lines, 'amount'));
 
+        $steps = $this->explain($class, $s, [
+            'cif' => $cifLkr, 'cid' => $cid, 'cidRate' => $cidRate, 'sur' => $sur, 'surRate' => $surRate,
+            'xidSpecific' => $xidSpecific, 'xidSpecificFormula' => $xidSpecificFormula,
+            'xav' => $xav, 'xid' => $xid, 'lxt' => $lxt, 'lxtFormula' => $lxtFormula,
+            'uplift' => $uplift, 'vatBase' => $vatBase, 'vat' => $vat, 'vatRate' => $vatRate,
+            'ssl' => $ssl, 'sslRate' => $sslRate, 'vel' => $vel, 'com' => $com, 'total' => $totalTax,
+        ]);
+
         $warnings = [];
         foreach (['XID' => $class->xid_status, 'LXT' => $class->lxt_status] as $label => $status) {
             if (!in_array($status, ['CONFIRMED', 'GAZETTE_VERIFIED'], true)) {
@@ -118,9 +127,101 @@ class TaxEngine
             'vat_base_formula' => '(CIF × ' . rtrim(rtrim(number_format(1 + $uplift / 100, 4), '0'), '.') . ' = ' . $this->rs($cifUplifted)
                 . ') + CID' . ($surRate > 0 ? ' + SUR' : '') . ' + excise duty. Luxury tax is not part of the VAT base.',
             'total_tax' => $totalTax,
+            'steps'     => $steps,
             'landed'    => $cifLkr + $totalTax,
             'warnings'  => $warnings,
         ];
+    }
+
+    /**
+     * The calculation as plain-language steps for the "How your tax is
+     * calculated" panel: each step has the formula in words and the same
+     * formula with this vehicle's numbers.
+     *
+     * @return list<array{code: string, title: string, rows: list<array{words: string, maths: string, highlight?: bool}>, amount: float}>
+     */
+    private function explain(TaxFuelClass $class, array $s, array $v): array
+    {
+        $rs = fn (float $x) => $this->rs(round($x));
+        $pct = fn (float $x) => $this->pct($x);
+        $steps = [];
+
+        $steps[] = ['code' => 'CID', 'title' => 'Customs Duty', 'amount' => $v['cid'], 'rows' => [[
+            'words' => 'Customs Duty = Vehicle value (CIF) × ' . $pct($v['cidRate']),
+            'maths' => $rs($v['cif']) . ' × ' . $pct($v['cidRate']) . ' = ' . $rs($v['cid']),
+        ]]];
+
+        if ($v['surRate'] > 0) {
+            $steps[] = ['code' => 'SUR', 'title' => 'Surcharge', 'amount' => $v['sur'], 'rows' => [[
+                'words' => 'Surcharge = Customs Duty × ' . $pct($v['surRate']),
+                'maths' => $rs($v['cid']) . ' × ' . $pct($v['surRate']) . ' = ' . $rs($v['sur']),
+            ]]];
+        }
+
+        $unitWord = $class->basis === 'kw' ? 'Motor kW' : 'Engine cc';
+        $xidRows = [[
+            'words' => ($v['xav'] > 0 ? 'Part 1 – engine size: ' : '') . $unitWord . ' × rate for its ' . $class->unit . ' band (Gazette)',
+            'maths' => $v['xidSpecificFormula'] . ' = ' . $rs($v['xidSpecific']),
+        ]];
+        if ($v['xav'] > 0) {
+            $xavRate = (float) $s['xav_rate'];
+            $upl = (float) ($s['xav_base_cif_uplift'] ?? 0);
+            $share = (float) ($s['xav_base_cid_share'] ?? 0);
+            $cifUp = $v['cif'] * $upl / 100;
+            $cidPart = $v['cid'] * $share / 100;
+            $base = $v['cif'] + $cifUp + $cidPart;
+            $wordsBase = 'CIF' . ($upl > 0 ? ' + ' . $pct($upl) . ' of CIF' : '') . ($cidPart > 0 ? ' + Customs Duty' : '');
+            $mathsBase = $rs($v['cif']) . ($upl > 0 ? ' + ' . $rs($cifUp) : '') . ($cidPart > 0 ? ' + ' . $rs($cidPart) : '');
+            $xidRows[] = [
+                'words' => 'Part 2 – ' . $pct($xavRate) . ' on value: (' . $wordsBase . ') × ' . $pct($xavRate),
+                'maths' => '(' . $mathsBase . ' = ' . $rs($base) . ') × ' . $pct($xavRate) . ' = ' . $rs($v['xav']),
+            ];
+            // Customs Duty is itself a % of CIF, so Part 2 is a fixed % of CIF:
+            // 10% x (1 + 15% + 30%) = 14.5% of CIF.
+            $ofCif = $xavRate * (1 + $upl / 100 + $v['cidRate'] * $share / 10000);
+            $xidRows[] = [
+                'words' => 'In short: Part 2 = ' . $pct($ofCif) . ' of CIF  (' . $pct($xavRate) . ' × (100%'
+                    . ($upl > 0 ? ' + ' . $pct($upl) : '') . ($share > 0 ? ' + ' . $pct($v['cidRate'] * $share / 100) : '') . ') = ' . $pct($ofCif) . ')',
+                'maths' => $rs($v['cif']) . ' × ' . $pct($ofCif) . ' = ' . $rs($v['cif'] * $ofCif / 100),
+                'highlight' => true,
+            ];
+            $xidRows[] = [
+                'words' => 'Excise Duty = Part 1 + Part 2',
+                'maths' => $rs($v['xidSpecific']) . ' + ' . $rs($v['xav']) . ' = ' . $rs($v['xid']),
+            ];
+        }
+        $steps[] = ['code' => 'XID', 'title' => 'Excise Duty', 'amount' => $v['xid'], 'rows' => $xidRows];
+
+        if ($v['lxt'] > 0) {
+            $steps[] = ['code' => 'LXT', 'title' => 'Luxury Tax', 'amount' => $v['lxt'], 'rows' => [[
+                'words' => 'Luxury Tax = (CIF − tax-free threshold) × rate',
+                'maths' => $v['lxtFormula'] . ' = ' . $rs($v['lxt']),
+            ]]];
+        }
+
+        $baseWords = 'CIF + ' . $pct($v['uplift']) . ' of CIF + Customs Duty' . ($v['surRate'] > 0 ? ' + Surcharge' : '') . ' + Excise Duty';
+        $baseMaths = $rs($v['cif']) . ' + ' . $rs($v['cif'] * $v['uplift'] / 100) . ' + ' . $rs($v['cid'])
+            . ($v['surRate'] > 0 ? ' + ' . $rs($v['sur']) : '') . ' + ' . $rs($v['xid']) . ' = ' . $rs($v['vatBase']);
+        $steps[] = ['code' => 'VAT', 'title' => 'VAT', 'amount' => $v['vat'], 'rows' => [
+            ['words' => 'VAT base = ' . $baseWords . ($v['lxt'] > 0 ? ' (Luxury Tax is not added)' : ''), 'maths' => $baseMaths],
+            ['words' => 'VAT = VAT base × ' . $pct($v['vatRate']), 'maths' => $rs($v['vatBase']) . ' × ' . $pct($v['vatRate']) . ' = ' . $rs($v['vat'])],
+        ]];
+
+        $steps[] = ['code' => 'SSL', 'title' => 'SSCL', 'amount' => $v['ssl'], 'rows' => [[
+            'words' => 'SSCL = VAT base × ' . $pct($v['sslRate']),
+            'maths' => $rs($v['vatBase']) . ' × ' . $pct($v['sslRate']) . ' = ' . $rs($v['ssl']),
+        ]]];
+
+        $steps[] = ['code' => 'FIX', 'title' => 'Fixed charges', 'amount' => round($v['vel']) + round($v['com']), 'rows' => [[
+            'words' => 'Vehicle Entitlement Levy + Customs processing fees',
+            'maths' => $rs($v['vel']) . ' + ' . $rs($v['com']) . ' = ' . $rs(round($v['vel']) + round($v['com'])),
+        ]]];
+
+        foreach ($steps as &$step) {
+            $step['amount'] = round($step['amount']);
+        }
+
+        return $steps;
     }
 
     /** @return array{0: float, 1: string} amount and human-readable formula */

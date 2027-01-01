@@ -78,7 +78,57 @@
                 </details>
             @endforeach
         </div>
-        <p class="tx-tip"><i class="bi bi-hand-index-thumb"></i> Tap any line to see how it is calculated.</p>
+        <p class="tx-tip"><i class="bi bi-hand-index-thumb"></i> Tap any line for details, or see the full step-by-step working below.</p>
+
+        @if(!empty($result['steps']))
+            @php
+                $cifMaths = $cifInput && $cifInput['currency'] !== 'LKR'
+                    ? $currencies[$cifInput['currency']]['symbol'] . number_format($cifInput['amount']) . ' × ' . rtrim(rtrim(number_format($cifInput['rate'], 4), '0'), '.') . ' (exchange rate) = ' . $rs($result['cif_lkr'])
+                    : $rs($result['cif_lkr']);
+            @endphp
+            <section class="tx-how" id="how-calculated" aria-labelledby="tx-how-title">
+                <div class="tx-how-head">
+                    <h3 id="tx-how-title"><i class="bi bi-calculator"></i> How your tax is calculated</h3>
+                    <p>Each step shows the formula in words, then the same formula with your numbers.</p>
+                </div>
+                <ol class="tx-how-steps">
+                    <li class="tx-how-step">
+                        <span class="tx-how-num">1</span>
+                        <div class="tx-how-body">
+                            <div class="tx-how-top"><strong>Vehicle value (CIF)</strong><span class="tx-how-amt">{{ $rs($result['cif_lkr']) }}</span></div>
+                            <div class="tx-how-words">CIF = vehicle price + insurance + freight to Sri Lanka, in rupees</div>
+                            <div class="tx-how-maths">{{ $cifMaths }}</div>
+                        </div>
+                    </li>
+                    @foreach($result['steps'] as $step)
+                        <li class="tx-how-step">
+                            <span class="tx-how-num">{{ $loop->iteration + 1 }}</span>
+                            <div class="tx-how-body">
+                                <div class="tx-how-top"><strong>{{ $step['title'] }}</strong><span class="tx-how-amt">{{ $rs($step['amount']) }}</span></div>
+                                @foreach($step['rows'] as $row)
+                                    @if(!empty($row['highlight']))
+                                        <div class="tx-how-short">
+                                            <div class="tx-how-words">{{ $row['words'] }}</div>
+                                            <div class="tx-how-maths">{{ $row['maths'] }}</div>
+                                        </div>
+                                    @else
+                                        <div class="tx-how-words">{{ $row['words'] }}</div>
+                                        <div class="tx-how-maths">{{ $row['maths'] }}</div>
+                                    @endif
+                                @endforeach
+                            </div>
+                        </li>
+                    @endforeach
+                </ol>
+                <div class="tx-how-total">
+                    <div>
+                        <strong>Total import tax</strong>
+                        <span>{{ collect($result['steps'])->pluck('title')->implode(' + ') }}</span>
+                    </div>
+                    <span class="tx-how-amt">{{ $rs($result['total_tax']) }}</span>
+                </div>
+            </section>
+        @endif
 
         @foreach($result['warnings'] as $w)
             <div class="tx-alert"><i class="bi bi-exclamation-triangle-fill"></i> {{ $w }}</div>
