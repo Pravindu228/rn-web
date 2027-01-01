@@ -2821,6 +2821,103 @@ h1, h2, h3, h4, h5, h6, .brand-font {
     margin: 10px 0 0;
 }
 
+/* Step-by-step working ("How your tax is calculated") */
+.tx-how {
+    margin-top: 26px;
+    border: 1px solid #ececef;
+    border-radius: 16px;
+    padding: 20px 20px 16px;
+    background: #fff;
+}
+.tx-how-head h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+.tx-how-head h3 i { color: #e50914; margin-right: 6px; }
+.tx-how-head p { font-size: 13.5px; color: #6b6b6b; margin: 0 0 16px; }
+.tx-how-steps { list-style: none; margin: 0; padding: 0; }
+.tx-how-step {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    padding-bottom: 18px;
+}
+.tx-how-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 32px;
+    bottom: 2px;
+    width: 2px;
+    background: #f1d3d5;
+}
+.tx-how-num {
+    flex: 0 0 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #e50914;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.tx-how-body { flex: 1; min-width: 0; }
+.tx-how-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin: 4px 0 6px;
+}
+.tx-how-top strong { font-size: 16px; color: #111; }
+.tx-how-amt {
+    font-weight: 700;
+    font-size: 16px;
+    color: #111;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.tx-how-words {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 8px;
+}
+.tx-how-maths {
+    font-size: 14px;
+    color: #222;
+    background: #f7f7f8;
+    border-left: 3px solid #e50914;
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.tx-how-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #111;
+    color: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+.tx-how-total strong { display: block; font-size: 16px; }
+.tx-how-total span { font-size: 12.5px; color: #c9c9c9; }
+.tx-how-total .tx-how-amt { color: #fff; font-size: 19px; }
+@media (max-width: 575.98px) {
+    .tx-how { padding: 16px 14px 12px; }
+    .tx-how-step { gap: 10px; }
+    .tx-how-words { font-size: 13.5px; }
+    .tx-how-maths { font-size: 13px; }
+}
+
 .tx-alert {
     display: flex;
     gap: 8px;
