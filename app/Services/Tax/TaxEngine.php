@@ -16,6 +16,14 @@ use App\Models\TaxXidBand;
  *   CID = CIF x cid%
  *   SUR = CID x sur%
  *   XID = cc/kW x band rate (or flat band amount)
+ *         + the "and 10%" of Gazette 2521/43 (from 1 Jan 2027), on value:
+ *         ((CIF x (1 + xav uplift)) + CID x cid-in-base%) x xav%
+ *         Both parts are one excise duty, shown as one XID line as on the CusDec.
+ *         Base per Sri Lanka Customs "Computation of Import Levies" (Apr 2026):
+ *         e = (v + 15% of v + d + c + p) x rate; cess (c) and PAL (p) are exempt
+ *         for vehicles, and the surcharge is not in the excise base.
+ *         The gazette gives the rate but not the value base, so the base is
+ *         admin-editable (default CIF x 1.15 + CID, as used by other calculators).
  *   LXT = (CIF - threshold) x rate, excess only
  *   VAT = ((CIF x 1.10) + CID + SUR + XID) x vat%   -- LXT excluded
  *   SSL = same base x ssl%
@@ -50,10 +58,21 @@ class TaxEngine
 
         $cid = $cifLkr * $cidRate / 100;
         $sur = $cid * $surRate / 100;
-        [$xid, $xidFormula] = $this->computeXid($class, $cc, $kw, $ageBand);
+        [$xidSpecific, $xidFormula] = $this->computeXid($class, $cc, $kw, $ageBand);
+        [$xav, $xavFormula] = $this->computeExciseAdValorem($s, $cifLkr, $cid);
+        $xid = $xidSpecific + $xav;
+        $xidParts = [];
+        if ($xav > 0) {
+            $xidParts = [
+                'Per ' . $class->unit . ': ' . $xidFormula . ' = ' . $this->rs($xidSpecific),
+                $this->pct((float) $s['xav_rate']) . ' on value: ' . $xavFormula . ' = ' . $this->rs($xav),
+            ];
+            $xidFormula = $this->rs($xidSpecific) . ' + ' . $this->rs($xav);
+        }
         [$lxt, $lxtFormula] = $this->computeLxt($class, $cifLkr);
 
         // LXT deliberately excluded from the VAT/SSL base -- verified on CusDec.
+        // XID includes both excise parts (per cc/kW and on value).
         $cifUplifted = $cifLkr * (1 + $uplift / 100);
         $vatBase = $cifUplifted + $cid + $sur + $xid;
         $vat = $vatBase * $vatRate / 100;
@@ -64,13 +83,17 @@ class TaxEngine
         $lines = [
             ['code' => 'CID', 'name' => 'Customs Import Duty', 'formula' => 'CIF ' . $this->rs($cifLkr) . ' × ' . $this->pct($cidRate), 'amount' => $cid],
             ['code' => 'SUR', 'name' => 'Surcharge on Customs Duty', 'formula' => 'CID ' . $this->rs($cid) . ' × ' . $this->pct($surRate), 'amount' => $sur],
-            ['code' => 'XID', 'name' => 'Excise Duty', 'formula' => $xidFormula, 'amount' => $xid],
+            ['code' => 'XID', 'name' => 'Excise Duty', 'formula' => $xidFormula, 'parts' => $xidParts, 'amount' => $xid],
             ['code' => 'LXT', 'name' => 'Luxury Tax', 'formula' => $lxtFormula, 'amount' => $lxt],
             ['code' => 'VAT', 'name' => 'Value Added Tax', 'formula' => 'VAT base ' . $this->rs($vatBase) . ' × ' . $this->pct($vatRate), 'amount' => $vat],
             ['code' => 'SSL', 'name' => 'Social Security Contribution Levy', 'formula' => 'VAT base ' . $this->rs($vatBase) . ' × ' . $this->pct($sslRate), 'amount' => $ssl],
             ['code' => 'VEL', 'name' => 'Vehicle Entitlement Levy', 'formula' => 'Fixed per vehicle', 'amount' => $vel],
             ['code' => 'COM', 'name' => 'COM / EXM / SEL Fees', 'formula' => 'Fixed fee', 'amount' => $com],
         ];
+
+        // The surcharge ended on 31 Dec 2026: at 0% it is left out instead of
+        // showing a Rs. 0 line.
+        $lines = array_values(array_filter($lines, fn ($l) => !($l['code'] === 'SUR' && $surRate <= 0)));
 
         // Bases above stay unrounded (as in tax_engine.py); each line is then
         // rounded to whole rupees and the total is the sum of those lines, the
@@ -93,7 +116,7 @@ class TaxEngine
             'lines'     => $lines,
             'vat_base'  => $vatBase,
             'vat_base_formula' => '(CIF × ' . rtrim(rtrim(number_format(1 + $uplift / 100, 4), '0'), '.') . ' = ' . $this->rs($cifUplifted)
-                . ') + CID + SUR + XID. Luxury tax is not part of the VAT base.',
+                . ') + CID' . ($surRate > 0 ? ' + SUR' : '') . ' + excise duty. Luxury tax is not part of the VAT base.',
             'total_tax' => $totalTax,
             'landed'    => $cifLkr + $totalTax,
             'warnings'  => $warnings,
@@ -165,6 +188,35 @@ class TaxEngine
         }
 
         throw new MissingRateException("No excise band covers " . number_format($value) . " {$unit} for {$class->label}.");
+    }
+
+    /**
+     * The ad valorem part of excise duty ("Rs. X per cc and 10%"), on the
+     * Customs excise base (CIF + 15% of CIF + customs duty).
+     * Settings are optional so a database without them simply has no such part.
+     *
+     * @return array{0: float, 1: string}
+     */
+    public function computeExciseAdValorem(array $settings, float $cifLkr, float $cid): array
+    {
+        $rate = (float) ($settings['xav_rate'] ?? 0);
+        if ($rate <= 0) {
+            return [0.0, ''];
+        }
+
+        $uplift = (float) ($settings['xav_base_cif_uplift'] ?? 0);
+        $cidShare = (float) ($settings['xav_base_cid_share'] ?? 0);
+        $cifPart = $cifLkr * (1 + $uplift / 100);
+        $cidPart = $cid * $cidShare / 100;
+        $base = $cifPart + $cidPart;
+
+        $factor = rtrim(rtrim(number_format(1 + $uplift / 100, 4), '0'), '.');
+        $baseText = '(CIF × ' . $factor . ' = ' . $this->rs($cifPart) . ')';
+        if ($cidPart > 0) {
+            $baseText .= ' + CID ' . ($cidShare == 100 ? '' : '× ' . $this->pct($cidShare) . ' ') . $this->rs($cidPart);
+        }
+
+        return [$base * $rate / 100, $baseText . ' = ' . $this->rs($base) . ' × ' . $this->pct($rate)];
     }
 
     /** @return array{0: float, 1: string} */

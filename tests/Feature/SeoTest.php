@@ -94,7 +94,7 @@ class SeoTest extends TestCase
             ->assertOk()
             ->assertSee('<link rel="canonical" href="' . route('tax-calculator') . '">', false)
             ->assertSee('Sri Lanka vehicle excise duty rates')
-            ->assertSee('Rs. 1,992,000 (flat)')
+            ->assertSee('Rs. 1,992,000 per vehicle or Rs. 2,450 per cc')
             ->assertSee('"@type":"FAQPage"', false)
             ->assertSee('"@type":"WebApplication"', false)
             ->assertSee('Customs Import Duty (CID) of 30% of the CIF value');

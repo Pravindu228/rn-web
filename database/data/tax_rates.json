@@ -1,24 +1,28 @@
 {
   "meta": {
-    "gazette": "2421/44 of 31.01.2025",
-    "last_updated": "2026-08-16",
+    "gazette": "2521/43 of 31.12.2026",
+    "last_updated": "2027-01-01",
     "note": "Rates change by gazette several times a year. Update this file, never the engine.",
     "gazettes_on_file": [
       "2418/43 (10 Jan 2025)",
       "2421/42 (31 Jan 2025)",
       "2421/41 (31 Jan 2025)",
-      "amendments effective 29 Apr 2025 (XID + LXT)"
+      "amendments effective 29 Apr 2025 (XID + LXT)",
+      "2521/43 (31 Dec 2026, effective 1 Jan 2027): excise schedule re-issued with an added 10% ad valorem part; customs surcharge ended 31 Dec 2026"
     ]
   },
   "duties": {
     "cid_rate": 0.3,
-    "sur_rate_on_cid": 0.5,
+    "sur_rate_on_cid": 0.0,
     "vat_rate": 0.18,
     "ssl_rate": 0.025,
     "vat_base_cif_uplift": 1.1,
+    "xav_rate": 0.1,
+    "xav_base_cif_uplift": 1.15,
+    "xav_base_cid_share": 1.0,
     "vel_per_unit": 15000,
     "com_exm_sel": 4000,
-    "_comment": "VAT/SSL base = (CIF * 1.10) + CID + SUR + XID. LXT is EXCLUDED from that base."
+    "_comment": "VAT/SSL base = (CIF * 1.10) + CID + SUR + XID + XAV. LXT is EXCLUDED. SUR is 0 from 1 Jan 2027 (the 50% surcharge expired 31 Dec 2026). XAV = the 'and 10%' of Gazette 2521/43: ((CIF * xav_base_cif_uplift) + CID * xav_base_cid_share) * xav_rate. Base per Sri Lanka Customs, Computation of Import Levies (customs.gov.lk, Apr 2026): e = (v + 15% of v + d + c + p) x excise rate. Cess and PAL are exempt for vehicles."
   },
   "xid": {
     "petrol": {
@@ -76,15 +80,16 @@
           null,
           13300
         ]
-      ]
+      ],
+      "source": "Gazette 2521/43, HS 8703.21-.24 (motor cars). Up to 1,000 cc: Rs 1,992,000 per unit or Rs 2,450 per cc."
     },
     "hybrid": {
-      "status": "UNVERIFIED_KEI_BAND",
+      "status": "GAZETTE_VERIFIED",
       "basis": "cc",
       "flat_bands": [
         [
-          600,
-          900,
+          1,
+          1000,
           1810900
         ]
       ],
@@ -133,7 +138,8 @@
           null,
           12050
         ]
-      ]
+      ],
+      "source": "Gazette 2521/43, HS 8703.40.2x-.9x (motor cars). Up to 1,000 cc: Rs 1,810,900 per unit (8703.40.28/.29)."
     },
     "ev": {
       "status": "GAZETTE_VERIFIED",
@@ -173,10 +179,47 @@
       ]
     },
     "diesel": {
-      "status": "MISSING",
+      "status": "GAZETTE_VERIFIED",
       "basis": "cc",
-      "per_cc": [],
-      "_comment": "Conventional diesel car (8703.3x). STILL MISSING -- the gazettes on hand cover only the 8703.80 electric schedule. A diesel SERIES hybrid is a different class: see diesel_series_hybrid."
+      "source": "Gazette 2521/43, HS 8703.31-.33 (motor cars, diesel only).",
+      "per_cc": [
+        [
+          1500,
+          5550
+        ],
+        [
+          1600,
+          6950
+        ],
+        [
+          1800,
+          8300
+        ],
+        [
+          2000,
+          9650
+        ],
+        [
+          2500,
+          9650
+        ],
+        [
+          2750,
+          10850
+        ],
+        [
+          3000,
+          12050
+        ],
+        [
+          4000,
+          13300
+        ],
+        [
+          null,
+          14500
+        ]
+      ]
     },
     "diesel_series_hybrid": {
       "status": "GAZETTE_VERIFIED",

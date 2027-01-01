@@ -63,7 +63,14 @@
                     </summary>
                     <div class="tx-line-detail">
                         <p>{{ $info['hint'] }}</p>
-                        <code>{{ $line['formula'] }}</code>
+                        @if(!empty($line['parts']))
+                            @foreach($line['parts'] as $part)
+                                <code>{{ $part }}</code>
+                            @endforeach
+                            <code>Excise Duty = {{ $line['formula'] }} = {{ $rs($line['amount']) }}</code>
+                        @else
+                            <code>{{ $line['formula'] }}</code>
+                        @endif
                         @if($line['code'] === 'VAT' || $line['code'] === 'SSL')
                             <code>VAT base {{ $rs($result['vat_base']) }} = {{ $result['vat_base_formula'] }}</code>
                         @endif
