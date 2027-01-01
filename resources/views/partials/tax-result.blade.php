@@ -106,8 +106,15 @@
                             <div class="tx-how-body">
                                 <div class="tx-how-top"><strong>{{ $step['title'] }}</strong><span class="tx-how-amt">{{ $rs($step['amount']) }}</span></div>
                                 @foreach($step['rows'] as $row)
-                                    <div class="tx-how-words">{{ $row['words'] }}</div>
-                                    <div class="tx-how-maths">{{ $row['maths'] }}</div>
+                                    @if(!empty($row['highlight']))
+                                        <div class="tx-how-short">
+                                            <div class="tx-how-words">{{ $row['words'] }}</div>
+                                            <div class="tx-how-maths">{{ $row['maths'] }}</div>
+                                        </div>
+                                    @else
+                                        <div class="tx-how-words">{{ $row['words'] }}</div>
+                                        <div class="tx-how-maths">{{ $row['maths'] }}</div>
+                                    @endif
                                 @endforeach
                             </div>
                         </li>

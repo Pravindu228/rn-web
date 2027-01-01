@@ -138,7 +138,7 @@ class TaxEngine
      * calculated" panel: each step has the formula in words and the same
      * formula with this vehicle's numbers.
      *
-     * @return list<array{code: string, title: string, rows: list<array{words: string, maths: string}>, amount: float}>
+     * @return list<array{code: string, title: string, rows: list<array{words: string, maths: string, highlight?: bool}>, amount: float}>
      */
     private function explain(TaxFuelClass $class, array $s, array $v): array
     {
@@ -175,6 +175,15 @@ class TaxEngine
             $xidRows[] = [
                 'words' => 'Part 2 – ' . $pct($xavRate) . ' on value: (' . $wordsBase . ') × ' . $pct($xavRate),
                 'maths' => '(' . $mathsBase . ' = ' . $rs($base) . ') × ' . $pct($xavRate) . ' = ' . $rs($v['xav']),
+            ];
+            // Customs Duty is itself a % of CIF, so Part 2 is a fixed % of CIF:
+            // 10% x (1 + 15% + 30%) = 14.5% of CIF.
+            $ofCif = $xavRate * (1 + $upl / 100 + $v['cidRate'] * $share / 10000);
+            $xidRows[] = [
+                'words' => 'In short: Part 2 = ' . $pct($ofCif) . ' of CIF  (' . $pct($xavRate) . ' × (100%'
+                    . ($upl > 0 ? ' + ' . $pct($upl) : '') . ($share > 0 ? ' + ' . $pct($v['cidRate'] * $share / 100) : '') . ') = ' . $pct($ofCif) . ')',
+                'maths' => $rs($v['cif']) . ' × ' . $pct($ofCif) . ' = ' . $rs($v['cif'] * $ofCif / 100),
+                'highlight' => true,
             ];
             $xidRows[] = [
                 'words' => 'Excise Duty = Part 1 + Part 2',

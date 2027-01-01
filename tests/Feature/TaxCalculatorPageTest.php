@@ -174,6 +174,8 @@ class TaxCalculatorPageTest extends TestCase
             ->assertSee('Customs Duty = Vehicle value (CIF) × 30%')
             ->assertSee('Rs. 5,000,000 × 30% = Rs. 1,500,000')
             ->assertSee('(Rs. 5,000,000 + Rs. 750,000 + Rs. 1,500,000 = Rs. 7,250,000) × 10% = Rs. 725,000')
+            ->assertSee('In short: Part 2 = 14.5% of CIF')
+            ->assertSee('Rs. 5,000,000 × 14.5% = Rs. 725,000')
             ->assertSee('Rs. 6,657,200 + Rs. 725,000 = Rs. 7,382,200')
             ->assertSee('Rs. 5,000,000 + Rs. 500,000 + Rs. 1,500,000 + Rs. 7,382,200 = Rs. 14,382,200')
             ->assertSee('Rs. 14,382,200 × 18% = Rs. 2,588,796');
