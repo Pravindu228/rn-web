@@ -267,7 +267,7 @@
             <a href="{{ url('/cars') }}" class="rn-btn rn-btn--ghost">View full inventory <i class="bi bi-arrow-right"></i></a>
         </div>
 
-        <div class="row g-4" data-reveal-group>
+        <div class="row g-4 rn-swipe" data-reveal-group>
             @forelse($cars as $car)
                 <div class="col-xl-4 col-md-6 col-12">
                     @include('partials.vehicle-card', ['car' => $car])
@@ -306,7 +306,7 @@
             <h2 id="services-title" class="rn-h2">Buy, import, finance or sell — <span class="rn-grad-text">we handle it</span></h2>
             <p class="rn-lead mb-0">From the first question to the day you get the keys.</p>
         </div>
-        <div class="row g-4" data-reveal-group>
+        <div class="row g-4 rn-services" data-reveal-group>
             @foreach($services as $service)
                 <div class="col-lg-4 col-md-6">
                     <a href="{{ $service['url'] }}" class="rn-card rn-card--pad rn-card--hover rn-feature text-decoration-none" data-reveal>
@@ -356,7 +356,7 @@
                         <strong><span id="importCounter" data-count="200">200</span>+</strong>
                         <span>Vehicles<br>imported</span>
                     </div>
-                    <div class="rn-steps" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div class="rn-steps rn-steps--import">
                         @foreach($importSteps as $step)
                             <div class="rn-step">
                                 <h3>{{ $step['title'] }}</h3>
@@ -430,7 +430,7 @@
             </a>
         </div>
 
-        <div class="row g-4" data-reveal-group>
+        <div class="row g-4 rn-swipe" data-reveal-group>
             @foreach($importVehicles as $iv)
                 @php
                     $ivImages = $iv->images->count() ? $iv->images->pluck('image_url')->toArray() : [$iv->featured_image_url];

@@ -1105,3 +1105,66 @@ body.rn-body {
     .rn-loves__card:nth-child(even) { transform: none; }
 }
 .rn-loves__card .rn-story__tag { background: rgba(7, 8, 11, 0.62); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+/* ---------- Phones: no sideways scroll, shorter pages ---------- */
+html, body { overflow-x: clip; }
+@media (max-width: 991.98px) {
+    /* Side-in reveals pushed content past the screen edge on phones */
+    .rn-js [data-reveal="left"], .rn-js [data-reveal="right"] { transform: translateY(28px); }
+}
+@media (max-width: 575.98px) {
+    /* g-5 gutters are wider than the container padding and overflow */
+    .row.g-5, .row.gx-5 { --bs-gutter-x: 1.5rem; }
+    .row.g-5, .row.gy-5 { --bs-gutter-y: 2rem; }
+}
+@media (max-width: 767.98px) {
+    /* Vehicle rows become a swipeable strip instead of one tall card per row */
+    .row.rn-swipe {
+        flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory; scroll-padding-inline: 12px;
+        padding-bottom: 8px; scrollbar-width: none;
+    }
+    .row.rn-swipe::-webkit-scrollbar { display: none; }
+    .row.rn-swipe > * { flex: 0 0 84%; max-width: 84%; scroll-snap-align: start; }
+    .row.rn-swipe > .col-12:only-child { flex-basis: 100%; max-width: 100%; }
+    .row.rn-swipe [data-reveal] { transform: none; }
+}
+@media (max-width: 575.98px) {
+    /* Services: two compact cards per row */
+    .row.rn-services { --bs-gutter-x: 0.75rem; --bs-gutter-y: 0.75rem; }
+    .row.rn-services > * { flex: 0 0 50%; max-width: 50%; }
+    .rn-services .rn-card--pad { padding: 16px 14px; height: 100%; }
+    .rn-services .rn-icon { width: 40px; height: 40px; font-size: 1rem; }
+    .rn-services .rn-card__title { font-size: 1rem; margin-top: 10px; }
+    .rn-services .rn-card__text {
+        font-size: 0.82rem; line-height: 1.45;
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .rn-services .rn-tool__go { font-size: 0.85rem; margin-top: 10px !important; }
+
+    /* Import steps: 2 x 2 */
+    .rn-steps--import { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .rn-steps--import .rn-step { padding: 16px 14px; }
+    .rn-steps--import .rn-step h3 { font-size: 0.95rem; }
+    .rn-steps--import .rn-step p { font-size: 0.8rem; }
+
+    /* Group companies: compact 2 x 2 tiles, logo beside the name */
+    .rn-group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .rn-group__item { flex-direction: row; text-align: left; padding: 10px; font-size: 0.8rem; font-weight: 600; gap: 10px; }
+    .rn-group__logo { flex: none; width: 44px; height: 44px; padding: 5px; border-radius: 12px; }
+
+    /* Vehicle details: keep two columns, let long values wrap */
+    .rn-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .rn-spec { padding: 10px; gap: 8px; }
+    .rn-spec i { width: 30px; height: 30px; border-radius: 8px; font-size: 0.85rem; }
+    .rn-spec strong { white-space: normal; overflow-wrap: anywhere; font-size: 0.88rem; }
+
+    /* Sticky price bar: full price visible */
+    .rn-mobile-bar { gap: 8px; padding-left: 12px; padding-right: 12px; }
+    .rn-mobile-bar__price strong { font-size: 0.98rem; overflow: visible; text-overflow: clip; }
+    .rn-mobile-bar .rn-btn--whatsapp { padding-left: 14px; padding-right: 14px; }
+}
+@media (max-width: 374.98px) {
+    .rn-mobile-bar .rn-btn--whatsapp { font-size: 0; gap: 0; }
+    .rn-mobile-bar .rn-btn--whatsapp i { font-size: 1.15rem; }
+}

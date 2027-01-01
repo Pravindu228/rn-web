@@ -1,6 +1,6 @@
 {{-- One showroom vehicle row. Expects $car; optional $showImages (bool). --}}
 <tr>
-    <td>
+    <td class="adm-td-main">
         <div class="adm-vehicle">
             <a href="{{ route('admin.cars.edit', $car->id) }}" class="adm-thumb" tabindex="-1" aria-hidden="true">
                 <img src="{{ $car->featured_image_url }}" alt="" loading="lazy">
@@ -20,7 +20,7 @@
         <span class="adm-brand-tag">{{ $car->brand }}</span>
         <div class="text-secondary small mt-1">{{ $car->model }}</div>
     </td>
-    <td><span class="adm-price">{{ $car->formatted_price }}</span></td>
+    <td class="adm-td-price"><span class="adm-price">{{ $car->formatted_price }}</span></td>
     @if(!empty($showImages))
         <td class="d-none d-xxl-table-cell">
             <span class="adm-count"><i class="bi bi-images"></i> {{ $car->images->count() }}</span>
